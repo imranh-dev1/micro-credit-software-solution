@@ -1,4 +1,11 @@
-import { ArrowRight, ArrowUpRight, Check, Code2, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Code2,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { HeroDashboard } from "./HeroDashboard";
 import { CONTACT } from "./landing-data";
 
@@ -44,9 +51,9 @@ export function Hero() {
             className="mc-hero-enter mt-6 max-w-[540px] text-pretty text-[16px] leading-[1.7] text-mc-slate sm:text-[17px]"
             style={{ animationDelay: "220ms" }}
           >
-            Manage loans, borrowers, collections, installments, and financial operations from one
-            centralized platform designed to make microfinance management smarter, faster, and more
-            transparent.
+            Manage loans, borrowers, collections, installments, and financial
+            operations from one centralized platform designed to make
+            microfinance management smarter, faster, and more transparent.
           </p>
 
           <div
@@ -74,18 +81,24 @@ export function Hero() {
             style={{ animationDelay: "420ms" }}
           >
             <span className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-mc-teal" /> Centralized workflows
+              <Check className="h-3.5 w-3.5 text-mc-teal" /> Centralized
+              workflows
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-mc-teal" /> Role-based access design
+              <ShieldCheck className="h-3.5 w-3.5 text-mc-teal" /> Role-based
+              access design
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Code2 className="h-3.5 w-3.5 text-mc-teal" /> Built by {CONTACT.name}
+              <Code2 className="h-3.5 w-3.5 text-mc-teal" /> Built by{" "}
+              {CONTACT.name}
             </span>
           </div>
         </div>
 
-        <div className="mc-hero-enter pb-8 lg:pb-0" style={{ animationDelay: "260ms" }}>
+        <div
+          className="mc-hero-enter pb-8 lg:pb-0"
+          style={{ animationDelay: "260ms" }}
+        >
           <HeroDashboard />
           <p className="mc-mono mt-6 flex items-center justify-center gap-2 text-center text-[10px] uppercase tracking-[0.14em] text-mc-muted lg:justify-end">
             <Sparkles className="h-3 w-3 text-mc-teal" />

@@ -248,7 +248,8 @@
 }
 
 .mc-landing :is(h1, h2, h3, h4) {
-  font-family: var(--font-heading), var(--font-geist-sans), ui-sans-serif, sans-serif;
+  font-family:
+    var(--font-heading), var(--font-geist-sans), ui-sans-serif, sans-serif;
 }
 
 .mc-mono {

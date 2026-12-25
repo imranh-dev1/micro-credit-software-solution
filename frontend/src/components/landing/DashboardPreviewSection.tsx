@@ -70,7 +70,9 @@ function Frame({
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-teal-300">
                 <BarChart3 className="h-4 w-4" />
               </span>
-              <span className="text-[13px] font-semibold text-white">MicroCredit</span>
+              <span className="text-[13px] font-semibold text-white">
+                MicroCredit
+              </span>
             </div>
             <p className="mc-mono px-2 pb-2 text-[9px] uppercase tracking-[0.15em] text-white/35">
               Navigation
@@ -81,7 +83,9 @@ function Frame({
                   key={item.label}
                   className={cn(
                     "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[11.5px] font-medium",
-                    activeTab === item.tab ? "bg-white/12 text-white" : "text-white/55",
+                    activeTab === item.tab
+                      ? "bg-white/12 text-white"
+                      : "text-white/55",
                   )}
                 >
                   <item.icon className="h-3.5 w-3.5" />
@@ -95,14 +99,18 @@ function Frame({
               <Building2 className="h-3.5 w-3.5 text-teal-300" />
               Multi-branch ready
             </div>
-            <p className="mc-mono mt-1 text-[9px] text-white/40">Role-scoped concept</p>
+            <p className="mc-mono mt-1 text-[9px] text-white/40">
+              Role-scoped concept
+            </p>
           </div>
         </aside>
 
         <div className="min-w-0 flex-1 bg-[#f8fafc] p-4 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-mc-line pb-4">
             <div>
-              <h3 className="text-[15px] font-bold tracking-tight text-mc-navy">{title}</h3>
+              <h3 className="text-[15px] font-bold tracking-tight text-mc-navy">
+                {title}
+              </h3>
               <p className="mt-0.5 text-[11px] text-mc-muted">{subtitle}</p>
             </div>
             <span className="mc-mono rounded-lg border border-mc-line bg-white px-3 py-1.5 text-[10px] text-mc-slate">
@@ -126,23 +134,58 @@ function OverviewPanel() {
     [400, 54],
     [480, 36],
   ];
-  const line = chartPoints.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x} ${y}`).join(" ");
+  const line = chartPoints
+    .map(([x, y], i) => `${i === 0 ? "M" : "L"}${x} ${y}`)
+    .join(" ");
   const area = `${line} L480 160 L0 160 Z`;
 
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
-          { label: "Loan Disbursed", value: "৳2,485,000", delta: "+12.4%", positive: true },
-          { label: "Active Borrowers", value: "1,248", delta: "+8.1%", positive: true },
-          { label: "Total Collections", value: "৳1,936,400", delta: "+15.2%", positive: true },
-          { label: "Outstanding Loans", value: "৳548,600", delta: "-4.3%", positive: false },
+          {
+            label: "Loan Disbursed",
+            value: "৳2,485,000",
+            delta: "+12.4%",
+            positive: true,
+          },
+          {
+            label: "Active Borrowers",
+            value: "1,248",
+            delta: "+8.1%",
+            positive: true,
+          },
+          {
+            label: "Total Collections",
+            value: "৳1,936,400",
+            delta: "+15.2%",
+            positive: true,
+          },
+          {
+            label: "Outstanding Loans",
+            value: "৳548,600",
+            delta: "-4.3%",
+            positive: false,
+          },
         ].map((item) => (
-          <div key={item.label} className="rounded-xl border border-mc-line bg-white p-3.5">
-            <p className="mc-mono text-[9px] uppercase tracking-[0.09em] text-mc-muted">{item.label}</p>
-            <p className="mt-2 text-[17px] font-bold tracking-[-0.03em] text-mc-navy">{item.value}</p>
-            <p className={cn("mt-1 text-[10px] font-semibold", item.positive ? "text-emerald-600" : "text-amber-600")}>
-              {item.delta} <span className="font-normal text-mc-muted">period change</span>
+          <div
+            key={item.label}
+            className="rounded-xl border border-mc-line bg-white p-3.5"
+          >
+            <p className="mc-mono text-[9px] uppercase tracking-[0.09em] text-mc-muted">
+              {item.label}
+            </p>
+            <p className="mt-2 text-[17px] font-bold tracking-[-0.03em] text-mc-navy">
+              {item.value}
+            </p>
+            <p
+              className={cn(
+                "mt-1 text-[10px] font-semibold",
+                item.positive ? "text-emerald-600" : "text-amber-600",
+              )}
+            >
+              {item.delta}{" "}
+              <span className="font-normal text-mc-muted">period change</span>
             </p>
           </div>
         ))}
@@ -152,12 +195,23 @@ function OverviewPanel() {
         <div className="rounded-xl border border-mc-line bg-white p-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-[12.5px] font-bold text-mc-navy">Collection Trend</p>
-              <p className="text-[10px] text-mc-muted">Monthly collected amount · illustrative</p>
+              <p className="text-[12.5px] font-bold text-mc-navy">
+                Collection Trend
+              </p>
+              <p className="text-[10px] text-mc-muted">
+                Monthly collected amount · illustrative
+              </p>
             </div>
-            <span className="mc-mono text-[10px] font-semibold text-mc-teal">78% of target</span>
+            <span className="mc-mono text-[10px] font-semibold text-mc-teal">
+              78% of target
+            </span>
           </div>
-          <svg viewBox="0 0 480 165" className="mt-4 h-[150px] w-full" role="img" aria-label="Illustrative upward collection trend chart">
+          <svg
+            viewBox="0 0 480 165"
+            className="mt-4 h-[150px] w-full"
+            role="img"
+            aria-label="Illustrative upward collection trend chart"
+          >
             <defs>
               <linearGradient id="mcAreaFill" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#0d9488" stopOpacity="0.24" />
@@ -165,12 +219,36 @@ function OverviewPanel() {
               </linearGradient>
             </defs>
             {[32, 72, 112, 152].map((y) => (
-              <line key={y} x1="0" y1={y} x2="480" y2={y} stroke="#e2e8f0" strokeDasharray="4 4" />
+              <line
+                key={y}
+                x1="0"
+                y1={y}
+                x2="480"
+                y2={y}
+                stroke="#e2e8f0"
+                strokeDasharray="4 4"
+              />
             ))}
             <path d={area} fill="url(#mcAreaFill)" />
-            <path d={line} fill="none" stroke="#0d9488" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="mc-chart-line" />
+            <path
+              d={line}
+              fill="none"
+              stroke="#0d9488"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="mc-chart-line"
+            />
             {chartPoints.map(([x, y], i) => (
-              <circle key={i} cx={x} cy={y} r="4" fill="#fff" stroke="#0d9488" strokeWidth="2.5" />
+              <circle
+                key={i}
+                cx={x}
+                cy={y}
+                r="4"
+                fill="#fff"
+                stroke="#0d9488"
+                strokeWidth="2.5"
+              />
             ))}
           </svg>
           <div className="mc-mono flex justify-between text-[9px] text-mc-muted">
@@ -181,16 +259,27 @@ function OverviewPanel() {
         </div>
 
         <div className="rounded-xl border border-mc-line bg-white p-4">
-          <p className="text-[12.5px] font-bold text-mc-navy">Recent Transactions</p>
+          <p className="text-[12.5px] font-bold text-mc-navy">
+            Recent Transactions
+          </p>
           <div className="mt-2 divide-y divide-mc-line/70">
             {DEMO_TRANSACTIONS.slice(0, 3).map((t) => (
-              <div key={t.id} className="flex items-center justify-between gap-2 py-2.5">
+              <div
+                key={t.id}
+                className="flex items-center justify-between gap-2 py-2.5"
+              >
                 <div className="min-w-0">
-                  <p className="truncate text-[11px] font-semibold text-mc-navy">{t.member}</p>
-                  <p className="truncate text-[9.5px] text-mc-muted">{t.type} · {t.branch}</p>
+                  <p className="truncate text-[11px] font-semibold text-mc-navy">
+                    {t.member}
+                  </p>
+                  <p className="truncate text-[9.5px] text-mc-muted">
+                    {t.type} · {t.branch}
+                  </p>
                 </div>
                 <div className="shrink-0 text-right">
-                  <p className="mc-mono text-[11px] font-semibold text-mc-navy">{t.amount}</p>
+                  <p className="mc-mono text-[11px] font-semibold text-mc-navy">
+                    {t.amount}
+                  </p>
                   <StatusPill status={t.status} className="mt-1" />
                 </div>
               </div>
@@ -211,9 +300,21 @@ function LoansPanel() {
           { label: "Pending Review", value: "23", tone: "text-amber-600" },
           { label: "Completed", value: "312", tone: "text-mc-teal" },
         ].map((item) => (
-          <div key={item.label} className="rounded-xl border border-mc-line bg-white p-3.5">
-            <p className="mc-mono text-[9px] uppercase tracking-[0.09em] text-mc-muted">{item.label}</p>
-            <p className={cn("mt-1.5 text-[20px] font-bold tracking-[-0.03em]", item.tone)}>{item.value}</p>
+          <div
+            key={item.label}
+            className="rounded-xl border border-mc-line bg-white p-3.5"
+          >
+            <p className="mc-mono text-[9px] uppercase tracking-[0.09em] text-mc-muted">
+              {item.label}
+            </p>
+            <p
+              className={cn(
+                "mt-1.5 text-[20px] font-bold tracking-[-0.03em]",
+                item.tone,
+              )}
+            >
+              {item.value}
+            </p>
           </div>
         ))}
       </div>
@@ -232,19 +333,32 @@ function LoansPanel() {
           <tbody className="divide-y divide-mc-line/70">
             {DEMO_LOANS.map((loan) => (
               <tr key={loan.id} className="text-[11.5px]">
-                <td className="mc-mono px-4 py-3 font-medium text-mc-blue">{loan.id}</td>
-                <td className="px-4 py-3 font-medium text-mc-navy">{loan.member}</td>
-                <td className="mc-mono px-4 py-3 text-mc-navy">{loan.amount}</td>
+                <td className="mc-mono px-4 py-3 font-medium text-mc-blue">
+                  {loan.id}
+                </td>
+                <td className="px-4 py-3 font-medium text-mc-navy">
+                  {loan.member}
+                </td>
+                <td className="mc-mono px-4 py-3 text-mc-navy">
+                  {loan.amount}
+                </td>
                 <td className="px-4 py-3 text-mc-slate">{loan.term}</td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2">
                     <div className="h-1.5 w-16 overflow-hidden rounded-full bg-mc-line">
-                      <div className="h-full rounded-full bg-mc-teal" style={{ width: `${loan.progress}%` }} />
+                      <div
+                        className="h-full rounded-full bg-mc-teal"
+                        style={{ width: `${loan.progress}%` }}
+                      />
                     </div>
-                    <span className="mc-mono text-[10px] text-mc-slate">{loan.progress}%</span>
+                    <span className="mc-mono text-[10px] text-mc-slate">
+                      {loan.progress}%
+                    </span>
                   </div>
                 </td>
-                <td className="px-4 py-3"><StatusPill status={loan.status} /></td>
+                <td className="px-4 py-3">
+                  <StatusPill status={loan.status} />
+                </td>
               </tr>
             ))}
           </tbody>
@@ -262,7 +376,9 @@ function BorrowersPanel() {
           <Search className="h-3.5 w-3.5" />
           Search member ID or branch…
         </div>
-        <span className="mc-mono text-[10px] text-mc-muted">1,248 sample records</span>
+        <span className="mc-mono text-[10px] text-mc-muted">
+          1,248 sample records
+        </span>
       </div>
       <div className="overflow-x-auto rounded-xl border border-mc-line bg-white">
         <table className="w-full min-w-[560px] text-left">
@@ -278,18 +394,27 @@ function BorrowersPanel() {
           <tbody className="divide-y divide-mc-line/70">
             {DEMO_BORROWERS.map((borrower) => (
               <tr key={borrower.id} className="text-[11.5px]">
-                <td className="mc-mono px-4 py-3 font-medium text-mc-blue">{borrower.id}</td>
+                <td className="mc-mono px-4 py-3 font-medium text-mc-blue">
+                  {borrower.id}
+                </td>
                 <td className="px-4 py-3 text-mc-slate">{borrower.branch}</td>
-                <td className="mc-mono px-4 py-3 text-mc-navy">{borrower.loans}</td>
-                <td className="mc-mono px-4 py-3 font-semibold text-mc-navy">{borrower.outstanding}</td>
-                <td className="px-4 py-3"><StatusPill status={borrower.status} /></td>
+                <td className="mc-mono px-4 py-3 text-mc-navy">
+                  {borrower.loans}
+                </td>
+                <td className="mc-mono px-4 py-3 font-semibold text-mc-navy">
+                  {borrower.outstanding}
+                </td>
+                <td className="px-4 py-3">
+                  <StatusPill status={borrower.status} />
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <p className="text-[10.5px] text-mc-muted">
-        Profiles are designed to link contact details, guardian information, and loan history in one view.
+        Profiles are designed to link contact details, guardian information, and
+        loan history in one view.
       </p>
     </div>
   );
@@ -302,8 +427,12 @@ function CollectionsPanel() {
         <div className="rounded-xl border border-mc-line bg-white p-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-[12.5px] font-bold text-mc-navy">Monthly Collection Overview</p>
-              <p className="text-[10px] text-mc-muted">Disbursed vs. collected · illustrative</p>
+              <p className="text-[12.5px] font-bold text-mc-navy">
+                Monthly Collection Overview
+              </p>
+              <p className="text-[10px] text-mc-muted">
+                Disbursed vs. collected · illustrative
+              </p>
             </div>
             <ArrowDownLeft className="h-4 w-4 text-mc-teal" />
           </div>
@@ -317,21 +446,33 @@ function CollectionsPanel() {
               />
             ))}
             {DEMO_MONTHLY.map((item, i) => (
-              <div key={item.month} className="relative z-10 flex h-full flex-1 items-end justify-center gap-1.5">
+              <div
+                key={item.month}
+                className="relative z-10 flex h-full flex-1 items-end justify-center gap-1.5"
+              >
                 <span
                   className="mc-chart-bar w-3 rounded-t bg-mc-blue/30 sm:w-4"
-                  style={{ height: `${item.disbursed}%`, animationDelay: `${i * 70}ms` }}
+                  style={{
+                    height: `${item.disbursed}%`,
+                    animationDelay: `${i * 70}ms`,
+                  }}
                 />
                 <span
                   className="mc-chart-bar w-3 rounded-t bg-mc-teal sm:w-4"
-                  style={{ height: `${item.collected}%`, animationDelay: `${i * 70 + 80}ms` }}
+                  style={{
+                    height: `${item.collected}%`,
+                    animationDelay: `${i * 70 + 80}ms`,
+                  }}
                 />
               </div>
             ))}
           </div>
           <div className="mt-1.5 flex justify-between px-1">
             {DEMO_MONTHLY.map((item) => (
-              <span key={item.month} className="mc-mono flex-1 text-center text-[9px] text-mc-muted">
+              <span
+                key={item.month}
+                className="mc-mono flex-1 text-center text-[9px] text-mc-muted"
+              >
                 {item.month}
               </span>
             ))}
@@ -339,13 +480,19 @@ function CollectionsPanel() {
         </div>
 
         <div className="rounded-xl border border-mc-line bg-white p-4">
-          <p className="text-[12.5px] font-bold text-mc-navy">Collection by Branch</p>
+          <p className="text-[12.5px] font-bold text-mc-navy">
+            Collection by Branch
+          </p>
           <div className="mt-3 space-y-4">
             {DEMO_BRANCHES.map((branch) => (
               <div key={branch.name}>
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-semibold text-mc-navy">{branch.name}</span>
-                  <span className="mc-mono text-mc-slate">{branch.collected}</span>
+                  <span className="font-semibold text-mc-navy">
+                    {branch.name}
+                  </span>
+                  <span className="mc-mono text-mc-slate">
+                    {branch.collected}
+                  </span>
                 </div>
                 <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-mc-line">
                   <div
@@ -353,15 +500,21 @@ function CollectionsPanel() {
                     style={{ width: `${branch.target}%` }}
                   />
                 </div>
-                <p className="mc-mono mt-1 text-[9px] text-mc-muted">{branch.target}% of sample target</p>
+                <p className="mc-mono mt-1 text-[9px] text-mc-muted">
+                  {branch.target}% of sample target
+                </p>
               </div>
             ))}
           </div>
         </div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-mc-teal/20 bg-mc-teal/6 px-4 py-3 text-[11.5px]">
-        <span className="font-semibold text-mc-navy">Planned reporting output</span>
-        <span className="text-mc-slate">Daily collection totals · Branch comparison · Outstanding exposure</span>
+        <span className="font-semibold text-mc-navy">
+          Planned reporting output
+        </span>
+        <span className="text-mc-slate">
+          Daily collection totals · Branch comparison · Outstanding exposure
+        </span>
       </div>
     </div>
   );
@@ -409,7 +562,12 @@ export function DashboardPreviewSection() {
                     : "text-mc-slate hover:text-mc-navy",
                 )}
               >
-                <tab.icon className={cn("h-4 w-4", active === tab.id ? "text-mc-blue" : "text-mc-muted")} />
+                <tab.icon
+                  className={cn(
+                    "h-4 w-4",
+                    active === tab.id ? "text-mc-blue" : "text-mc-muted",
+                  )}
+                />
                 {tab.label}
               </button>
             ))}
@@ -423,7 +581,11 @@ export function DashboardPreviewSection() {
             aria-labelledby={`tab-${active}`}
             className="mt-7"
           >
-            <Frame activeTab={active} title={current.label} subtitle="Concept layout · Illustrative sample data">
+            <Frame
+              activeTab={active}
+              title={current.label}
+              subtitle="Concept layout · Illustrative sample data"
+            >
               {active === "overview" && <OverviewPanel />}
               {active === "loans" && <LoansPanel />}
               {active === "borrowers" && <BorrowersPanel />}
@@ -433,7 +595,8 @@ export function DashboardPreviewSection() {
         </Reveal>
 
         <p className="mc-mono mt-5 text-center text-[10px] uppercase tracking-[0.14em] text-mc-muted">
-          All figures, identifiers, and transaction rows shown above are illustrative demo data
+          All figures, identifiers, and transaction rows shown above are
+          illustrative demo data
         </p>
       </div>
     </section>

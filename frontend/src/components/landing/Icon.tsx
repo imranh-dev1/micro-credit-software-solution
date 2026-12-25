@@ -88,5 +88,11 @@ export function Icon({
   strokeWidth?: number;
 }) {
   const Component = ICONS[name];
-  return <Component className={className} strokeWidth={strokeWidth} aria-hidden="true" />;
+  return (
+    <Component
+      className={className}
+      strokeWidth={strokeWidth}
+      aria-hidden="true"
+    />
+  );
 }

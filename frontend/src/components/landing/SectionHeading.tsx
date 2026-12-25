@@ -41,7 +41,9 @@ export function SectionHeading({
         >
           {index}
         </span>
-        <span className={inverted ? "text-white/60" : "text-mc-muted"}>{eyebrow}</span>
+        <span className={inverted ? "text-white/60" : "text-mc-muted"}>
+          {eyebrow}
+        </span>
       </div>
       <h2
         className={cn(

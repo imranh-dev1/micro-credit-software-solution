@@ -1,4 +1,12 @@
-import { ArrowUpRight, Briefcase, Code2, ExternalLink, Globe2, Mail, MapPin } from "lucide-react";
+import {
+  ArrowUpRight,
+  Briefcase,
+  Code2,
+  ExternalLink,
+  Globe2,
+  Mail,
+  MapPin,
+} from "lucide-react";
 import { CONTACT, DEVELOPER } from "./landing-data";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
@@ -15,7 +23,10 @@ export function DeveloperSection() {
     <section id="about-developer" className="mc-section py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="relative overflow-hidden rounded-[28px] bg-mc-navy px-6 py-12 text-white shadow-[0_40px_90px_-45px_rgba(7,20,39,0.7)] sm:px-10 sm:py-16 lg:px-14">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+          >
             <div className="mc-grid-pattern absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
             <div className="absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.16),transparent_68%)]" />
             <div className="absolute -bottom-32 -left-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.18),transparent_68%)]" />
@@ -44,14 +55,18 @@ export function DeveloperSection() {
                       <h3 className="text-[22px] font-bold tracking-[-0.03em] text-white">
                         {DEVELOPER.name}
                       </h3>
-                      <p className="text-[13px] font-medium text-teal-300">{DEVELOPER.role}</p>
+                      <p className="text-[13px] font-medium text-teal-300">
+                        {DEVELOPER.role}
+                      </p>
                       <p className="mc-mono mt-1 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-white/55">
                         <MapPin className="h-3 w-3" /> {DEVELOPER.location}
                       </p>
                     </div>
                   </div>
 
-                  <p className="text-[13.5px] leading-relaxed text-white/75">{DEVELOPER.summary}</p>
+                  <p className="text-[13.5px] leading-relaxed text-white/75">
+                    {DEVELOPER.summary}
+                  </p>
 
                   <div className="border-t border-white/10 pt-5">
                     <p className="mc-mono mb-3 text-[10px] uppercase tracking-[0.14em] text-white/45">
@@ -62,8 +77,16 @@ export function DeveloperSection() {
                         <a
                           key={link.label}
                           href={link.href}
-                          target={link.href.startsWith("mailto:") ? undefined : "_blank"}
-                          rel={link.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                          target={
+                            link.href.startsWith("mailto:")
+                              ? undefined
+                              : "_blank"
+                          }
+                          rel={
+                            link.href.startsWith("mailto:")
+                              ? undefined
+                              : "noopener noreferrer"
+                          }
                           className="group inline-flex items-center justify-between gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 text-[12px] font-medium text-white/85 transition-all hover:border-teal-300/40 hover:bg-white/10 hover:text-white"
                         >
                           <span className="inline-flex items-center gap-2">
@@ -80,7 +103,9 @@ export function DeveloperSection() {
                     <p className="mc-mono text-[9px] uppercase tracking-[0.14em] text-white/45">
                       Languages
                     </p>
-                    <p className="mt-1 text-[12px] text-white/80">{DEVELOPER.languages}</p>
+                    <p className="mt-1 text-[12px] text-white/80">
+                      {DEVELOPER.languages}
+                    </p>
                   </div>
                 </div>
               </Reveal>
@@ -103,7 +128,9 @@ export function DeveloperSection() {
                         >
                           <div className="flex flex-wrap items-start justify-between gap-2">
                             <div>
-                              <h4 className="text-[14.5px] font-bold text-white">{role.role}</h4>
+                              <h4 className="text-[14.5px] font-bold text-white">
+                                {role.role}
+                              </h4>
                               <p className="mt-0.5 text-[12.5px] font-medium text-teal-300">
                                 {role.company} · {role.location}
                               </p>
@@ -114,7 +141,10 @@ export function DeveloperSection() {
                           </div>
                           <ul className="mt-3.5 space-y-2">
                             {role.highlights.map((item) => (
-                              <li key={item} className="flex gap-2 text-[12.5px] leading-relaxed text-white/70">
+                              <li
+                                key={item}
+                                className="flex gap-2 text-[12.5px] leading-relaxed text-white/70"
+                              >
                                 <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-teal-300" />
                                 {item}
                               </li>
@@ -136,7 +166,10 @@ export function DeveloperSection() {
                     </div>
                     <div className="grid gap-3 sm:grid-cols-2">
                       {DEVELOPER.skills.map((group) => (
-                        <div key={group.label} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                        <div
+                          key={group.label}
+                          className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
+                        >
                           <p className="mc-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-teal-300">
                             {group.label}
                           </p>
@@ -183,7 +216,8 @@ export function DeveloperSection() {
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-300 hover:text-white"
                             >
-                              {project.linkLabel} <ArrowUpRight className="h-3 w-3" />
+                              {project.linkLabel}{" "}
+                              <ArrowUpRight className="h-3 w-3" />
                             </a>
                             <a
                               href={project.secondaryHref}
@@ -191,7 +225,8 @@ export function DeveloperSection() {
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 text-[11px] font-semibold text-white/65 hover:text-white"
                             >
-                              {project.secondaryLabel} <ArrowUpRight className="h-3 w-3" />
+                              {project.secondaryLabel}{" "}
+                              <ArrowUpRight className="h-3 w-3" />
                             </a>
                           </div>
                         </article>

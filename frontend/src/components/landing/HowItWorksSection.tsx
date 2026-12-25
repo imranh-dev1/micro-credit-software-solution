@@ -5,7 +5,10 @@ import { SectionHeading } from "./SectionHeading";
 
 export function HowItWorksSection() {
   return (
-    <section id="how-it-works" className="mc-section relative overflow-hidden py-20 sm:py-28">
+    <section
+      id="how-it-works"
+      className="mc-section relative overflow-hidden py-20 sm:py-28"
+    >
       <div
         aria-hidden="true"
         className="mc-dot-pattern pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]"
@@ -32,7 +35,10 @@ export function HowItWorksSection() {
                 <div className="relative h-full rounded-2xl border border-mc-line bg-white p-6 shadow-[0_8px_30px_-24px_rgba(11,27,51,0.3)]">
                   <div className="flex items-center justify-between">
                     <span className="relative z-10 grid h-12 w-12 place-items-center rounded-xl bg-mc-navy text-white shadow-[0_10px_24px_-12px_rgba(11,27,51,0.75)]">
-                      <Icon name={item.icon} className="h-5 w-5 text-teal-300" />
+                      <Icon
+                        name={item.icon}
+                        className="h-5 w-5 text-teal-300"
+                      />
                     </span>
                     <span className="mc-mono text-[26px] font-bold leading-none text-mc-line">
                       {item.step}

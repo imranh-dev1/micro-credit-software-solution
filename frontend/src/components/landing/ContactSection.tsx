@@ -1,6 +1,15 @@
 "use client";
 
-import { ArrowUpRight, Code2, Github, Info, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
+import {
+  ArrowUpRight,
+  Code2,
+  Github,
+  Info,
+  Linkedin,
+  Mail,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { CONTACT } from "./landing-data";
 import { Reveal } from "./Reveal";
@@ -48,7 +57,10 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="mc-section relative overflow-hidden py-20 sm:py-28">
+    <section
+      id="contact"
+      className="mc-section relative overflow-hidden py-20 sm:py-28"
+    >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="mc-grid-pattern absolute inset-0 [mask-image:radial-gradient(ellipse_at_50%_20%,black,transparent_70%)]" />
         <div className="mc-glow-one absolute bottom-[-25%] right-[-10%] h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(13,148,136,0.12),transparent_68%)]" />
@@ -77,8 +89,16 @@ export function ContactSection() {
                     <a
                       key={channel.label}
                       href={channel.href}
-                      target={channel.href.startsWith("mailto:") ? undefined : "_blank"}
-                      rel={channel.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                      target={
+                        channel.href.startsWith("mailto:")
+                          ? undefined
+                          : "_blank"
+                      }
+                      rel={
+                        channel.href.startsWith("mailto:")
+                          ? undefined
+                          : "noopener noreferrer"
+                      }
                       className="group flex items-center justify-between gap-4 py-3.5 transition-colors hover:text-mc-blue"
                     >
                       <span className="flex min-w-0 items-center gap-3">
@@ -100,7 +120,8 @@ export function ContactSection() {
                 </div>
                 <p className="mt-4 flex items-center gap-2 border-t border-mc-line pt-4 text-[11.5px] text-mc-muted">
                   <Phone className="h-3.5 w-3.5 text-mc-teal" />
-                  Based in {CONTACT.location} · Open to product demos & business inquiries
+                  Based in {CONTACT.location} · Open to product demos & business
+                  inquiries
                 </p>
               </div>
             </Reveal>
@@ -115,7 +136,8 @@ export function ContactSection() {
                     Request a Demo
                   </h3>
                   <p className="mt-1 text-[13px] text-mc-slate">
-                    Tell me a little about your organization and what you would like to see.
+                    Tell me a little about your organization and what you would
+                    like to see.
                   </p>
                 </div>
                 <span className="mc-mono rounded-full border border-mc-line bg-mc-canvas px-2.5 py-1 text-[9.5px] uppercase tracking-[0.12em] text-mc-muted">
@@ -123,10 +145,17 @@ export function ContactSection() {
                 </span>
               </div>
 
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate={false}>
+              <form
+                onSubmit={handleSubmit}
+                className="mt-6 space-y-4"
+                noValidate={false}
+              >
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="demo-name" className="mb-1.5 block text-[12.5px] font-semibold text-mc-navy">
+                    <label
+                      htmlFor="demo-name"
+                      className="mb-1.5 block text-[12.5px] font-semibold text-mc-navy"
+                    >
                       Name <span className="text-mc-blue">*</span>
                     </label>
                     <input
@@ -140,7 +169,10 @@ export function ContactSection() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="demo-organization" className="mb-1.5 block text-[12.5px] font-semibold text-mc-navy">
+                    <label
+                      htmlFor="demo-organization"
+                      className="mb-1.5 block text-[12.5px] font-semibold text-mc-navy"
+                    >
                       Organization Name <span className="text-mc-blue">*</span>
                     </label>
                     <input
@@ -157,7 +189,10 @@ export function ContactSection() {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="demo-email" className="mb-1.5 block text-[12.5px] font-semibold text-mc-navy">
+                    <label
+                      htmlFor="demo-email"
+                      className="mb-1.5 block text-[12.5px] font-semibold text-mc-navy"
+                    >
                       Email Address <span className="text-mc-blue">*</span>
                     </label>
                     <input
@@ -171,7 +206,10 @@ export function ContactSection() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="demo-phone" className="mb-1.5 block text-[12.5px] font-semibold text-mc-navy">
+                    <label
+                      htmlFor="demo-phone"
+                      className="mb-1.5 block text-[12.5px] font-semibold text-mc-navy"
+                    >
                       Phone Number
                     </label>
                     <input
@@ -186,7 +224,10 @@ export function ContactSection() {
                 </div>
 
                 <div>
-                  <label htmlFor="demo-message" className="mb-1.5 block text-[12.5px] font-semibold text-mc-navy">
+                  <label
+                    htmlFor="demo-message"
+                    className="mb-1.5 block text-[12.5px] font-semibold text-mc-navy"
+                  >
                     Message <span className="text-mc-blue">*</span>
                   </label>
                   <textarea
@@ -215,23 +256,36 @@ export function ContactSection() {
                   <p>
                     {notice ? (
                       <>
-                        <strong className="font-semibold text-mc-navy">Not submitted yet.</strong> This
-                        homepage form is a UI preview and requires backend integration before it can
-                        send requests. Please reach out directly via{" "}
-                        <a href={`mailto:${CONTACT.email}`} className="font-semibold text-mc-blue underline underline-offset-2">
+                        <strong className="font-semibold text-mc-navy">
+                          Not submitted yet.
+                        </strong>{" "}
+                        This homepage form is a UI preview and requires backend
+                        integration before it can send requests. Please reach
+                        out directly via{" "}
+                        <a
+                          href={`mailto:${CONTACT.email}`}
+                          className="font-semibold text-mc-blue underline underline-offset-2"
+                        >
                           {CONTACT.email}
                         </a>{" "}
                         or{" "}
-                        <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-mc-blue underline underline-offset-2">
+                        <a
+                          href={CONTACT.whatsapp}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-mc-blue underline underline-offset-2"
+                        >
                           WhatsApp
                         </a>
                         .
                       </>
                     ) : (
                       <>
-                        <strong className="font-semibold text-mc-navy">Form UI preview:</strong>{" "}
-                        Submission requires backend integration. Until then, please use the direct
-                        contact channels shown here.
+                        <strong className="font-semibold text-mc-navy">
+                          Form UI preview:
+                        </strong>{" "}
+                        Submission requires backend integration. Until then,
+                        please use the direct contact channels shown here.
                       </>
                     )}
                   </p>

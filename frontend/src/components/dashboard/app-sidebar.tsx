@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import * as React from "react"
+import * as React from "react";
 import {
   AudioWaveform,
   BookOpen,
@@ -12,8 +12,8 @@ import {
   PieChart,
   Settings2,
   SquareTerminal,
-} from "lucide-react"
- 
+} from "lucide-react";
+
 import {
   Sidebar,
   SidebarContent,
@@ -21,11 +21,11 @@ import {
   SidebarHeader,
   SidebarRail,
   SidebarTrigger,
-} from "@/components/ui/sidebar"
-import { TeamSwitcher } from "./team-switcher"
-import { NavMain } from "./nav-main"
-import { NavProjects } from "./nav-projects"
-import { NavUser } from "./nav-user"
+} from "@/components/ui/sidebar";
+import { TeamSwitcher } from "./team-switcher";
+import { NavMain } from "./nav-main";
+import { NavProjects } from "./nav-projects";
+import { NavUser } from "./nav-user";
 
 // This is sample data.
 const data = {
@@ -155,15 +155,14 @@ const data = {
       icon: MapIcon,
     },
   ],
-}
+};
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar collapsible="icon" {...props}>
-      <SidebarHeader>
+      <SidebarHeader className="flex flex-row items-center gap-2">
         <TeamSwitcher teams={data.teams} />
-            <SidebarTrigger className="ml-1" />
-
+        <SidebarTrigger className="ml-1" />
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} />
@@ -174,5 +173,5 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
-  )
+  );
 }

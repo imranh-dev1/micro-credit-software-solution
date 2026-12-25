@@ -1,4 +1,12 @@
-import { ArrowDownLeft, ArrowUpRight, BarChart3, Building2, LayoutDashboard, Users, Wallet } from "lucide-react";
+import {
+  ArrowDownLeft,
+  ArrowUpRight,
+  BarChart3,
+  Building2,
+  LayoutDashboard,
+  Users,
+  Wallet,
+} from "lucide-react";
 import { AnimatedNumber } from "./Reveal";
 import { DEMO_METRICS, DEMO_MONTHLY, DEMO_TRANSACTIONS } from "./landing-data";
 import { DemoDataBadge, StatusPill } from "./SectionHeading";
@@ -45,7 +53,9 @@ export function HeroDashboard() {
                 <span className="grid h-7 w-7 place-items-center rounded-lg bg-white/10 text-teal-300">
                   <BarChart3 className="h-3.5 w-3.5" />
                 </span>
-                <span className="text-[12px] font-semibold tracking-tight text-white">MicroCredit</span>
+                <span className="text-[12px] font-semibold tracking-tight text-white">
+                  MicroCredit
+                </span>
               </div>
               <p className="mc-mono px-2 pb-2 text-[9px] uppercase tracking-[0.15em] text-white/35">
                 Workspace
@@ -55,14 +65,14 @@ export function HeroDashboard() {
                   <div
                     key={item.label}
                     className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[11px] font-medium ${
-                      item.active
-                        ? "bg-white/12 text-white"
-                        : "text-white/55"
+                      item.active ? "bg-white/12 text-white" : "text-white/55"
                     }`}
                   >
                     <item.icon className="h-3.5 w-3.5" />
                     {item.label}
-                    {item.active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-teal-300" />}
+                    {item.active && (
+                      <span className="ml-auto h-1.5 w-1.5 rounded-full bg-teal-300" />
+                    )}
                   </div>
                 ))}
               </div>
@@ -72,7 +82,9 @@ export function HeroDashboard() {
                 <Building2 className="h-3.5 w-3.5 text-teal-300" />
                 Dhaka Central
               </div>
-              <p className="mc-mono mt-1 text-[9px] text-white/40">Branch view · Sample</p>
+              <p className="mc-mono mt-1 text-[9px] text-white/40">
+                Branch view · Sample
+              </p>
             </div>
           </aside>
 
@@ -80,8 +92,12 @@ export function HeroDashboard() {
           <div className="min-w-0 flex-1 bg-[#f8fafc] p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-[15px] font-bold tracking-tight text-mc-navy">Overview Dashboard</h3>
-                <p className="mt-0.5 text-[11px] text-mc-muted">Portfolio snapshot · Sample figures in BDT</p>
+                <h3 className="text-[15px] font-bold tracking-tight text-mc-navy">
+                  Overview Dashboard
+                </h3>
+                <p className="mt-0.5 text-[11px] text-mc-muted">
+                  Portfolio snapshot · Sample figures in BDT
+                </p>
               </div>
               <span className="mc-mono rounded-lg border border-mc-line bg-white px-2.5 py-1 text-[10px] text-mc-slate">
                 Jan – Jun 2026
@@ -104,17 +120,24 @@ export function HeroDashboard() {
                       <Icon className="h-3.5 w-3.5 shrink-0 text-mc-blue/70" />
                     </div>
                     <div className="mt-2 truncate text-[16px] font-bold tracking-[-0.03em] text-mc-navy sm:text-[18px]">
-                      <AnimatedNumber value={metric.value} prefix={metric.prefix} />
+                      <AnimatedNumber
+                        value={metric.value}
+                        prefix={metric.prefix}
+                      />
                     </div>
                     <div className="mt-1 flex items-center gap-1 text-[10px] font-semibold">
                       <span
                         className={
-                          metric.tone === "amber" ? "text-amber-600" : "text-emerald-600"
+                          metric.tone === "amber"
+                            ? "text-amber-600"
+                            : "text-emerald-600"
                         }
                       >
                         {metric.trend}
                       </span>
-                      <span className="font-normal text-mc-muted">vs. prior period</span>
+                      <span className="font-normal text-mc-muted">
+                        vs. prior period
+                      </span>
                     </div>
                   </div>
                 );
@@ -126,12 +149,22 @@ export function HeroDashboard() {
               <div className="rounded-xl border border-mc-line/90 bg-white p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-[12px] font-bold text-mc-navy">Loan Collection Overview</p>
-                    <p className="text-[10px] text-mc-muted">Disbursed vs. collected (sample)</p>
+                    <p className="text-[12px] font-bold text-mc-navy">
+                      Loan Collection Overview
+                    </p>
+                    <p className="text-[10px] text-mc-muted">
+                      Disbursed vs. collected (sample)
+                    </p>
                   </div>
                   <div className="flex items-center gap-3 text-[9px] font-medium text-mc-slate">
-                    <span className="flex items-center gap-1"><i className="h-2 w-2 rounded-sm bg-mc-blue/35" />Disbursed</span>
-                    <span className="flex items-center gap-1"><i className="h-2 w-2 rounded-sm bg-mc-teal" />Collected</span>
+                    <span className="flex items-center gap-1">
+                      <i className="h-2 w-2 rounded-sm bg-mc-blue/35" />
+                      Disbursed
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <i className="h-2 w-2 rounded-sm bg-mc-teal" />
+                      Collected
+                    </span>
                   </div>
                 </div>
 
@@ -145,21 +178,33 @@ export function HeroDashboard() {
                     />
                   ))}
                   {DEMO_MONTHLY.map((item, i) => (
-                    <div key={item.month} className="relative z-10 flex h-full flex-1 items-end justify-center gap-1">
+                    <div
+                      key={item.month}
+                      className="relative z-10 flex h-full flex-1 items-end justify-center gap-1"
+                    >
                       <span
                         className="mc-chart-bar w-2.5 rounded-t-[3px] bg-mc-blue/35 sm:w-3.5"
-                        style={{ height: `${item.disbursed}%`, animationDelay: `${i * 80}ms` }}
+                        style={{
+                          height: `${item.disbursed}%`,
+                          animationDelay: `${i * 80}ms`,
+                        }}
                       />
                       <span
                         className="mc-chart-bar w-2.5 rounded-t-[3px] bg-gradient-to-t from-mc-teal to-teal-400 sm:w-3.5"
-                        style={{ height: `${item.collected}%`, animationDelay: `${i * 80 + 90}ms` }}
+                        style={{
+                          height: `${item.collected}%`,
+                          animationDelay: `${i * 80 + 90}ms`,
+                        }}
                       />
                     </div>
                   ))}
                 </div>
                 <div className="mt-1.5 flex justify-between px-1">
                   {DEMO_MONTHLY.map((item) => (
-                    <span key={item.month} className="mc-mono flex-1 text-center text-[9px] text-mc-muted">
+                    <span
+                      key={item.month}
+                      className="mc-mono flex-1 text-center text-[9px] text-mc-muted"
+                    >
                       {item.month}
                     </span>
                   ))}
@@ -168,18 +213,31 @@ export function HeroDashboard() {
 
               <div className="rounded-xl border border-mc-line/90 bg-white p-3.5">
                 <div className="flex items-center justify-between">
-                  <p className="text-[12px] font-bold text-mc-navy">Recent Transactions</p>
-                  <span className="mc-mono text-[9px] text-mc-muted">Latest 4</span>
+                  <p className="text-[12px] font-bold text-mc-navy">
+                    Recent Transactions
+                  </p>
+                  <span className="mc-mono text-[9px] text-mc-muted">
+                    Latest 4
+                  </span>
                 </div>
                 <div className="mt-2.5 divide-y divide-mc-line/70">
                   {DEMO_TRANSACTIONS.map((txn) => (
-                    <div key={txn.id} className="flex items-center justify-between gap-2 py-2">
+                    <div
+                      key={txn.id}
+                      className="flex items-center justify-between gap-2 py-2"
+                    >
                       <div className="min-w-0">
-                        <p className="truncate text-[11px] font-semibold text-mc-navy">{txn.member}</p>
-                        <p className="truncate text-[9.5px] text-mc-muted">{txn.type} · {txn.id}</p>
+                        <p className="truncate text-[11px] font-semibold text-mc-navy">
+                          {txn.member}
+                        </p>
+                        <p className="truncate text-[9.5px] text-mc-muted">
+                          {txn.type} · {txn.id}
+                        </p>
                       </div>
                       <div className="flex shrink-0 flex-col items-end gap-1">
-                        <span className="mc-mono text-[11px] font-semibold text-mc-navy">{txn.amount}</span>
+                        <span className="mc-mono text-[11px] font-semibold text-mc-navy">
+                          {txn.amount}
+                        </span>
                         <StatusPill status={txn.status} />
                       </div>
                     </div>
@@ -197,7 +255,9 @@ export function HeroDashboard() {
           <span className="mc-mono text-[11px] font-bold">78%</span>
         </div>
         <div>
-          <p className="text-[11px] font-bold text-mc-navy">Collection progress</p>
+          <p className="text-[11px] font-bold text-mc-navy">
+            Collection progress
+          </p>
           <p className="text-[10px] text-mc-muted">Illustrative monthly view</p>
         </div>
         <ArrowUpRight className="h-3.5 w-3.5 text-mc-teal" />

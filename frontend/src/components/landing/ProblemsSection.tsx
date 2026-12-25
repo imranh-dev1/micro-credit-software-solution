@@ -5,7 +5,10 @@ import { SectionHeading } from "./SectionHeading";
 
 export function ProblemsSection() {
   return (
-    <section id="problems" className="mc-section relative border-y border-mc-line bg-white py-20 sm:py-28">
+    <section
+      id="problems"
+      className="mc-section relative border-y border-mc-line bg-white py-20 sm:py-28"
+    >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -15,14 +18,16 @@ export function ProblemsSection() {
               title={
                 <>
                   Microfinance teams do more than lend.{" "}
-                  <span className="text-mc-muted">They keep every record straight.</span>
+                  <span className="text-mc-muted">
+                    They keep every record straight.
+                  </span>
                 </>
               }
               description="When borrower data, installments, and collections live in separate files, daily operations become slow and error-prone. Here is what a centralized platform is designed to change."
             />
             <div className="mc-mono hidden shrink-0 items-center gap-2 rounded-xl border border-mc-line bg-mc-canvas px-4 py-2.5 text-[11px] font-medium text-mc-slate lg:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-mc-teal" />
-              8 common operational bottlenecks
+              <span className="h-1.5 w-1.5 rounded-full bg-mc-teal" />8 common
+              operational bottlenecks
             </div>
           </div>
         </Reveal>
@@ -53,7 +58,9 @@ export function ProblemsSection() {
                   <p className="mc-mono mb-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-mc-teal">
                     How the software helps
                   </p>
-                  <p className="text-[12.5px] leading-relaxed text-mc-slate">{problem.approach}</p>
+                  <p className="text-[12.5px] leading-relaxed text-mc-slate">
+                    {problem.approach}
+                  </p>
                 </div>
               </article>
             </Reveal>

@@ -19,9 +19,9 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sections = NAV_LINKS.map((link) => document.querySelector(link.href)).filter(
-      (el): el is Element => Boolean(el),
-    );
+    const sections = NAV_LINKS.map((link) =>
+      document.querySelector(link.href),
+    ).filter((el): el is Element => Boolean(el));
     if (!sections.length || typeof IntersectionObserver === "undefined") return;
 
     const observer = new IntersectionObserver(
@@ -64,7 +64,10 @@ export function Navbar() {
           <BrandLogo />
         </a>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center gap-1 lg:flex"
+        >
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}

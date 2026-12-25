@@ -17,7 +17,10 @@ const PILLARS = [
 
 export function WhyChooseSection() {
   return (
-    <section id="why-us" className="mc-section relative border-y border-mc-line bg-white py-20 sm:py-28">
+    <section
+      id="why-us"
+      className="mc-section relative border-y border-mc-line bg-white py-20 sm:py-28"
+    >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
@@ -36,8 +39,8 @@ export function WhyChooseSection() {
                   Engineering foundations
                 </p>
                 <p className="mt-2 text-[13px] leading-relaxed text-mc-slate">
-                  Built with technologies the developer uses in production SaaS and marketplace
-                  applications.
+                  Built with technologies the developer uses in production SaaS
+                  and marketplace applications.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {PILLARS.map((pillar) => (

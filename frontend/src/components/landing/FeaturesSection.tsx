@@ -12,10 +12,14 @@ type Filter = "All" | (typeof FEATURE_GROUPS)[number];
 
 export function FeaturesSection() {
   const [filter, setFilter] = useState<Filter>("All");
-  const visible = filter === "All" ? FEATURES : FEATURES.filter((f) => f.group === filter);
+  const visible =
+    filter === "All" ? FEATURES : FEATURES.filter((f) => f.group === filter);
 
   return (
-    <section id="features" className="mc-section relative overflow-hidden py-20 sm:py-28">
+    <section
+      id="features"
+      className="mc-section relative overflow-hidden py-20 sm:py-28"
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-[-15%] top-[8%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(29,78,216,0.08),transparent_70%)]"
@@ -29,7 +33,9 @@ export function FeaturesSection() {
               title={
                 <>
                   Everything your team needs,{" "}
-                  <span className="text-mc-blue">in one deliberate system.</span>
+                  <span className="text-mc-blue">
+                    in one deliberate system.
+                  </span>
                 </>
               }
               description="A modular set of capabilities planned for micro-credit operations — from borrower intake and loan servicing to collections, access control, and reporting."
@@ -45,10 +51,13 @@ export function FeaturesSection() {
           <div className="mt-8 flex items-start gap-3 rounded-2xl border border-mc-blue/15 bg-mc-soft/80 px-4 py-3.5 text-[12.5px] leading-relaxed text-mc-slate sm:px-5">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-mc-blue" />
             <p>
-              <strong className="font-semibold text-mc-navy">Development stage:</strong> The platform
-              is actively being built. The capabilities listed here are proposed modules on the
-              product roadmap rather than completed features, and all interface previews on this page
-              are illustrative concepts.
+              <strong className="font-semibold text-mc-navy">
+                Development stage:
+              </strong>{" "}
+              The platform is actively being built. The capabilities listed here
+              are proposed modules on the product roadmap rather than completed
+              features, and all interface previews on this page are illustrative
+              concepts.
             </p>
           </div>
         </Reveal>
