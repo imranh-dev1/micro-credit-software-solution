@@ -22,9 +22,9 @@ export function FeaturesSection() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-15%] top-[8%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(29,78,216,0.08),transparent_70%)]"
+        className="pointer-events-none absolute right-[-15%] top-[8%] w-105 h-105 rounded-full bg-[radial-gradient(circle,rgba(29,78,216,0.08),transparent_70%)]"
       />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative mx-auto container px-5 sm:px-8">
         <Reveal>
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <SectionHeading
@@ -92,7 +92,7 @@ export function FeaturesSection() {
               <article className="mc-card-hover group relative flex h-full flex-col rounded-2xl border border-mc-line bg-white p-5 sm:p-6">
                 <div className="flex items-start justify-between gap-3">
                   <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-mc-soft to-mc-teal/10 text-mc-blue transition-colors duration-300 group-hover:from-mc-blue group-hover:to-mc-teal group-hover:text-white">
-                    <Icon name={feature.icon} className="h-5 w-5" />
+                    {/* <Icon name={feature.icon} className="h-5 w-5" /> */}
                   </span>
                   <span className="mc-mono rounded-full border border-mc-line bg-mc-canvas px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.1em] text-mc-muted">
                     Planned

@@ -17,13 +17,13 @@ export function Hero() {
     >
       {/* Layered background atmosphere */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="mc-grid-pattern absolute inset-0 [mask-image:linear-gradient(to_bottom,black_15%,transparent_85%)]" />
+        <div className="mc-grid-pattern absolute inset-0 mask-[linear-gradient(to_bottom,black_15%,transparent_85%)]" />
         <div className="mc-glow-one absolute -top-40 right-[-10%] h-[540px] w-[540px] rounded-full bg-[radial-gradient(circle,rgba(29,78,216,0.13),transparent_68%)] blur-2xl" />
         <div className="mc-glow-two absolute bottom-[-20%] left-[-12%] h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(13,148,136,0.12),transparent_68%)] blur-2xl" />
       </div>
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10 xl:gap-16">
-        <div className="max-w-[600px]">
+      <div className="relative mx-auto grid container max-h-screen items-center gap-14 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10 xl:gap-16">
+        <div className="max-w-150">
           <div
             className="mc-hero-enter inline-flex items-center gap-2 rounded-full border border-mc-blue/15 bg-white/80 px-3 py-1.5 shadow-[0_4px_16px_-10px_rgba(11,27,51,0.2)] backdrop-blur"
             style={{ animationDelay: "40ms" }}
