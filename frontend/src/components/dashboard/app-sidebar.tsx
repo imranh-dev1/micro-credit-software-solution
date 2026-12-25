@@ -116,8 +116,8 @@ const data = {
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
-    <Sidebar collapsible="icon" {...props} >
-      <SidebarHeader className="flex flex-row items-center gap-2">  
+    <Sidebar collapsible="icon" {...props}>
+      <SidebarHeader className="flex flex-row items-center gap-2">
         <SidebarTrigger size={"lg"} className="bg-primary" />
       </SidebarHeader>
       <SidebarContent>

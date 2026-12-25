@@ -38,7 +38,7 @@ export function NavMain({
       <SidebarGroupLabel>Platform</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
-          <Collapsible 
+          <Collapsible
             key={item.title}
             defaultOpen={item.isActive}
             className="group/collapsible"
@@ -56,7 +56,10 @@ export function NavMain({
                   {item.items?.map((subItem) => (
                     <SidebarMenuSubItem key={subItem.title}>
                       <SidebarMenuSubButton>
-                        <Link className="w-full h-full flex items-center" href={subItem.url}>
+                        <Link
+                          className="w-full h-full flex items-center"
+                          href={subItem.url}
+                        >
                           <span>{subItem.title}</span>
                         </Link>
                       </SidebarMenuSubButton>
