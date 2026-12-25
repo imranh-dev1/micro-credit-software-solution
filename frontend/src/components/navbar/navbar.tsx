@@ -27,6 +27,7 @@ import {
 } from "@/components/ui/sheet";
 import Link from "next/link";
 import Image from "next/image";
+
 interface MenuItem {
   title: string;
   url: string;
@@ -35,7 +36,7 @@ interface MenuItem {
   items?: MenuItem[];
 }
 
-interface Navbar1Props {
+interface NavbarProps {
   className?: string;
   logo?: {
     url: string;
@@ -50,7 +51,7 @@ interface Navbar1Props {
       title: string;
       url: string;
     };
-    signup: {
+    contactMe: {
       title: string;
       url: string;
     };
@@ -65,7 +66,13 @@ const Navbar = ({
     title: "Shadcnblocks.com",
   },
   menu = [
-    { title: "Home", url: "#" },
+    { title: "Home", url: "/" },
+    { title: "Features", url: "#features" },
+    { title: "Solutions", url: "#solutions" },
+    { title: "How It Works", url: "#how-it-works" },
+    { title: "About Developer", url: "#about-developer" },
+    { title: "About Developer", url: "#about-developer" },
+    { title: "Contact", url: "#contact" },
     {
       title: "Products",
       url: "#",
@@ -138,10 +145,10 @@ const Navbar = ({
   ],
   auth = {
     login: { title: "Login", url: "#" },
-    signup: { title: "Sign up", url: "#" },
+    contactMe: { title: "Contact Me", url: "#" },
   },
   className,
-}: Navbar1Props) => {
+}: NavbarProps) => {
   return (
     <section className={cn("py-4", className)}>
       <div className="container">
@@ -153,6 +160,8 @@ const Navbar = ({
               <Image
                 src={logo.src}
                 className="max-h-8 dark:invert"
+                width={100}
+                height={100}
                 alt={logo.alt}
               />
               <span className="text-lg font-semibold tracking-tighter">
@@ -178,10 +187,10 @@ const Navbar = ({
             </Button>
             <Button
               size="sm"
-              render={<Link href={auth.signup.url} />}
+              render={<Link href={auth.contactMe.url} />}
               nativeButton={false}
             >
-              {auth.signup.title}
+              {auth.contactMe.title}
             </Button>
           </div>
         </nav>
@@ -194,6 +203,8 @@ const Navbar = ({
               <Image
                 src={logo.src}
                 className="max-h-8 dark:invert"
+                width={100}
+                height={100}
                 alt={logo.alt}
               />
             </Link>
@@ -208,6 +219,8 @@ const Navbar = ({
                       <Image
                         src={logo.src}
                         className="max-h-8 dark:invert"
+                        width={100}
+                        height={100}
                         alt={logo.alt}
                       />
                     </Link>
@@ -227,10 +240,10 @@ const Navbar = ({
                       {auth.login.title}
                     </Button>
                     <Button
-                      render={<Link href={auth.signup.url} />}
+                      render={<Link href={auth.contactMe.url} />}
                       nativeButton={false}
                     >
-                      {auth.signup.title}
+                      {auth.contactMe.title}
                     </Button>
                   </div>
                 </div>
