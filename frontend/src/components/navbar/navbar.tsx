@@ -98,13 +98,13 @@ export function Navbar() {
             Contact Me
           </Link>
           <Link
-            href="#contact"
+            href="/login"
             className={buttonVariants({
               size: "sm",
               className: "text-xs font-medium",
             })}
           >
-            Request a Demo
+            Login
           </Link>
         </div>
 
