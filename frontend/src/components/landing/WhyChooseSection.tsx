@@ -1,4 +1,8 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Minus } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { Icon } from "./Icon";
 import { BENEFITS } from "./landing-data";
 import { Reveal } from "./Reveal";
@@ -15,78 +19,133 @@ const PILLARS = [
   "Modular architecture",
 ];
 
+const COMPARISON = [
+  {
+    area: "Record keeping",
+    manual: "Paper registers and separate spreadsheets",
+    proposed: "Linked borrower, loan, and transaction records",
+  },
+  {
+    area: "Installments & interest",
+    manual: "Repeated hand calculations and reconciliation",
+    proposed: "Structured schedules and rule-based calculations",
+  },
+  {
+    area: "Reporting & oversight",
+    manual: "Totals compiled manually at period end",
+    proposed: "Dashboards and summaries designed around daily activity",
+  },
+];
+
 export function WhyChooseSection() {
   return (
-    <section
-      id="why-us"
-      className="mc-section relative border-y border-mc-line bg-white py-20 sm:py-28"
-    >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <Reveal>
-              <SectionHeading
-                index="07"
-                eyebrow="Why choose this solution"
-                title="Practical value, backed by sound engineering."
-                description="The goal is not just to digitize paperwork — it is to give microfinance teams a dependable, clear, and scalable way to run daily operations."
-              />
-            </Reveal>
-
-            <Reveal delay={80}>
-              <div className="mt-8 overflow-hidden rounded-2xl border border-mc-line bg-mc-canvas p-5 sm:p-6">
-                <p className="mc-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-mc-blue">
+    <section id="why-us" className="mc-section border-y border-border bg-card">
+      <div className="mx-auto container px-5 py-20 sm:px-8 sm:py-24">
+        <Reveal>
+          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+            <SectionHeading
+              index="07"
+              eyebrow="Why choose this solution"
+              title="Practical value, backed by sound engineering."
+              description="The goal is not just to digitize paperwork — it is to give microfinance teams a dependable, clear, and scalable way to run daily operations."
+            />
+            <Card className="bg-background">
+              <CardContent className="p-5">
+                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-chart-1">
                   Engineering foundations
                 </p>
-                <p className="mt-2 text-[13px] leading-relaxed text-mc-slate">
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                   Built with technologies the developer uses in production SaaS
                   and marketplace applications.
                 </p>
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-1.5">
                   {PILLARS.map((pillar) => (
-                    <span
+                    <Badge
                       key={pillar}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-mc-line bg-white px-2.5 py-1.5 text-[11.5px] font-medium text-mc-navy"
+                      variant="outline"
+                      className="font-normal"
                     >
-                      <Check className="h-3 w-3 text-mc-teal" />
                       {pillar}
-                    </span>
+                    </Badge>
                   ))}
                 </div>
                 <a
                   href="#about-developer"
-                  className="group mt-5 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-mc-blue hover:text-mc-navy"
+                  className={buttonVariants({
+                    variant: "link",
+                    size: "sm",
+                    className: "mt-3 gap-1.5 px-0 text-xs font-semibold",
+                  })}
                 >
                   About the developer
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="size-3.5" />
                 </a>
+              </CardContent>
+            </Card>
+          </div>
+        </Reveal>
+
+        <Reveal delay={60}>
+          <div className="mt-12 overflow-x-auto border border-border bg-background">
+            <table className="w-full min-w-[640px] text-left">
+              <thead>
+                <tr className="border-b border-border bg-muted/40 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                  <th className="px-5 py-3 font-medium">Operation</th>
+                  <th className="px-5 py-3 font-medium">Manual workflow</th>
+                  <th className="px-5 py-3 font-medium text-chart-1">
+                    Proposed platform
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border text-[12.5px]">
+                {COMPARISON.map((row) => (
+                  <tr key={row.area}>
+                    <td className="px-5 py-4 font-semibold text-foreground">
+                      {row.area}
+                    </td>
+                    <td className="px-5 py-4 text-muted-foreground">
+                      <span className="inline-flex items-start gap-2">
+                        <Minus className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+                        {row.manual}
+                      </span>
+                    </td>
+                    <td className="px-5 py-4 text-foreground">
+                      <span className="inline-flex items-start gap-2">
+                        <Check className="mt-0.5 size-3.5 shrink-0 text-chart-1" />
+                        {row.proposed}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
+        <div className="mt-12 grid gap-x-12 border-t border-border sm:grid-cols-2">
+          {BENEFITS.map((benefit, index) => (
+            <Reveal key={benefit.number} delay={Math.min(index, 3) * 40}>
+              <div className="flex gap-4 border-b border-border py-5">
+                <span className="font-mono text-[10px] font-medium text-chart-1">
+                  {benefit.number}
+                </span>
+                <Icon
+                  name={benefit.icon}
+                  className="size-4 shrink-0 text-chart-1"
+                />
+                <div>
+                  <h3 className="font-heading text-[14.5px] font-bold tracking-tight text-foreground">
+                    {benefit.title}
+                  </h3>
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">
+                    {benefit.description}
+                  </p>
+                </div>
               </div>
             </Reveal>
-          </div>
-
-          <div className="overflow-hidden rounded-2xl border border-mc-line bg-mc-canvas/60">
-            {BENEFITS.map((benefit, index) => (
-              <Reveal key={benefit.number} delay={Math.min(index, 4) * 45}>
-                <div className="group flex items-start gap-4 border-b border-mc-line px-5 py-5 transition-colors duration-300 last:border-b-0 hover:bg-white sm:gap-5 sm:px-7 sm:py-6">
-                  <span className="mc-mono mt-1 w-7 shrink-0 text-[11px] font-semibold text-mc-blue/70">
-                    {benefit.number}
-                  </span>
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-mc-line bg-white text-mc-blue transition-all duration-300 group-hover:border-mc-teal/35 group-hover:bg-mc-teal group-hover:text-white">
-                    <Icon name={benefit.icon} className="h-[18px] w-[18px]" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-[15px] font-bold tracking-[-0.02em] text-mc-navy">
-                      {benefit.title}
-                    </h3>
-                    <p className="mt-1 text-[13px] leading-relaxed text-mc-slate">
-                      {benefit.description}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          ))}
         </div>
+        <Separator className="mt-10" />
       </div>
     </section>
   );

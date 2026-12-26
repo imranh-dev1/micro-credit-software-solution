@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 export function Reveal({
   children,
@@ -33,7 +33,7 @@ export function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -53,7 +53,7 @@ export function Reveal({
 export function AnimatedNumber({
   value,
   prefix = "",
-  duration = 1300,
+  duration = 1100,
 }: {
   value: number;
   prefix?: string;

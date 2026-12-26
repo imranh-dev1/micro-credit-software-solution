@@ -3,17 +3,54 @@
 import {
   ArrowUpRight,
   Code2,
-  Github,
   Info,
-  Linkedin,
   Mail,
   MessageCircle,
   Phone,
 } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { type FormEvent, useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Separator } from "@/components/ui/separator";
+import { Textarea } from "@/components/ui/textarea";
 import { CONTACT } from "./landing-data";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
+
+function LinkedInGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.45c0-1.3-.02-2.97-1.81-2.97-1.81 0-2.09 1.42-2.09 2.88V21h-4V9Z" />
+    </svg>
+  );
+}
+
+function GitHubGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-1.96c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.19a11.05 11.05 0 0 1 5.79 0c2.21-1.5 3.18-1.19 3.18-1.19.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z" />
+    </svg>
+  );
+}
 
 const CHANNELS = [
   {
@@ -32,13 +69,13 @@ const CHANNELS = [
     label: "LinkedIn",
     value: "linkedin.com/in/imranh-dev1",
     href: CONTACT.linkedin,
-    icon: Linkedin,
+    icon: LinkedInGlyph,
   },
   {
     label: "GitHub",
     value: "github.com/imranh-dev1",
     href: CONTACT.github,
-    icon: Github,
+    icon: GitHubGlyph,
   },
   {
     label: "Portfolio",
@@ -57,206 +94,195 @@ export function ContactSection() {
   };
 
   return (
-    <section
-      id="contact"
-      className="mc-section relative overflow-hidden py-20 sm:py-28"
-    >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="mc-grid-pattern absolute inset-0 [mask-image:radial-gradient(ellipse_at_50%_20%,black,transparent_70%)]" />
-        <div className="mc-glow-one absolute bottom-[-25%] right-[-10%] h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(13,148,136,0.12),transparent_68%)]" />
-      </div>
+    <section id="contact" className="mc-section bg-background">
+      <div className="mx-auto grid container gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div>
+          <Reveal>
+            <SectionHeading
+              index="08"
+              eyebrow="Get in touch"
+              title="Ready to Simplify Your Microfinance Operations?"
+              description="Let's discuss how a centralized micro-credit management solution could support your organization's daily workflows."
+            />
+          </Reveal>
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          {/* Conversion copy + direct channels */}
-          <div>
-            <Reveal>
-              <SectionHeading
-                index="08"
-                eyebrow="Get in touch"
-                title="Ready to Simplify Your Microfinance Operations?"
-                description="Let's discuss how a centralized micro-credit management solution can improve your organization's daily operations."
-              />
-            </Reveal>
-
-            <Reveal delay={80}>
-              <div className="mt-8 rounded-2xl border border-mc-line bg-white p-5 shadow-[0_12px_36px_-28px_rgba(11,27,51,0.35)] sm:p-6">
-                <p className="mc-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-mc-blue">
-                  Direct contact channels
-                </p>
-                <div className="mt-4 divide-y divide-mc-line/80">
-                  {CHANNELS.map((channel) => (
-                    <a
-                      key={channel.label}
-                      href={channel.href}
-                      target={
-                        channel.href.startsWith("mailto:")
-                          ? undefined
-                          : "_blank"
-                      }
-                      rel={
-                        channel.href.startsWith("mailto:")
-                          ? undefined
-                          : "noopener noreferrer"
-                      }
-                      className="group flex items-center justify-between gap-4 py-3.5 transition-colors hover:text-mc-blue"
-                    >
-                      <span className="flex min-w-0 items-center gap-3">
-                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-mc-soft text-mc-blue transition-colors group-hover:bg-mc-blue group-hover:text-white">
-                          <channel.icon className="h-4 w-4" />
+          <Reveal delay={70}>
+            <div className="mt-9">
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-chart-1">
+                Direct contact channels
+              </p>
+              <div className="mt-3 divide-y divide-border border-y border-border">
+                {CHANNELS.map((channel) => (
+                  <a
+                    key={channel.label}
+                    href={channel.href}
+                    target={
+                      channel.href.startsWith("mailto:") ? undefined : "_blank"
+                    }
+                    rel={
+                      channel.href.startsWith("mailto:")
+                        ? undefined
+                        : "noopener noreferrer"
+                    }
+                    className="group flex items-center justify-between gap-4 py-3.5 transition-colors hover:text-chart-1"
+                  >
+                    <span className="flex min-w-0 items-center gap-3">
+                      <span className="grid size-8 shrink-0 place-items-center border border-border bg-card text-chart-1">
+                        <channel.icon className="size-3.5" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block font-mono text-[9.5px] uppercase tracking-[0.1em] text-muted-foreground">
+                          {channel.label}
                         </span>
-                        <span className="min-w-0">
-                          <span className="block text-[10px] font-medium uppercase tracking-[0.08em] text-mc-muted">
-                            {channel.label}
-                          </span>
-                          <span className="block truncate text-[13px] font-semibold text-mc-navy group-hover:text-mc-blue">
-                            {channel.value}
-                          </span>
+                        <span className="block truncate text-xs font-semibold text-foreground">
+                          {channel.value}
                         </span>
                       </span>
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-mc-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-mc-blue" />
-                    </a>
-                  ))}
-                </div>
-                <p className="mt-4 flex items-center gap-2 border-t border-mc-line pt-4 text-[11.5px] text-mc-muted">
-                  <Phone className="h-3.5 w-3.5 text-mc-teal" />
-                  Based in {CONTACT.location} · Open to product demos & business
-                  inquiries
-                </p>
+                    </span>
+                    <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-chart-1" />
+                  </a>
+                ))}
               </div>
-            </Reveal>
-          </div>
+              <p className="mt-4 flex items-center gap-2 text-[11.5px] text-muted-foreground">
+                <Phone className="size-3.5 text-chart-1" />
+                Based in {CONTACT.location} · Open to product demos &amp;
+                business inquiries
+              </p>
+            </div>
+          </Reveal>
+        </div>
 
-          {/* Demo request form UI */}
-          <Reveal delay={100}>
-            <div className="rounded-[24px] border border-mc-line bg-white p-6 shadow-[0_32px_80px_-44px_rgba(11,27,51,0.35)] sm:p-8">
+        <Reveal delay={90}>
+          <Card className="bg-card">
+            <CardHeader className="border-b border-border pb-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h3 className="text-[19px] font-bold tracking-[-0.03em] text-mc-navy">
+                  <CardTitle className="font-heading text-[19px] font-bold tracking-tight">
                     Request a Demo
-                  </h3>
-                  <p className="mt-1 text-[13px] text-mc-slate">
+                  </CardTitle>
+                  <CardDescription className="mt-1 text-xs">
                     Tell me a little about your organization and what you would
                     like to see.
-                  </p>
+                  </CardDescription>
                 </div>
-                <span className="mc-mono rounded-full border border-mc-line bg-mc-canvas px-2.5 py-1 text-[9.5px] uppercase tracking-[0.12em] text-mc-muted">
+                <Badge
+                  variant="outline"
+                  className="font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground"
+                >
                   Form preview
-                </span>
+                </Badge>
               </div>
+            </CardHeader>
+            <CardContent className="pt-5">
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <FieldGroup className="gap-4">
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Field>
+                      <FieldLabel
+                        htmlFor="demo-name"
+                        className="text-[11.5px] font-semibold"
+                      >
+                        Name <span className="text-chart-1">*</span>
+                      </FieldLabel>
+                      <Input
+                        id="demo-name"
+                        name="name"
+                        required
+                        autoComplete="name"
+                        placeholder="Your full name"
+                        className="h-9"
+                      />
+                    </Field>
+                    <Field>
+                      <FieldLabel
+                        htmlFor="demo-organization"
+                        className="text-[11.5px] font-semibold"
+                      >
+                        Organization Name{" "}
+                        <span className="text-chart-1">*</span>
+                      </FieldLabel>
+                      <Input
+                        id="demo-organization"
+                        name="organization"
+                        required
+                        autoComplete="organization"
+                        placeholder="NGO, MFI, or cooperative"
+                        className="h-9"
+                      />
+                    </Field>
+                  </div>
 
-              <form
-                onSubmit={handleSubmit}
-                className="mt-6 space-y-4"
-                noValidate={false}
-              >
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="demo-name"
-                      className="mb-1.5 block text-[12.5px] font-semibold text-mc-navy"
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Field>
+                      <FieldLabel
+                        htmlFor="demo-email"
+                        className="text-[11.5px] font-semibold"
+                      >
+                        Email Address <span className="text-chart-1">*</span>
+                      </FieldLabel>
+                      <Input
+                        id="demo-email"
+                        name="email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        placeholder="you@organization.org"
+                        className="h-9"
+                      />
+                    </Field>
+                    <Field>
+                      <FieldLabel
+                        htmlFor="demo-phone"
+                        className="text-[11.5px] font-semibold"
+                      >
+                        Phone Number
+                      </FieldLabel>
+                      <Input
+                        id="demo-phone"
+                        name="phone"
+                        type="tel"
+                        autoComplete="tel"
+                        placeholder="+880 …"
+                        className="h-9"
+                      />
+                    </Field>
+                  </div>
+
+                  <Field>
+                    <FieldLabel
+                      htmlFor="demo-message"
+                      className="text-[11.5px] font-semibold"
                     >
-                      Name <span className="text-mc-blue">*</span>
-                    </label>
-                    <input
-                      id="demo-name"
-                      name="name"
-                      type="text"
+                      Message <span className="text-chart-1">*</span>
+                    </FieldLabel>
+                    <Textarea
+                      id="demo-message"
+                      name="message"
                       required
-                      autoComplete="name"
-                      placeholder="Your full name"
-                      className="w-full rounded-xl border border-mc-line bg-mc-canvas/50 px-3.5 py-3 text-[13.5px] text-mc-navy outline-none transition-all placeholder:text-mc-muted/70 focus:border-mc-blue focus:bg-white focus:ring-3 focus:ring-mc-blue/12"
+                      rows={4}
+                      placeholder="Share what you would like to discuss or see in a demo…"
                     />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="demo-organization"
-                      className="mb-1.5 block text-[12.5px] font-semibold text-mc-navy"
-                    >
-                      Organization Name <span className="text-mc-blue">*</span>
-                    </label>
-                    <input
-                      id="demo-organization"
-                      name="organization"
-                      type="text"
-                      required
-                      autoComplete="organization"
-                      placeholder="NGO, MFI, or cooperative"
-                      className="w-full rounded-xl border border-mc-line bg-mc-canvas/50 px-3.5 py-3 text-[13.5px] text-mc-navy outline-none transition-all placeholder:text-mc-muted/70 focus:border-mc-blue focus:bg-white focus:ring-3 focus:ring-mc-blue/12"
-                    />
-                  </div>
-                </div>
+                  </Field>
+                </FieldGroup>
 
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="demo-email"
-                      className="mb-1.5 block text-[12.5px] font-semibold text-mc-navy"
-                    >
-                      Email Address <span className="text-mc-blue">*</span>
-                    </label>
-                    <input
-                      id="demo-email"
-                      name="email"
-                      type="email"
-                      required
-                      autoComplete="email"
-                      placeholder="you@organization.org"
-                      className="w-full rounded-xl border border-mc-line bg-mc-canvas/50 px-3.5 py-3 text-[13.5px] text-mc-navy outline-none transition-all placeholder:text-mc-muted/70 focus:border-mc-blue focus:bg-white focus:ring-3 focus:ring-mc-blue/12"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="demo-phone"
-                      className="mb-1.5 block text-[12.5px] font-semibold text-mc-navy"
-                    >
-                      Phone Number
-                    </label>
-                    <input
-                      id="demo-phone"
-                      name="phone"
-                      type="tel"
-                      autoComplete="tel"
-                      placeholder="+880 …"
-                      className="w-full rounded-xl border border-mc-line bg-mc-canvas/50 px-3.5 py-3 text-[13.5px] text-mc-navy outline-none transition-all placeholder:text-mc-muted/70 focus:border-mc-blue focus:bg-white focus:ring-3 focus:ring-mc-blue/12"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="demo-message"
-                    className="mb-1.5 block text-[12.5px] font-semibold text-mc-navy"
-                  >
-                    Message <span className="text-mc-blue">*</span>
-                  </label>
-                  <textarea
-                    id="demo-message"
-                    name="message"
-                    required
-                    rows={4}
-                    placeholder="Share what you would like to discuss or see in a demo…"
-                    className="w-full resize-y rounded-xl border border-mc-line bg-mc-canvas/50 px-3.5 py-3 text-[13.5px] text-mc-navy outline-none transition-all placeholder:text-mc-muted/70 focus:border-mc-blue focus:bg-white focus:ring-3 focus:ring-mc-blue/12"
-                  />
-                </div>
-
-                <button
+                <Button
                   type="submit"
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-mc-navy px-6 py-3.5 text-[14px] font-semibold text-white shadow-[0_16px_34px_-14px_rgba(11,27,51,0.7)] transition-all hover:bg-mc-blue hover:shadow-[0_18px_36px_-14px_rgba(29,78,216,0.5)]"
+                  size="lg"
+                  className="w-full gap-2 text-xs font-semibold"
                 >
                   Request a Demo
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </button>
+                  <ArrowUpRight className="size-4" />
+                </Button>
 
                 <div
                   aria-live="polite"
-                  className="flex items-start gap-2.5 rounded-xl border border-mc-blue/20 bg-mc-soft px-3.5 py-3 text-[12px] leading-relaxed text-mc-slate"
+                  className="flex items-start gap-2.5 border border-chart-1/30 bg-accent/40 p-3.5 text-[11.5px] leading-relaxed text-muted-foreground"
                 >
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-mc-blue" />
+                  <Info className="mt-0.5 size-4 shrink-0 text-chart-1" />
                   <p>
                     {notice ? (
                       <>
-                        <strong className="font-semibold text-mc-navy">
+                        <strong className="font-semibold text-foreground">
                           Not submitted yet.
                         </strong>{" "}
                         This homepage form is a UI preview and requires backend
@@ -264,7 +290,7 @@ export function ContactSection() {
                         out directly via{" "}
                         <a
                           href={`mailto:${CONTACT.email}`}
-                          className="font-semibold text-mc-blue underline underline-offset-2"
+                          className="font-semibold text-chart-1 underline underline-offset-2"
                         >
                           {CONTACT.email}
                         </a>{" "}
@@ -273,7 +299,7 @@ export function ContactSection() {
                           href={CONTACT.whatsapp}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-semibold text-mc-blue underline underline-offset-2"
+                          className="font-semibold text-chart-1 underline underline-offset-2"
                         >
                           WhatsApp
                         </a>
@@ -281,7 +307,7 @@ export function ContactSection() {
                       </>
                     ) : (
                       <>
-                        <strong className="font-semibold text-mc-navy">
+                        <strong className="font-semibold text-foreground">
                           Form UI preview:
                         </strong>{" "}
                         Submission requires backend integration. Until then,
@@ -291,9 +317,10 @@ export function ContactSection() {
                   </p>
                 </div>
               </form>
-            </div>
-          </Reveal>
-        </div>
+              <Separator className="mt-5" />
+            </CardContent>
+          </Card>
+        </Reveal>
       </div>
     </section>
   );

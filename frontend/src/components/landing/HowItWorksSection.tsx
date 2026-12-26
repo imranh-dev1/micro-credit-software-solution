@@ -1,3 +1,6 @@
+import { ArrowRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 import { Icon } from "./Icon";
 import { HOW_IT_WORKS } from "./landing-data";
 import { Reveal } from "./Reveal";
@@ -5,60 +8,60 @@ import { SectionHeading } from "./SectionHeading";
 
 export function HowItWorksSection() {
   return (
-    <section
-      id="how-it-works"
-      className="mc-section relative overflow-hidden py-20 sm:py-28"
-    >
-      <div
-        aria-hidden="true"
-        className="mc-dot-pattern pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]"
-      />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+    <section id="how-it-works" className="mc-section bg-background">
+      <div className="mx-auto container px-5 py-20 sm:px-8 sm:py-24">
         <Reveal>
-          <SectionHeading
-            index="04"
-            eyebrow="How it works"
-            title="A clear path from setup to daily insight."
-            description="The intended workflow is straightforward for branch staff and leadership alike — four connected stages designed around real microfinance operations."
-          />
+          <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
+            <SectionHeading
+              index="04"
+              eyebrow="How it works"
+              title="A clear path from setup to daily insight."
+              description="The intended workflow is straightforward for branch staff and leadership alike — four connected stages designed around real microfinance operations."
+            />
+            <div className="hidden justify-end lg:flex">
+              <Badge
+                variant="outline"
+                className="font-mono text-[10px] uppercase tracking-[0.12em]"
+              >
+                4 connected stages · Proposed workflow
+              </Badge>
+            </div>
+          </div>
         </Reveal>
 
-        <div className="relative mt-14">
-          {/* Connector line */}
-          <div
-            aria-hidden="true"
-            className="absolute left-6 top-6 hidden h-[2px] w-[calc(100%-3rem)] bg-gradient-to-r from-mc-blue/30 via-mc-teal/35 to-mc-teal/10 lg:block"
-          />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {HOW_IT_WORKS.map((item, index) => (
-              <Reveal key={item.step} delay={index * 90}>
-                <div className="relative h-full rounded-2xl border border-mc-line bg-white p-6 shadow-[0_8px_30px_-24px_rgba(11,27,51,0.3)]">
-                  <div className="flex items-center justify-between">
-                    <span className="relative z-10 grid h-12 w-12 place-items-center rounded-xl bg-mc-navy text-white shadow-[0_10px_24px_-12px_rgba(11,27,51,0.75)]">
-                      <Icon
-                        name={item.icon}
-                        className="h-5 w-5 text-teal-300"
-                      />
-                    </span>
-                    <span className="mc-mono text-[26px] font-bold leading-none text-mc-line">
-                      {item.step}
-                    </span>
+        <div className="mt-14 grid gap-0 border-t border-border lg:grid-cols-4">
+          {HOW_IT_WORKS.map((item, index) => (
+            <Reveal key={item.step} delay={index * 60}>
+              <div className="relative flex gap-5 border-b border-border py-7 pr-6 lg:min-h-[290px] lg:flex-col lg:gap-0 lg:border-r lg:border-b-0 lg:py-8 lg:pr-8 lg:last:border-r-0">
+                <div className="flex shrink-0 flex-col items-center">
+                  <div className="flex size-10 items-center justify-center border border-chart-1/40 bg-accent text-chart-1">
+                    <Icon name={item.icon} className="size-4" />
                   </div>
-                  <h3 className="mt-6 text-[16px] font-bold tracking-[-0.02em] text-mc-navy">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-[13px] leading-relaxed text-mc-slate">
-                    {item.description}
-                  </p>
                   {index < HOW_IT_WORKS.length - 1 && (
-                    <span className="mc-mono mt-5 inline-block text-[10px] font-medium uppercase tracking-[0.14em] text-mc-teal">
-                      Step {item.step} →
-                    </span>
+                    <>
+                      <Separator
+                        orientation="vertical"
+                        className="mt-3 min-h-10 flex-1 bg-border lg:hidden"
+                      />
+                      <ArrowRight className="mt-4 hidden size-3.5 text-chart-1 lg:block" />
+                    </>
                   )}
                 </div>
-              </Reveal>
-            ))}
-          </div>
+
+                <div className="min-w-0 pb-2 lg:mt-7 lg:pl-0">
+                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-chart-1">
+                    Stage {item.step}
+                  </p>
+                  <h3 className="mt-3 font-heading text-[16px] font-bold leading-snug tracking-tight text-foreground">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

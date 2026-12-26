@@ -1,180 +1,168 @@
+import { cn } from "cn";
 import {
   ArrowDownLeft,
-  ArrowUpRight,
   BarChart3,
   Building2,
+  Info,
   LayoutDashboard,
+  ListChecks,
   Users,
   Wallet,
 } from "lucide-react";
-import { AnimatedNumber } from "./Reveal";
+import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { DEMO_METRICS, DEMO_MONTHLY, DEMO_TRANSACTIONS } from "./landing-data";
+import { AnimatedNumber } from "./Reveal";
 import { DemoDataBadge, StatusPill } from "./SectionHeading";
 
-const SIDEBAR = [
+const NAV = [
   { label: "Overview", icon: LayoutDashboard, active: true },
   { label: "Borrowers", icon: Users, active: false },
   { label: "Loans", icon: Wallet, active: false },
+  { label: "Installments", icon: ListChecks, active: false },
   { label: "Collections", icon: ArrowDownLeft, active: false },
   { label: "Reports", icon: BarChart3, active: false },
 ];
 
-const KPI_ICONS = [Wallet, Users, ArrowDownLeft, BarChart3];
-
 export function HeroDashboard() {
   return (
-    <div className="relative mx-auto w-full max-w-[660px] lg:max-w-none">
-      {/* Ambient frame glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-6 rounded-[36px] bg-gradient-to-br from-mc-blue/15 via-transparent to-mc-teal/20 blur-2xl"
-      />
-
-      <div className="relative overflow-hidden rounded-[22px] border border-white/90 bg-white shadow-[0_36px_90px_-36px_rgba(11,27,51,0.34),0_4px_20px_-8px_rgba(11,27,51,0.08)]">
-        {/* Window chrome */}
-        <div className="flex h-11 items-center justify-between border-b border-mc-line bg-[#fbfcfe] px-4">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#fca5a5]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#fcd34d]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#6ee7b7]" />
-          </div>
-          <div className="mc-mono hidden items-center gap-2 rounded-md border border-mc-line bg-white px-3 py-1 text-[10px] text-mc-muted sm:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-mc-teal" />
-            Interface concept · Overview
-          </div>
-          <DemoDataBadge className="scale-90 origin-right sm:scale-100" />
+    <Card className="overflow-hidden">
+      {/* Application title bar */}
+      <div className="flex items-center justify-between gap-3 border-b border-border bg-muted/40 px-4 py-2.5">
+        <div className="flex items-center gap-2 text-xs font-medium text-foreground">
+          <Building2 className="size-3.5 text-chart-1" />
+          <span>MicroCredit</span>
+          <span className="text-muted-foreground">/</span>
+          <span className="text-muted-foreground">Overview</span>
         </div>
+        <div className="flex items-center gap-2">
+          <Badge
+            variant="outline"
+            className="hidden font-mono text-[10px] text-muted-foreground sm:inline-flex"
+          >
+            Jan – Jun 2026
+          </Badge>
+          <DemoDataBadge />
+        </div>
+      </div>
 
-        <div className="flex min-h-[470px]">
-          {/* Mini sidebar */}
-          <aside className="hidden w-[152px] shrink-0 flex-col justify-between border-r border-mc-line bg-mc-navy p-3.5 md:flex">
+      <div className="flex min-h-[480px]">
+        {/* Sidebar */}
+        <aside className="hidden w-[164px] shrink-0 flex-col justify-between border-r border-border bg-muted/25 p-3 md:flex">
+          <div>
+            <p className="font-mono px-2 pb-2 text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+              Workspace
+            </p>
+            <div className="space-y-0.5">
+              {NAV.map((item) => (
+                <div
+                  key={item.label}
+                  className={cn(
+                    "flex items-center gap-2 px-2 py-2 text-[11px] font-medium",
+                    item.active
+                      ? "border-l-2 border-chart-1 bg-accent text-accent-foreground"
+                      : "border-l-2 border-transparent text-muted-foreground",
+                  )}
+                >
+                  <item.icon className="size-3.5" />
+                  {item.label}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="border border-border bg-card p-2.5">
+            <p className="text-[11px] font-medium text-foreground">
+              Dhaka Central
+            </p>
+            <p className="font-mono mt-1 text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+              Sample branch view
+            </p>
+          </div>
+        </aside>
+
+        {/* Main workspace */}
+        <div className="min-w-0 flex-1 bg-background p-4 sm:p-5">
+          <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <div className="mb-5 flex items-center gap-2 px-1.5 pt-1">
-                <span className="grid h-7 w-7 place-items-center rounded-lg bg-white/10 text-teal-300">
-                  <BarChart3 className="h-3.5 w-3.5" />
-                </span>
-                <span className="text-[12px] font-semibold tracking-tight text-white">
-                  MicroCredit
-                </span>
-              </div>
-              <p className="mc-mono px-2 pb-2 text-[9px] uppercase tracking-[0.15em] text-white/35">
-                Workspace
-              </p>
-              <div className="space-y-1">
-                {SIDEBAR.map((item) => (
-                  <div
-                    key={item.label}
-                    className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[11px] font-medium ${
-                      item.active ? "bg-white/12 text-white" : "text-white/55"
-                    }`}
-                  >
-                    <item.icon className="h-3.5 w-3.5" />
-                    {item.label}
-                    {item.active && (
-                      <span className="ml-auto h-1.5 w-1.5 rounded-full bg-teal-300" />
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="rounded-xl border border-white/10 bg-white/5 p-2.5">
-              <div className="flex items-center gap-2 text-[10px] font-medium text-white/85">
-                <Building2 className="h-3.5 w-3.5 text-teal-300" />
-                Dhaka Central
-              </div>
-              <p className="mc-mono mt-1 text-[9px] text-white/40">
-                Branch view · Sample
+              <h2 className="font-heading text-[15px] font-bold tracking-tight text-foreground">
+                Portfolio Overview
+              </h2>
+              <p className="mt-0.5 text-[11px] text-muted-foreground">
+                Disbursement, collections, and outstanding exposure
               </p>
             </div>
-          </aside>
+            <Badge variant="secondary" className="font-mono text-[10px]">
+              BDT · Sample
+            </Badge>
+          </div>
 
-          {/* Main canvas */}
-          <div className="min-w-0 flex-1 bg-[#f8fafc] p-4 sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 className="text-[15px] font-bold tracking-tight text-mc-navy">
-                  Overview Dashboard
-                </h3>
-                <p className="mt-0.5 text-[11px] text-mc-muted">
-                  Portfolio snapshot · Sample figures in BDT
-                </p>
-              </div>
-              <span className="mc-mono rounded-lg border border-mc-line bg-white px-2.5 py-1 text-[10px] text-mc-slate">
-                Jan – Jun 2026
-              </span>
-            </div>
-
-            {/* KPI strip */}
-            <div className="mt-4 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-              {DEMO_METRICS.map((metric, i) => {
-                const Icon = KPI_ICONS[i];
-                return (
-                  <div
-                    key={metric.label}
-                    className="rounded-xl border border-mc-line/90 bg-white p-3 shadow-[0_2px_8px_-6px_rgba(11,27,51,0.12)]"
-                  >
+          <div className="mt-4 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+            {DEMO_METRICS.map((metric, i) => {
+              const Icon = [Wallet, Users, ArrowDownLeft, BarChart3][i];
+              return (
+                <Card key={metric.label} size="sm" className="bg-card">
+                  <CardContent className="p-3">
                     <div className="flex items-center justify-between gap-1">
-                      <span className="mc-mono text-[9px] font-medium uppercase tracking-[0.08em] text-mc-muted">
+                      <span className="font-mono text-[9px] uppercase tracking-[0.06em] text-muted-foreground">
                         {metric.label}
                       </span>
-                      <Icon className="h-3.5 w-3.5 shrink-0 text-mc-blue/70" />
+                      <Icon className="size-3.5 shrink-0 text-chart-1" />
                     </div>
-                    <div className="mt-2 truncate text-[16px] font-bold tracking-[-0.03em] text-mc-navy sm:text-[18px]">
+                    <div className="mt-2 truncate font-heading text-[16px] font-bold tracking-tight text-foreground">
                       <AnimatedNumber
                         value={metric.value}
                         prefix={metric.prefix}
                       />
                     </div>
-                    <div className="mt-1 flex items-center gap-1 text-[10px] font-semibold">
-                      <span
-                        className={
-                          metric.tone === "amber"
-                            ? "text-amber-600"
-                            : "text-emerald-600"
-                        }
-                      >
-                        {metric.trend}
-                      </span>
-                      <span className="font-normal text-mc-muted">
-                        vs. prior period
-                      </span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+                    <p className="font-mono mt-1 text-[10px] text-muted-foreground">
+                      <span className="text-chart-1">{metric.trend}</span> vs.
+                      prior
+                    </p>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
 
-            {/* Chart + transactions */}
-            <div className="mt-3.5 grid gap-3.5 xl:grid-cols-[1.12fr_1fr]">
-              <div className="rounded-xl border border-mc-line/90 bg-white p-3.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="mt-3 grid gap-3 xl:grid-cols-[1.15fr_1fr]">
+            <Card className="bg-card">
+              <CardHeader className="px-3.5 pt-3.5 pb-0">
+                <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-[12px] font-bold text-mc-navy">
-                      Loan Collection Overview
-                    </p>
-                    <p className="text-[10px] text-mc-muted">
-                      Disbursed vs. collected (sample)
-                    </p>
+                    <CardTitle className="text-[12px]">
+                      Disbursed vs. Collected
+                    </CardTitle>
+                    <CardDescription className="text-[10px]">
+                      Monthly comparison · illustrative
+                    </CardDescription>
                   </div>
-                  <div className="flex items-center gap-3 text-[9px] font-medium text-mc-slate">
+                  <div className="flex items-center gap-2.5 pt-0.5 font-mono text-[9px] text-muted-foreground">
                     <span className="flex items-center gap-1">
-                      <i className="h-2 w-2 rounded-sm bg-mc-blue/35" />
+                      <i className="size-2 bg-chart-1" />
                       Disbursed
                     </span>
                     <span className="flex items-center gap-1">
-                      <i className="h-2 w-2 rounded-sm bg-mc-teal" />
+                      <i className="size-2 bg-chart-2" />
                       Collected
                     </span>
                   </div>
                 </div>
-
-                <div className="relative mt-4 flex h-[128px] items-end justify-between gap-2 border-b border-mc-line px-1">
+              </CardHeader>
+              <CardContent className="px-3.5 pb-3.5">
+                <div className="relative mt-3 flex h-[112px] items-end justify-between gap-2 border-b border-border px-1">
                   {[25, 50, 75, 100].map((line) => (
                     <span
                       key={line}
                       aria-hidden="true"
                       style={{ bottom: `${line}%` }}
-                      className="pointer-events-none absolute inset-x-0 border-t border-dashed border-mc-line/80"
+                      className="pointer-events-none absolute inset-x-0 border-t border-dashed border-border"
                     />
                   ))}
                   {DEMO_MONTHLY.map((item, i) => (
@@ -183,17 +171,17 @@ export function HeroDashboard() {
                       className="relative z-10 flex h-full flex-1 items-end justify-center gap-1"
                     >
                       <span
-                        className="mc-chart-bar w-2.5 rounded-t-[3px] bg-mc-blue/35 sm:w-3.5"
+                        className="mc-chart-bar w-2.5 bg-chart-1 sm:w-3.5"
                         style={{
                           height: `${item.disbursed}%`,
-                          animationDelay: `${i * 80}ms`,
+                          animationDelay: `${i * 70}ms`,
                         }}
                       />
                       <span
-                        className="mc-chart-bar w-2.5 rounded-t-[3px] bg-gradient-to-t from-mc-teal to-teal-400 sm:w-3.5"
+                        className="mc-chart-bar w-2.5 bg-chart-2 sm:w-3.5"
                         style={{
                           height: `${item.collected}%`,
-                          animationDelay: `${i * 80 + 90}ms`,
+                          animationDelay: `${i * 70 + 80}ms`,
                         }}
                       />
                     </div>
@@ -203,39 +191,43 @@ export function HeroDashboard() {
                   {DEMO_MONTHLY.map((item) => (
                     <span
                       key={item.month}
-                      className="mc-mono flex-1 text-center text-[9px] text-mc-muted"
+                      className="font-mono flex-1 text-center text-[9px] text-muted-foreground"
                     >
                       {item.month}
                     </span>
                   ))}
                 </div>
-              </div>
+              </CardContent>
+            </Card>
 
-              <div className="rounded-xl border border-mc-line/90 bg-white p-3.5">
+            <Card className="bg-card">
+              <CardHeader className="px-3.5 pt-3.5 pb-0">
                 <div className="flex items-center justify-between">
-                  <p className="text-[12px] font-bold text-mc-navy">
+                  <CardTitle className="text-[12px]">
                     Recent Transactions
-                  </p>
-                  <span className="mc-mono text-[9px] text-mc-muted">
-                    Latest 4
+                  </CardTitle>
+                  <span className="font-mono text-[9px] text-muted-foreground">
+                    LATEST 4
                   </span>
                 </div>
-                <div className="mt-2.5 divide-y divide-mc-line/70">
+              </CardHeader>
+              <CardContent className="px-3.5 pb-3.5">
+                <div className="mt-2 divide-y divide-border">
                   {DEMO_TRANSACTIONS.map((txn) => (
                     <div
                       key={txn.id}
                       className="flex items-center justify-between gap-2 py-2"
                     >
                       <div className="min-w-0">
-                        <p className="truncate text-[11px] font-semibold text-mc-navy">
+                        <p className="truncate text-[11px] font-semibold text-foreground">
                           {txn.member}
                         </p>
-                        <p className="truncate text-[9.5px] text-mc-muted">
+                        <p className="truncate text-[9.5px] text-muted-foreground">
                           {txn.type} · {txn.id}
                         </p>
                       </div>
                       <div className="flex shrink-0 flex-col items-end gap-1">
-                        <span className="mc-mono text-[11px] font-semibold text-mc-navy">
+                        <span className="font-mono text-[11px] font-medium text-foreground">
                           {txn.amount}
                         </span>
                         <StatusPill status={txn.status} />
@@ -243,25 +235,17 @@ export function HeroDashboard() {
                     </div>
                   ))}
                 </div>
-              </div>
-            </div>
+              </CardContent>
+            </Card>
           </div>
-        </div>
-      </div>
 
-      {/* Floating accent card */}
-      <div className="mc-float absolute -bottom-6 -left-3 hidden items-center gap-3 rounded-2xl border border-mc-line bg-white/95 px-4 py-3 shadow-[0_20px_45px_-22px_rgba(11,27,51,0.35)] backdrop-blur sm:flex xl:-left-8">
-        <div className="relative grid h-10 w-10 place-items-center rounded-full bg-mc-teal/10 text-mc-teal">
-          <span className="mc-mono text-[11px] font-bold">78%</span>
-        </div>
-        <div>
-          <p className="text-[11px] font-bold text-mc-navy">
-            Collection progress
+          <Separator className="mt-3" />
+          <p className="font-mono mt-2.5 flex items-center gap-1.5 text-[9.5px] uppercase tracking-[0.12em] text-muted-foreground">
+            <Info className="size-3 text-chart-1" />
+            Interface concept · Not a live application screen
           </p>
-          <p className="text-[10px] text-mc-muted">Illustrative monthly view</p>
         </div>
-        <ArrowUpRight className="h-3.5 w-3.5 text-mc-teal" />
       </div>
-    </div>
+    </Card>
   );
 }

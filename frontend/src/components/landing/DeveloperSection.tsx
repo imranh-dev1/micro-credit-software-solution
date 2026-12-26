@@ -1,253 +1,247 @@
+"use client";
+
 import {
   ArrowUpRight,
   Briefcase,
   Code2,
   ExternalLink,
-  Globe2,
   Mail,
   MapPin,
 } from "lucide-react";
+import { useState } from "react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CONTACT, DEVELOPER } from "./landing-data";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 const LINKS = [
-  { label: "LinkedIn", href: CONTACT.linkedin, icon: Globe2 },
-  { label: "GitHub", href: CONTACT.github, icon: Code2 },
-  { label: "Portfolio", href: CONTACT.portfolio, icon: ExternalLink },
-  { label: "Email", href: `mailto:${CONTACT.email}`, icon: Mail },
+  { label: "Email", href: `mailto:${CONTACT.email}` },
+  { label: "LinkedIn", href: CONTACT.linkedin },
+  { label: "GitHub", href: CONTACT.github },
+  { label: "Portfolio", href: CONTACT.portfolio },
 ];
 
 export function DeveloperSection() {
+  const [tab, setTab] = useState("experience");
+
   return (
-    <section id="about-developer" className="mc-section py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="relative overflow-hidden rounded-[28px] bg-mc-navy px-6 py-12 text-white shadow-[0_40px_90px_-45px_rgba(7,20,39,0.7)] sm:px-10 sm:py-16 lg:px-14">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-          >
-            <div className="mc-grid-pattern absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
-            <div className="absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.16),transparent_68%)]" />
-            <div className="absolute -bottom-32 -left-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.18),transparent_68%)]" />
-          </div>
+    <section id="about-developer" className="mc-section bg-background">
+      <div className="mx-auto container px-5 py-20 sm:px-8 sm:py-24">
+        <Reveal>
+          <SectionHeading
+            index="06"
+            eyebrow="About the developer"
+            title="Built by an engineer focused on reliable, maintainable software."
+            description="Meet the developer behind MicroCredit and the engineering approach shaping this platform."
+          />
+        </Reveal>
 
-          <div className="relative">
-            <Reveal>
-              <SectionHeading
-                index="06"
-                eyebrow="About the developer"
-                title="Built by an engineer focused on reliable, maintainable software."
-                description="Meet the developer behind MicroCredit and the engineering approach shaping this platform."
-                inverted
-              />
-            </Reveal>
-
-            <div className="mt-12 grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
-              {/* Developer identity */}
-              <Reveal>
-                <div className="flex flex-col gap-6 rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur sm:p-8">
-                  <div className="flex items-center gap-4">
-                    <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-mc-blue to-mc-teal text-[22px] font-bold tracking-tight text-white shadow-[0_14px_32px_-14px_rgba(45,212,191,0.7)]">
-                      IH
-                    </div>
-                    <div>
-                      <h3 className="text-[22px] font-bold tracking-[-0.03em] text-white">
-                        {DEVELOPER.name}
-                      </h3>
-                      <p className="text-[13px] font-medium text-teal-300">
-                        {DEVELOPER.role}
-                      </p>
-                      <p className="mc-mono mt-1 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-white/55">
-                        <MapPin className="h-3 w-3" /> {DEVELOPER.location}
-                      </p>
-                    </div>
-                  </div>
-
-                  <p className="text-[13.5px] leading-relaxed text-white/75">
-                    {DEVELOPER.summary}
+        <div className="mt-12 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+          <Reveal>
+            <div className="border-l-2 border-chart-1 pl-6">
+              <div className="flex items-center gap-4">
+                <Avatar size="lg" className="size-14 border border-border">
+                  <AvatarFallback className="font-heading text-lg font-bold">
+                    IH
+                  </AvatarFallback>
+                </Avatar>
+                <div>
+                  <h3 className="font-heading text-[21px] font-bold tracking-tight text-foreground">
+                    {DEVELOPER.name}
+                  </h3>
+                  <p className="text-xs font-medium text-chart-1">
+                    {DEVELOPER.role}
                   </p>
-
-                  <div className="border-t border-white/10 pt-5">
-                    <p className="mc-mono mb-3 text-[10px] uppercase tracking-[0.14em] text-white/45">
-                      Connect
-                    </p>
-                    <div className="grid grid-cols-2 gap-2.5">
-                      {LINKS.map((link) => (
-                        <a
-                          key={link.label}
-                          href={link.href}
-                          target={
-                            link.href.startsWith("mailto:")
-                              ? undefined
-                              : "_blank"
-                          }
-                          rel={
-                            link.href.startsWith("mailto:")
-                              ? undefined
-                              : "noopener noreferrer"
-                          }
-                          className="group inline-flex items-center justify-between gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 text-[12px] font-medium text-white/85 transition-all hover:border-teal-300/40 hover:bg-white/10 hover:text-white"
-                        >
-                          <span className="inline-flex items-center gap-2">
-                            <link.icon className="h-3.5 w-3.5 text-teal-300" />
-                            {link.label}
-                          </span>
-                          <ArrowUpRight className="h-3.5 w-3.5 text-white/40 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-teal-300" />
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
-                    <p className="mc-mono text-[9px] uppercase tracking-[0.14em] text-white/45">
-                      Languages
-                    </p>
-                    <p className="mt-1 text-[12px] text-white/80">
-                      {DEVELOPER.languages}
-                    </p>
-                  </div>
+                  <p className="font-mono mt-1 inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
+                    <MapPin className="size-3" />
+                    {DEVELOPER.location}
+                  </p>
                 </div>
-              </Reveal>
+              </div>
 
-              {/* Experience, skills, projects */}
-              <div className="space-y-8">
-                <Reveal delay={60}>
-                  <div>
-                    <div className="mb-4 flex items-center gap-2.5">
-                      <Briefcase className="h-4 w-4 text-teal-300" />
-                      <h3 className="mc-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70">
-                        Professional experience
-                      </h3>
-                    </div>
-                    <div className="space-y-4">
-                      {DEVELOPER.experience.map((role) => (
-                        <article
-                          key={role.company}
-                          className="rounded-2xl border border-white/10 bg-white/[0.035] p-5"
-                        >
-                          <div className="flex flex-wrap items-start justify-between gap-2">
-                            <div>
-                              <h4 className="text-[14.5px] font-bold text-white">
-                                {role.role}
-                              </h4>
-                              <p className="mt-0.5 text-[12.5px] font-medium text-teal-300">
-                                {role.company} · {role.location}
-                              </p>
-                            </div>
-                            <span className="mc-mono rounded-lg border border-white/12 px-2.5 py-1 text-[10px] text-white/65">
-                              {role.period}
-                            </span>
-                          </div>
-                          <ul className="mt-3.5 space-y-2">
-                            {role.highlights.map((item) => (
-                              <li
-                                key={item}
-                                className="flex gap-2 text-[12.5px] leading-relaxed text-white/70"
-                              >
-                                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-teal-300" />
-                                {item}
-                              </li>
-                            ))}
-                          </ul>
-                        </article>
-                      ))}
-                    </div>
-                  </div>
-                </Reveal>
+              <p className="mt-6 text-[13.5px] leading-[1.85] text-muted-foreground">
+                {DEVELOPER.summary}
+              </p>
 
-                <Reveal delay={100}>
-                  <div>
-                    <div className="mb-4 flex items-center gap-2.5">
-                      <Code2 className="h-4 w-4 text-teal-300" />
-                      <h3 className="mc-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70">
-                        Technical skills
-                      </h3>
-                    </div>
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      {DEVELOPER.skills.map((group) => (
-                        <div
-                          key={group.label}
-                          className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
-                        >
-                          <p className="mc-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-teal-300">
-                            {group.label}
-                          </p>
-                          <div className="mt-2.5 flex flex-wrap gap-1.5">
-                            {group.items.map((skill) => (
-                              <span
-                                key={skill}
-                                className="rounded-md border border-white/10 bg-white/[0.05] px-2 py-1 text-[11px] text-white/80"
-                              >
-                                {skill}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </Reveal>
+              <Separator className="my-6" />
 
-                <Reveal delay={140}>
-                  <div>
-                    <div className="mb-4 flex items-center gap-2.5">
-                      <ExternalLink className="h-4 w-4 text-teal-300" />
-                      <h3 className="mc-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70">
-                        Selected projects
-                      </h3>
-                    </div>
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      {DEVELOPER.projects.map((project) => (
-                        <article
-                          key={project.name}
-                          className="flex flex-col rounded-xl border border-white/10 bg-white/[0.03] p-4"
-                        >
-                          <h4 className="text-[13px] font-bold leading-snug text-white">
-                            {project.name}
-                          </h4>
-                          <p className="mt-1.5 flex-1 text-[11.5px] leading-relaxed text-white/65">
-                            {project.description}
-                          </p>
-                          <div className="mt-3 flex flex-wrap gap-3 border-t border-white/10 pt-3">
-                            <a
-                              href={project.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-300 hover:text-white"
-                            >
-                              {project.linkLabel}{" "}
-                              <ArrowUpRight className="h-3 w-3" />
-                            </a>
-                            <a
-                              href={project.secondaryHref}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-white/65 hover:text-white"
-                            >
-                              {project.secondaryLabel}{" "}
-                              <ArrowUpRight className="h-3 w-3" />
-                            </a>
-                          </div>
-                        </article>
-                      ))}
-                    </div>
-                  </div>
-                </Reveal>
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                Languages
+              </p>
+              <p className="mt-1.5 text-xs text-foreground">
+                {DEVELOPER.languages}
+              </p>
 
-                <Reveal delay={180}>
-                  <div className="rounded-2xl border border-teal-300/20 bg-teal-300/[0.06] p-5">
-                    <p className="mc-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-teal-300">
-                      Development approach
-                    </p>
-                    <p className="mt-2 text-[13px] leading-relaxed text-white/80">
-                      {DEVELOPER.approach}
-                    </p>
-                  </div>
-                </Reveal>
+              <p className="font-mono mt-6 text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                Connect directly
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {LINKS.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    className={buttonVariants({
+                      variant: "outline",
+                      size: "sm",
+                      className: "gap-1.5 text-[11px] font-medium",
+                    })}
+                  >
+                    {link.label}
+                    {link.href.startsWith("mailto:") ? (
+                      <Mail className="size-3" />
+                    ) : (
+                      <ArrowUpRight className="size-3" />
+                    )}
+                  </a>
+                ))}
               </div>
             </div>
-          </div>
+          </Reveal>
+
+          <Reveal delay={80}>
+            <Tabs value={tab} onValueChange={(value) => setTab(String(value))}>
+              <TabsList className="w-full justify-start gap-0 border-b border-border bg-transparent">
+                <TabsTrigger
+                  value="experience"
+                  className="gap-1.5 rounded-none border-b-2 border-b-transparent data-[active]:border-chart-1 data-[active]:bg-transparent"
+                >
+                  <Briefcase className="size-3.5" />
+                  Experience
+                </TabsTrigger>
+                <TabsTrigger
+                  value="stack"
+                  className="gap-1.5 rounded-none border-b-2 border-b-transparent data-[active]:border-chart-1 data-[active]:bg-transparent"
+                >
+                  <Code2 className="size-3.5" />
+                  Technical stack
+                </TabsTrigger>
+                <TabsTrigger
+                  value="projects"
+                  className="gap-1.5 rounded-none border-b-2 border-b-transparent data-[active]:border-chart-1 data-[active]:bg-transparent"
+                >
+                  <ExternalLink className="size-3.5" />
+                  Selected projects
+                </TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="experience" className="mt-6 space-y-4">
+                {DEVELOPER.experience.map((role) => (
+                  <Card key={role.company} className="bg-card">
+                    <CardHeader className="border-b border-border pb-3">
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                          <CardTitle className="font-heading text-[15px] font-bold">
+                            {role.role}
+                          </CardTitle>
+                          <p className="mt-1 text-xs font-medium text-chart-1">
+                            {role.company} · {role.location}
+                          </p>
+                        </div>
+                        <Badge
+                          variant="outline"
+                          className="font-mono text-[10px]"
+                        >
+                          {role.period}
+                        </Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="space-y-2">
+                        {role.highlights.map((item) => (
+                          <li
+                            key={item}
+                            className="flex gap-2.5 text-[12.5px] leading-relaxed text-muted-foreground"
+                          >
+                            <span className="mt-2 size-1 shrink-0 bg-chart-1" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </CardContent>
+                  </Card>
+                ))}
+              </TabsContent>
+
+              <TabsContent value="stack" className="mt-6">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {DEVELOPER.skills.map((group) => (
+                    <Card key={group.label} className="bg-card">
+                      <CardHeader className="pb-2">
+                        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-chart-1">
+                          {group.label}
+                        </p>
+                      </CardHeader>
+                      <CardContent className="flex flex-wrap gap-1.5">
+                        {group.items.map((skill) => (
+                          <Badge
+                            key={skill}
+                            variant="secondary"
+                            className="font-normal"
+                          >
+                            {skill}
+                          </Badge>
+                        ))}
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </TabsContent>
+
+              <TabsContent value="projects" className="mt-6 space-y-4">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {DEVELOPER.projects.map((project) => (
+                    <Card key={project.name} className="bg-card">
+                      <CardHeader className="pb-2">
+                        <CardTitle className="font-heading text-[14px] font-bold leading-snug">
+                          {project.name}
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="flex flex-1 flex-col justify-between gap-4">
+                        <p className="text-[12px] leading-relaxed text-muted-foreground">
+                          {project.description}
+                        </p>
+                        <div className="flex flex-wrap gap-3 border-t border-border pt-3">
+                          <a
+                            href={project.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-chart-1 hover:underline"
+                          >
+                            {project.linkLabel}
+                            <ArrowUpRight className="size-3" />
+                          </a>
+                          <a
+                            href={project.secondaryHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground"
+                          >
+                            {project.secondaryLabel}
+                            <ArrowUpRight className="size-3" />
+                          </a>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+                <Card className="border border-chart-1/40 bg-accent/40">
+                  <CardContent className="p-5">
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-chart-1">
+                      Development approach
+                    </p>
+                    <p className="mt-2 text-[12.5px] leading-relaxed text-foreground/85">
+                      {DEVELOPER.approach}
+                    </p>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -1,4 +1,7 @@
-import { Icon } from "./Icon";
+import { ArrowRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 import { PROBLEMS } from "./landing-data";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
@@ -7,60 +10,70 @@ export function ProblemsSection() {
   return (
     <section
       id="problems"
-      className="mc-section relative border-y border-mc-line bg-white py-20 sm:py-28"
+      className="mc-section border-b border-border bg-card"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <Reveal>
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div className="mx-auto grid container gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <Reveal>
             <SectionHeading
               index="01"
-              eyebrow="The challenge"
-              title={
-                <>
-                  Microfinance teams do more than lend.{" "}
-                  <span className="text-mc-muted">
-                    They keep every record straight.
-                  </span>
-                </>
-              }
-              description="When borrower data, installments, and collections live in separate files, daily operations become slow and error-prone. Here is what a centralized platform is designed to change."
+              eyebrow="The operational challenge"
+              title="Every manual step creates a place for records to drift."
+              description="Microfinance teams balance field collections, borrower histories, and reporting at the same time. When those records live in separate files, small gaps turn into daily friction."
             />
-            <div className="mc-mono hidden shrink-0 items-center gap-2 rounded-xl border border-mc-line bg-mc-canvas px-4 py-2.5 text-[11px] font-medium text-mc-slate lg:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-mc-teal" />8 common
-              operational bottlenecks
+          </Reveal>
+          <Reveal delay={80}>
+            <div className="mt-8 space-y-4">
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Each row below pairs a common operational bottleneck with the
+                corresponding design response in the proposed platform.
+              </p>
+              <Badge
+                variant="outline"
+                className="font-mono text-[10px] uppercase tracking-[0.12em]"
+              >
+                8 challenges · 8 planned responses
+              </Badge>
+              <div>
+                <a
+                  href="#features"
+                  className={buttonVariants({
+                    variant: "link",
+                    size: "sm",
+                    className: "gap-1.5 px-0 text-xs font-semibold",
+                  })}
+                >
+                  See proposed capabilities
+                  <ArrowRight className="size-3.5" />
+                </a>
+              </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="border-t border-border">
           {PROBLEMS.map((problem, index) => (
-            <Reveal key={problem.number} delay={(index % 4) * 70}>
-              <article className="mc-card-hover group relative h-full overflow-hidden rounded-2xl border border-mc-line bg-mc-canvas/60 p-5 sm:p-6">
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-mc-blue to-mc-teal opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                />
-                <div className="flex items-start justify-between">
-                  <span className="grid h-11 w-11 place-items-center rounded-xl border border-mc-line bg-white text-mc-blue shadow-[0_4px_12px_-8px_rgba(11,27,51,0.2)] transition-colors duration-300 group-hover:border-mc-blue/30 group-hover:bg-mc-blue group-hover:text-white">
-                    <Icon name={problem.icon} className="h-5 w-5" />
-                  </span>
-                  <span className="mc-mono text-[11px] font-medium text-mc-muted/70">
-                    {problem.number}
-                  </span>
-                </div>
-                <h3 className="mt-5 text-[16px] font-bold tracking-[-0.02em] text-mc-navy">
-                  {problem.title}
-                </h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-mc-slate">
-                  {problem.challenge}
-                </p>
-                <div className="mt-4 border-t border-mc-line pt-3.5">
-                  <p className="mc-mono mb-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-mc-teal">
-                    How the software helps
+            <Reveal key={problem.number} delay={Math.min(index, 4) * 40}>
+              <article className="grid gap-3 border-b border-border py-6 sm:grid-cols-[3rem_1fr] sm:gap-5 sm:py-7">
+                <span className="font-mono text-xs font-medium text-chart-1">
+                  {problem.number}
+                </span>
+                <div>
+                  <h3 className="font-heading text-[17px] font-bold tracking-tight text-foreground">
+                    {problem.title}
+                  </h3>
+                  <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+                    {problem.challenge}
                   </p>
-                  <p className="text-[12.5px] leading-relaxed text-mc-slate">
-                    {problem.approach}
-                  </p>
+                  <Separator className="my-3.5 w-10 bg-chart-1/50" />
+                  <div className="border-l-2 border-chart-1/40 pl-3.5">
+                    <p className="font-mono text-[9.5px] font-medium uppercase tracking-[0.14em] text-chart-1">
+                      Proposed response
+                    </p>
+                    <p className="mt-1 text-[12.5px] leading-relaxed text-foreground/85">
+                      {problem.approach}
+                    </p>
+                  </div>
                 </div>
               </article>
             </Reveal>

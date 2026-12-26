@@ -1,22 +1,16 @@
 "use client";
 
-import { Book, Menu, Sunset, Trees, Zap } from "lucide-react";
 import { cn } from "cn";
-
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
+import { Menu } from "lucide-react";
+import { useEffect, useState } from "react";
+import { BrandLogo } from "@/components/landing/BrandLogo";
+import { CONTACT, NAV_LINKS } from "@/components/landing/landing-data";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   NavigationMenu,
-  NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
-  NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 import {
   Sheet,
@@ -25,317 +19,150 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import Link from "next/link";
-import Image from "next/image";
 
-interface MenuItem {
-  title: string;
-  url: string;
-  description?: string;
-  icon?: React.ReactNode;
-  items?: MenuItem[];
-}
+const SECTION_IDS = NAV_LINKS.map((link) => link.href.slice(1));
 
-interface NavbarProps {
-  className?: string;
-  logo?: {
-    url: string;
-    src: string;
-    alt: string;
-    title: string;
-    className?: string;
-  };
-  menu?: MenuItem[];
-  auth?: {
-    login: {
-      title: string;
-      url: string;
-    };
-    contactMe: {
-      title: string;
-      url: string;
-    };
-  };
-}
+export function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("#home");
 
-const Navbar = ({
-  logo = {
-    url: "https://www.shadcnblocks.com",
-    src: "https://cdn.shadcnblocks.com/shadcnblocks/block/logos/shadcnblockscom-icon.svg",
-    alt: "logo",
-    title: "Shadcnblocks.com",
-  },
-  menu = [
-    { title: "Home", url: "/" },
-    { title: "Features", url: "#features" },
-    { title: "Solutions", url: "#solutions" },
-    { title: "How It Works", url: "#how-it-works" },
-    { title: "About Developer", url: "#about-developer" },
-    { title: "About Developer", url: "#about-developer" },
-    { title: "Contact", url: "#contact" },
-    {
-      title: "Products",
-      url: "#",
-      items: [
-        {
-          title: "Blog",
-          description: "The latest industry news, updates, and info",
-          icon: <Book className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Company",
-          description: "Our mission is to innovate and empower the world",
-          icon: <Trees className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Careers",
-          description: "Browse job listing and discover our workspace",
-          icon: <Sunset className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Support",
-          description:
-            "Get in touch with our support team or visit our community forums",
-          icon: <Zap className="size-5 shrink-0" />,
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Resources",
-      url: "#",
-      items: [
-        {
-          title: "Help Center",
-          description: "Get all the answers you need right here",
-          icon: <Zap className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Contact Us",
-          description: "We are here to help you with any questions you have",
-          icon: <Sunset className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Status",
-          description: "Check the current status of our services and APIs",
-          icon: <Trees className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Terms of Service",
-          description: "Our terms and conditions for using our services",
-          icon: <Book className="size-5 shrink-0" />,
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Pricing",
-      url: "#",
-    },
-    {
-      title: "Blog",
-      url: "#",
-    },
-  ],
-  auth = {
-    login: { title: "Login", url: "#" },
-    contactMe: { title: "Contact Me", url: "#" },
-  },
-  className,
-}: NavbarProps) => {
+  useEffect(() => {
+    const sections = SECTION_IDS.map((id) =>
+      document.getElementById(id),
+    ).filter((el): el is HTMLElement => Boolean(el));
+    if (!sections.length || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) setActive(`#${visible[0].target.id}`);
+      },
+      { rootMargin: "-20% 0px -55% 0px", threshold: [0, 0.2, 0.5] },
+    );
+    for (const section of sections) observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const closeOnNavigate = () => setOpen(false);
+    window.addEventListener("hashchange", closeOnNavigate);
+    return () => window.removeEventListener("hashchange", closeOnNavigate);
+  }, []);
+
   return (
-    <section className={cn("py-4", className)}>
-      <div className="container">
-        {/* Desktop Menu */}
-        <nav className="hidden items-center justify-between lg:flex">
-          <div className="flex items-center gap-6">
-            {/* Logo */}
-            <Link href={logo.url} className="flex items-center gap-2">
-              <Image
-                src={logo.src}
-                className="max-h-8 dark:invert"
-                width={100}
-                height={100}
-                alt={logo.alt}
-              />
-              <span className="text-lg font-semibold tracking-tighter">
-                {logo.title}
-              </span>
-            </Link>
-            <div className="flex items-center">
-              <NavigationMenu>
-                <NavigationMenuList>
-                  {menu.map((item) => renderMenuItem(item))}
-                </NavigationMenuList>
-              </NavigationMenu>
-            </div>
-          </div>
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              render={<Link href={auth.login.url} />}
-              nativeButton={false}
-            >
-              {auth.login.title}
-            </Button>
-            <Button
-              size="sm"
-              render={<Link href={auth.contactMe.url} />}
-              nativeButton={false}
-            >
-              {auth.contactMe.title}
-            </Button>
-          </div>
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 container items-center justify-between gap-4 px-5 sm:px-8">
+        <a
+          href="#home"
+          aria-label="MicroCredit — back to top"
+          className="shrink-0"
+        >
+          <BrandLogo />
+        </a>
+
+        <nav aria-label="Primary navigation" className="hidden lg:block">
+          <NavigationMenu>
+            <NavigationMenuList className="gap-0.5">
+              {NAV_LINKS.map((link) => (
+                <NavigationMenuItem key={link.href}>
+                  <NavigationMenuLink
+                    href={link.href}
+                    aria-current={active === link.href ? "page" : undefined}
+                    className={cn(
+                      "px-3 py-2 text-xs font-medium transition-colors hover:bg-muted hover:text-foreground",
+                      active === link.href
+                        ? "bg-accent text-accent-foreground"
+                        : "text-muted-foreground",
+                    )}
+                  >
+                    {link.label}
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              ))}
+            </NavigationMenuList>
+          </NavigationMenu>
         </nav>
 
-        {/* Mobile Menu */}
-        <div className="block lg:hidden">
-          <div className="flex items-center justify-between">
-            {/* Logo */}
-            <Link href={logo.url} className="flex items-center gap-2">
-              <Image
-                src={logo.src}
-                className="max-h-8 dark:invert"
-                width={100}
-                height={100}
-                alt={logo.alt}
-              />
-            </Link>
-            <Sheet>
-              <SheetTrigger render={<Button variant="outline" size="icon" />}>
-                <Menu className="size-4" />
-              </SheetTrigger>
-              <SheetContent className="overflow-y-auto">
-                <SheetHeader>
-                  <SheetTitle>
-                    <Link href={logo.url} className="flex items-center gap-2">
-                      <Image
-                        src={logo.src}
-                        className="max-h-8 dark:invert"
-                        width={100}
-                        height={100}
-                        alt={logo.alt}
-                      />
-                    </Link>
-                  </SheetTitle>
-                </SheetHeader>
-                <div className="flex flex-col gap-6 p-4">
-                  <Accordion className="flex w-full flex-col gap-4">
-                    {menu.map((item) => renderMobileMenuItem(item))}
-                  </Accordion>
-
-                  <div className="flex flex-col gap-3">
-                    <Button
-                      variant="outline"
-                      render={<Link href={auth.login.url} />}
-                      nativeButton={false}
-                    >
-                      {auth.login.title}
-                    </Button>
-                    <Button
-                      render={<Link href={auth.contactMe.url} />}
-                      nativeButton={false}
-                    >
-                      {auth.contactMe.title}
-                    </Button>
-                  </div>
-                </div>
-              </SheetContent>
-            </Sheet>
-          </div>
+        <div className="hidden items-center gap-2 lg:flex">
+          <a
+            href={`mailto:${CONTACT.email}`}
+            className={buttonVariants({
+              variant: "outline",
+              size: "sm",
+              className: "text-xs font-medium",
+            })}
+          >
+            Contact Me
+          </a>
+          <a
+            href="#contact"
+            className={buttonVariants({
+              size: "sm",
+              className: "text-xs font-medium",
+            })}
+          >
+            Request a Demo
+          </a>
         </div>
+
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger
+            render={
+              <Button
+                variant="outline"
+                size="icon"
+                aria-label="Open navigation menu"
+              />
+            }
+          >
+            <Menu className="size-4" />
+          </SheetTrigger>
+          <SheetContent className="gap-0 p-0">
+            <SheetHeader className="border-b border-border p-4">
+              <SheetTitle>
+                <BrandLogo />
+              </SheetTitle>
+            </SheetHeader>
+            <nav aria-label="Mobile navigation" className="flex flex-col p-4">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "border-b border-border py-3.5 text-sm font-medium transition-colors hover:text-chart-1",
+                    active === link.href ? "text-chart-1" : "text-foreground",
+                  )}
+                >
+                  {link.label}
+                </a>
+              ))}
+              <div className="mt-6 flex flex-col gap-2">
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  className={buttonVariants({
+                    variant: "outline",
+                    className: "w-full text-xs font-semibold",
+                  })}
+                >
+                  Contact Me
+                </a>
+                <a
+                  href="#contact"
+                  className={buttonVariants({
+                    className: "w-full text-xs font-semibold",
+                  })}
+                >
+                  Request a Demo
+                </a>
+              </div>
+            </nav>
+          </SheetContent>
+        </Sheet>
       </div>
-    </section>
+    </header>
   );
-};
+}
 
-const renderMenuItem = (item: MenuItem) => {
-  if (item.items) {
-    return (
-      <NavigationMenuItem key={item.title}>
-        <NavigationMenuTrigger>{item.title}</NavigationMenuTrigger>
-        <NavigationMenuContent className="w-72 p-1">
-          {item.items.map((subItem) => (
-            <NavigationMenuLink
-              key={subItem.title}
-              href={subItem.url}
-              className="flex w-full flex-row items-start gap-4 rounded-md p-3 leading-none no-underline transition-colors outline-none select-none hover:bg-muted hover:text-accent-foreground"
-            >
-              <SubMenuLinkContent item={subItem} />
-            </NavigationMenuLink>
-          ))}
-        </NavigationMenuContent>
-      </NavigationMenuItem>
-    );
-  }
-
-  return (
-    <NavigationMenuItem key={item.title}>
-      <NavigationMenuLink
-        href={item.url}
-        className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-accent-foreground"
-      >
-        {item.title}
-      </NavigationMenuLink>
-    </NavigationMenuItem>
-  );
-};
-
-const renderMobileMenuItem = (item: MenuItem) => {
-  if (item.items) {
-    return (
-      <AccordionItem key={item.title} value={item.title} className="border-b-0">
-        <AccordionTrigger className="text-md py-0 font-semibold hover:no-underline">
-          {item.title}
-        </AccordionTrigger>
-        <AccordionContent className="mt-2">
-          {item.items.map((subItem) => (
-            <SubMenuLink key={subItem.title} item={subItem} />
-          ))}
-        </AccordionContent>
-      </AccordionItem>
-    );
-  }
-
-  return (
-    <Link key={item.title} href={item.url} className="text-md font-semibold">
-      {item.title}
-    </Link>
-  );
-};
-
-const SubMenuLinkContent = ({ item }: { item: MenuItem }) => {
-  return (
-    <>
-      <div className="mt-1 text-foreground">{item.icon}</div>
-      <div>
-        <div className="text-sm font-semibold">{item.title}</div>
-        {item.description && (
-          <p className="text-sm leading-snug text-muted-foreground">
-            {item.description}
-          </p>
-        )}
-      </div>
-    </>
-  );
-};
-
-const SubMenuLink = ({ item }: { item: MenuItem }) => {
-  return (
-    <Link
-      className="flex flex-row items-start gap-4 rounded-md p-3 leading-none no-underline transition-colors outline-none select-none hover:bg-muted hover:text-accent-foreground"
-      href={item.url}
-    >
-      <SubMenuLinkContent item={item} />
-    </Link>
-  );
-};
-
-export { Navbar };
+export default Navbar;

@@ -51,18 +51,14 @@ export type IconKey =
   | "folder"
   | "gauge"
   | "sparkles"
-  | "lock"
-  | "code"
-  | "database"
-  | "server"
-  | "globe";
+  | "code";
 
 export interface Problem {
   number: string;
   title: string;
   challenge: string;
   approach: string;
-  // // icon: IconKey;
+  icon: IconKey;
 }
 
 export const PROBLEMS: Problem[] = [
@@ -73,7 +69,7 @@ export const PROBLEMS: Problem[] = [
       "Paper registers and spreadsheets make loan terms easy to misplace or misread.",
     approach:
       "A single structured record for each loan keeps approvals, amounts, and terms together.",
-    // icon: "clipboard",
+    icon: "clipboard",
   },
   {
     number: "02",
@@ -82,7 +78,7 @@ export const PROBLEMS: Problem[] = [
       "Due dates, partial payments, and arrears are hard to reconcile week by week.",
     approach:
       "Planned installment schedules surface upcoming dues and overdue balances clearly.",
-    // icon: "calendar",
+    icon: "calendar",
   },
   {
     number: "03",
@@ -91,7 +87,7 @@ export const PROBLEMS: Problem[] = [
       "Scattered member files slow down identity checks and follow-up.",
     approach:
       "Structured borrower profiles are designed to keep contact, guardian, and loan history linked.",
-    // icon: "users",
+    icon: "users",
   },
   {
     number: "04",
@@ -100,7 +96,7 @@ export const PROBLEMS: Problem[] = [
       "Daily totals often wait for someone to compile figures by hand.",
     approach:
       "Collection summaries are planned to update as transactions are recorded.",
-    // icon: "fileChart",
+    icon: "fileChart",
   },
   {
     number: "05",
@@ -109,7 +105,7 @@ export const PROBLEMS: Problem[] = [
       "Hand-calculated interest and balances introduce avoidable discrepancies.",
     approach:
       "Consistent, rule-based calculations are intended to replace repetitive manual arithmetic.",
-    // icon: "calculator",
+    icon: "calculator",
   },
   {
     number: "06",
@@ -118,7 +114,7 @@ export const PROBLEMS: Problem[] = [
       "Managers often see portfolio health only after reports are assembled.",
     approach:
       "An overview dashboard is planned to show disbursement, collections, and exposure together.",
-    // icon: "activity",
+    icon: "activity",
   },
   {
     number: "07",
@@ -127,7 +123,7 @@ export const PROBLEMS: Problem[] = [
       "Coordinating records and staff across branches adds operational friction.",
     approach:
       "Branch-scoped views and role-based access are designed to keep teams aligned.",
-    // icon: "building",
+    icon: "building",
   },
   {
     number: "08",
@@ -136,19 +132,19 @@ export const PROBLEMS: Problem[] = [
       "Repeated data entry takes staff time away from serving borrowers.",
     approach:
       "Reusable records and clear workflows aim to cut duplicate work across daily tasks.",
-    // icon: "clock",
+    icon: "clock",
   },
 ];
 
 export interface Feature {
   title: string;
   description: string;
-  // icon: IconKey;
+  icon: IconKey;
   group:
-  | "Borrowers & Loans"
-  | "Collections & Savings"
-  | "Organization & Access"
-  | "Insights";
+    | "Borrowers & Loans"
+    | "Collections & Savings"
+    | "Organization & Access"
+    | "Insights";
 }
 
 export const FEATURES: Feature[] = [
@@ -156,98 +152,98 @@ export const FEATURES: Feature[] = [
     title: "Borrower Management",
     description:
       "Maintain structured member profiles with contact, guardian, identity, and loan history in one place.",
-    // icon: "userCheck",
+    icon: "userCheck",
     group: "Borrowers & Loans",
   },
   {
     title: "Loan Application Management",
     description:
       "Track applications from submission through review, approval, and rejection with a clear status trail.",
-    // icon: "filePlus",
+    icon: "filePlus",
     group: "Borrowers & Loans",
   },
   {
     title: "Loan Disbursement Tracking",
     description:
       "Record released funds, disbursement dates, and linked repayment schedules for every approved loan.",
-    // icon: "banknote",
+    icon: "banknote",
     group: "Borrowers & Loans",
   },
   {
     title: "Installment Management",
     description:
       "Plan installment due dates and monitor paid, pending, and overdue amounts per borrower.",
-    // icon: "listChecks",
+    icon: "listChecks",
     group: "Borrowers & Loans",
   },
   {
     title: "Collection Management",
     description:
       "Log collections against the right installment and keep daily field activity visible to the team.",
-    // icon: "wallet",
+    icon: "wallet",
     group: "Collections & Savings",
   },
   {
     title: "Savings Management",
     description:
       "Track member savings deposits and withdrawals alongside their loan records.",
-    // icon: "coins",
+    icon: "coins",
     group: "Collections & Savings",
   },
   {
     title: "Interest Calculation",
     description:
       "Apply consistent, transparent interest rules to reduce manual calculation errors.",
-    // icon: "percent",
+    icon: "percent",
     group: "Collections & Savings",
   },
   {
     title: "Repayment Tracking",
     description:
       "See remaining balances and repayment progress across active loans at a glance.",
-    // icon: "rotateCcw",
+    icon: "rotateCcw",
     group: "Collections & Savings",
   },
   {
     title: "Branch Management",
     description:
       "Organize members, staff, and activity by branch for clearer multi-branch oversight.",
-    // icon: "gitBranch",
+    icon: "gitBranch",
     group: "Organization & Access",
   },
   {
     title: "Staff & Employee Management",
     description:
       "Keep employee records, designations, and branch assignments in a centralized directory.",
-    // icon: "users",
+    icon: "users",
     group: "Organization & Access",
   },
   {
     title: "User Roles & Permissions",
     description:
       "Support role-based access so administrators, branch managers, and staff see what they need.",
-    // icon: "shieldCheck",
+    icon: "shieldCheck",
     group: "Organization & Access",
   },
   {
     title: "Transaction History",
     description:
       "Maintain an auditable chronological record of disbursements, collections, and savings activity.",
-    // icon: "history",
+    icon: "history",
     group: "Organization & Access",
   },
   {
     title: "Financial Reports",
     description:
       "Generate structured summaries of disbursement, collection, outstanding loans, and branch performance.",
-    // icon: "fileChart",
+    icon: "fileChart",
     group: "Insights",
   },
   {
     title: "Dashboard & Analytics",
     description:
       "Bring key portfolio indicators and trends into a single decision-ready overview.",
-    // icon: "layoutDashboard",
+    icon: "layoutDashboard",
     group: "Insights",
   },
 ];
@@ -259,41 +255,49 @@ export const FEATURE_GROUPS = [
   "Insights",
 ] as const;
 
-export const HOW_IT_WORKS = [
+export interface Step {
+  step: string;
+  title: string;
+  description: string;
+  icon: IconKey;
+}
+
+export const HOW_IT_WORKS: Step[] = [
   {
     step: "01",
     title: "Register Your Organization",
     description:
       "Set up your organization, branches, and user roles to reflect how your team works.",
-    // icon: "building",
+    icon: "building",
   },
   {
     step: "02",
     title: "Add Borrowers & Loan Information",
     description:
       "Create borrower records and enter loan amounts, terms, and installment schedules.",
-    // icon: "users",
+    icon: "users",
   },
   {
     step: "03",
     title: "Manage Loans & Installments",
     description:
       "Record disbursements, track repayments, and log collections as they happen.",
-    // icon: "listChecks",
+    icon: "listChecks",
   },
   {
     step: "04",
     title: "Monitor Collections & Reports",
     description:
       "Review portfolio indicators, branch activity, and financial summaries from one dashboard.",
-    // icon: "barChart",
+    icon: "barChart",
   },
-] as const;
+];
 
 export interface Audience {
   title: string;
   description: string;
-  // icon: IconKey;
+  icon: IconKey;
+  focus: string[];
 }
 
 export const AUDIENCES: Audience[] = [
@@ -301,92 +305,120 @@ export const AUDIENCES: Audience[] = [
     title: "NGOs",
     description:
       "Keep field-level borrower records and repayment activity organized in one shared workspace.",
-    // icon: "heartHandshake",
+    icon: "heartHandshake",
+    focus: [
+      "Borrower Management",
+      "Collection Management",
+      "Transaction History",
+    ],
   },
   {
     title: "Microfinance Institutions",
     description:
       "Support structured loan, installment, and collection workflows as portfolios grow.",
-    // icon: "landmark",
+    icon: "landmark",
+    focus: [
+      "Loan Disbursement Tracking",
+      "Installment Management",
+      "Financial Reports",
+    ],
   },
   {
     title: "Cooperative Societies",
     description:
       "Maintain clearer member savings, contribution, and loan balances with less manual reconciliation.",
-    // icon: "handshake",
+    icon: "handshake",
+    focus: ["Savings Management", "Repayment Tracking", "Transaction History"],
   },
   {
     title: "Micro-Credit Organizations",
     description:
       "Bring disbursement tracking and collection reporting into a single view for daily decisions.",
-    // icon: "coins",
+    icon: "coins",
+    focus: [
+      "Dashboard & Analytics",
+      "Collection Management",
+      "Financial Reports",
+    ],
   },
   {
     title: "Community Financial Organizations",
     description:
       "Give small teams a consistent way to record transactions and review operational performance.",
-    // icon: "community",
+    icon: "community",
+    focus: [
+      "Staff & Employee Management",
+      "User Roles & Permissions",
+      "Branch Management",
+    ],
   },
 ];
 
-export const BENEFITS = [
+export interface Benefit {
+  number: string;
+  title: string;
+  description: string;
+  icon: IconKey;
+}
+
+export const BENEFITS: Benefit[] = [
   {
     number: "01",
     title: "Centralized Management",
     description:
       "Borrowers, loans, installments, and collections in one structured system.",
-    // icon: "layers",
+    icon: "layers",
   },
   {
     number: "02",
     title: "Reduced Manual Work",
     description:
       "Fewer duplicate entries and less reliance on paper registers or ad-hoc sheets.",
-    // icon: "zap",
+    icon: "zap",
   },
   {
     number: "03",
     title: "Better Financial Tracking",
     description:
       "Clear visibility into disbursed amounts, collections, and outstanding balances.",
-    // icon: "eye",
+    icon: "eye",
   },
   {
     number: "04",
     title: "Improved Data Organization",
     description:
       "Consistent records that are easier to search, review, and maintain.",
-    // icon: "folder",
+    icon: "folder",
   },
   {
     number: "05",
     title: "Transparent Operations",
     description:
       "Role-based access and transaction history support clearer accountability.",
-    // icon: "shieldCheck",
+    icon: "shieldCheck",
   },
   {
     number: "06",
     title: "Faster Reporting",
     description:
       "Summaries designed to be ready when you need them, not after days of compilation.",
-    // icon: "gauge",
+    icon: "gauge",
   },
   {
     number: "07",
     title: "User-Friendly Interface",
     description:
       "Clean layouts built for everyday use by branch staff and managers alike.",
-    // icon: "sparkles",
+    icon: "sparkles",
   },
   {
     number: "08",
     title: "Scalable Software Architecture",
     description:
       "Modular full-stack foundations intended to grow with your organization.",
-    // icon: "code",
+    icon: "code",
   },
-] as const;
+];
 
 export const DEVELOPER = {
   name: CONTACT.name,
@@ -402,7 +434,7 @@ export const DEVELOPER = {
       period: "Sep 2026 – Dec 2026",
       highlights: [
         "Built modular full-stack features using Next.js, TypeScript, and Node.js in a remote Agile team.",
-        "Engineered reusable, responsive UI components with React and Tailwind CSS.",
+        "Engineered reusable, responsive UI components with React and Tailwind CSS, improving frontend development speed.",
         "Developed RESTful APIs with Express.js backed by PostgreSQL and MongoDB.",
       ],
     },
@@ -414,7 +446,7 @@ export const DEVELOPER = {
       highlights: [
         "Developed and maintained core SaaS features using React, Next.js, and Node.js for a platform serving 25K+ active users.",
         "Built RESTful APIs and optimized PostgreSQL queries, reducing average API response time by 35%.",
-        "Implemented JWT authentication and role-based access control (RBAC) for multi-tenant workflows.",
+        "Implemented JWT authentication and role-based access control (RBAC) to secure multi-tenant user workflows.",
       ],
     },
   ],

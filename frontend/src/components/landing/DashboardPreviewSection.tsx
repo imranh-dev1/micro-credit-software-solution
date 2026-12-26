@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import {
   ArrowDownLeft,
   BarChart3,
@@ -11,7 +12,13 @@ import {
   Wallet,
 } from "lucide-react";
 import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Progress } from "@/components/ui/progress";
+import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   DEMO_BORROWERS,
   DEMO_BRANCHES,
@@ -31,7 +38,7 @@ const TABS = [
 
 type TabId = (typeof TABS)[number]["id"];
 
-const SIDEBAR_ITEMS = [
+const SIDEBAR = [
   { label: "Overview", icon: LayoutDashboard, tab: "overview" as TabId },
   { label: "Loans", icon: Wallet, tab: "loans" as TabId },
   { label: "Borrowers", icon: Users, tab: "borrowers" as TabId },
@@ -40,252 +47,236 @@ const SIDEBAR_ITEMS = [
 
 function Frame({
   activeTab,
-  title,
-  subtitle,
+  onSelect,
   children,
 }: {
   activeTab: TabId;
-  title: string;
-  subtitle: string;
+  onSelect: (tab: TabId) => void;
   children: React.ReactNode;
 }) {
   return (
-    <div className="overflow-hidden rounded-[22px] border border-mc-line bg-white shadow-[0_30px_80px_-40px_rgba(11,27,51,0.32)]">
-      <div className="flex items-center justify-between gap-3 border-b border-mc-line bg-[#fbfcfe] px-4 py-3">
-        <div className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#fca5a5]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#fcd34d]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#6ee7b7]" />
+    <Card className="overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/40 px-4 py-2.5">
+        <div className="flex items-center gap-2 text-xs font-medium">
+          <Building2 className="size-3.5 text-chart-1" />
+          <span>MicroCredit</span>
+          <span className="text-muted-foreground">/</span>
+          <span className="text-muted-foreground">
+            {TABS.find((t) => t.id === activeTab)?.label}
+          </span>
         </div>
-        <span className="mc-mono hidden text-[10px] text-mc-muted sm:block">
-          MicroCredit · Interface concept
-        </span>
-        <DemoDataBadge className="scale-90 origin-right sm:scale-100" />
+        <DemoDataBadge />
       </div>
 
-      <div className="flex min-h-[430px]">
-        <aside className="hidden w-[170px] shrink-0 flex-col justify-between border-r border-mc-line bg-mc-navy p-4 md:flex">
+      <div className="flex min-h-[440px]">
+        <aside className="hidden w-[164px] shrink-0 flex-col justify-between border-r border-border bg-muted/25 p-3 md:flex">
           <div>
-            <div className="mb-6 flex items-center gap-2.5 px-1">
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-teal-300">
-                <BarChart3 className="h-4 w-4" />
-              </span>
-              <span className="text-[13px] font-semibold text-white">
-                MicroCredit
-              </span>
-            </div>
-            <p className="mc-mono px-2 pb-2 text-[9px] uppercase tracking-[0.15em] text-white/35">
+            <p className="font-mono px-2 pb-2 text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
               Navigation
             </p>
-            <div className="space-y-1">
-              {SIDEBAR_ITEMS.map((item) => (
-                <div
+            <div className="space-y-0.5">
+              {SIDEBAR.map((item) => (
+                <Button
                   key={item.label}
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => onSelect(item.tab)}
                   className={cn(
-                    "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[11.5px] font-medium",
+                    "h-8 w-full justify-start gap-2 px-2 text-[11px] font-medium",
                     activeTab === item.tab
-                      ? "bg-white/12 text-white"
-                      : "text-white/55",
+                      ? "border-l-2 border-chart-1 bg-accent text-accent-foreground"
+                      : "border-l-2 border-transparent text-muted-foreground",
                   )}
                 >
-                  <item.icon className="h-3.5 w-3.5" />
+                  <item.icon className="size-3.5" />
                   {item.label}
-                </div>
+                </Button>
               ))}
             </div>
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 p-3">
-            <div className="flex items-center gap-2 text-[10.5px] font-medium text-white/85">
-              <Building2 className="h-3.5 w-3.5 text-teal-300" />
-              Multi-branch ready
-            </div>
-            <p className="mc-mono mt-1 text-[9px] text-white/40">
+          <div className="border border-border bg-card p-2.5">
+            <p className="text-[11px] font-medium text-foreground">
+              Multi-branch view
+            </p>
+            <p className="font-mono mt-1 text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
               Role-scoped concept
             </p>
           </div>
         </aside>
 
-        <div className="min-w-0 flex-1 bg-[#f8fafc] p-4 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-mc-line pb-4">
-            <div>
-              <h3 className="text-[15px] font-bold tracking-tight text-mc-navy">
-                {title}
-              </h3>
-              <p className="mt-0.5 text-[11px] text-mc-muted">{subtitle}</p>
-            </div>
-            <span className="mc-mono rounded-lg border border-mc-line bg-white px-3 py-1.5 text-[10px] text-mc-slate">
-              Sample view · BDT
-            </span>
-          </div>
-          <div className="mt-5">{children}</div>
+        <div className="min-w-0 flex-1 bg-background p-4 sm:p-5">
+          {children}
         </div>
       </div>
+    </Card>
+  );
+}
+
+function PanelHeading({
+  title,
+  subtitle,
+  aside,
+}: {
+  title: string;
+  subtitle: string;
+  aside?: React.ReactNode;
+}) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-2 border-b border-border pb-4">
+      <div>
+        <h3 className="font-heading text-[15px] font-bold tracking-tight text-foreground">
+          {title}
+        </h3>
+        <p className="mt-0.5 text-[11px] text-muted-foreground">{subtitle}</p>
+      </div>
+      {aside}
     </div>
   );
 }
 
 function OverviewPanel() {
-  const chartPoints = [
-    [0, 138],
-    [80, 122],
-    [160, 112],
-    [240, 92],
-    [320, 78],
-    [400, 54],
-    [480, 36],
+  const points = [
+    [0, 132],
+    [80, 116],
+    [160, 104],
+    [240, 88],
+    [320, 72],
+    [400, 48],
+    [480, 32],
   ];
-  const line = chartPoints
+  const line = points
     .map(([x, y], i) => `${i === 0 ? "M" : "L"}${x} ${y}`)
     .join(" ");
   const area = `${line} L480 160 L0 160 Z`;
 
   return (
-    <div className="space-y-5">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div className="space-y-4">
+      <PanelHeading
+        title="Portfolio Overview"
+        subtitle="Concept layout · Illustrative sample data"
+        aside={
+          <Badge variant="secondary" className="font-mono text-[10px]">
+            BDT · Sample
+          </Badge>
+        }
+      />
+      <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
         {[
-          {
-            label: "Loan Disbursed",
-            value: "৳2,485,000",
-            delta: "+12.4%",
-            positive: true,
-          },
-          {
-            label: "Active Borrowers",
-            value: "1,248",
-            delta: "+8.1%",
-            positive: true,
-          },
-          {
-            label: "Total Collections",
-            value: "৳1,936,400",
-            delta: "+15.2%",
-            positive: true,
-          },
-          {
-            label: "Outstanding Loans",
-            value: "৳548,600",
-            delta: "-4.3%",
-            positive: false,
-          },
+          { label: "Loan Disbursed", value: "৳2,485,000", delta: "+12.4%" },
+          { label: "Active Borrowers", value: "1,248", delta: "+8.1%" },
+          { label: "Total Collections", value: "৳1,936,400", delta: "+15.2%" },
+          { label: "Outstanding Loans", value: "৳548,600", delta: "-4.3%" },
         ].map((item) => (
-          <div
-            key={item.label}
-            className="rounded-xl border border-mc-line bg-white p-3.5"
-          >
-            <p className="mc-mono text-[9px] uppercase tracking-[0.09em] text-mc-muted">
-              {item.label}
-            </p>
-            <p className="mt-2 text-[17px] font-bold tracking-[-0.03em] text-mc-navy">
-              {item.value}
-            </p>
-            <p
-              className={cn(
-                "mt-1 text-[10px] font-semibold",
-                item.positive ? "text-emerald-600" : "text-amber-600",
-              )}
-            >
-              {item.delta}{" "}
-              <span className="font-normal text-mc-muted">period change</span>
-            </p>
-          </div>
+          <Card key={item.label} size="sm" className="bg-card">
+            <CardContent className="p-3">
+              <p className="font-mono text-[9px] uppercase tracking-[0.06em] text-muted-foreground">
+                {item.label}
+              </p>
+              <p className="mt-2 font-heading text-[16px] font-bold tracking-tight text-foreground">
+                {item.value}
+              </p>
+              <p className="font-mono mt-1 text-[10px] text-chart-1">
+                {item.delta}{" "}
+                <span className="text-muted-foreground">period change</span>
+              </p>
+            </CardContent>
+          </Card>
         ))}
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[1.25fr_1fr]">
-        <div className="rounded-xl border border-mc-line bg-white p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-[12.5px] font-bold text-mc-navy">
-                Collection Trend
-              </p>
-              <p className="text-[10px] text-mc-muted">
-                Monthly collected amount · illustrative
-              </p>
-            </div>
-            <span className="mc-mono text-[10px] font-semibold text-mc-teal">
-              78% of target
-            </span>
-          </div>
-          <svg
-            viewBox="0 0 480 165"
-            className="mt-4 h-[150px] w-full"
-            role="img"
-            aria-label="Illustrative upward collection trend chart"
-          >
-            <defs>
-              <linearGradient id="mcAreaFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#0d9488" stopOpacity="0.24" />
-                <stop offset="100%" stopColor="#0d9488" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            {[32, 72, 112, 152].map((y) => (
-              <line
-                key={y}
-                x1="0"
-                y1={y}
-                x2="480"
-                y2={y}
-                stroke="#e2e8f0"
-                strokeDasharray="4 4"
-              />
-            ))}
-            <path d={area} fill="url(#mcAreaFill)" />
-            <path
-              d={line}
-              fill="none"
-              stroke="#0d9488"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="mc-chart-line"
-            />
-            {chartPoints.map(([x, y], i) => (
-              <circle
-                key={i}
-                cx={x}
-                cy={y}
-                r="4"
-                fill="#fff"
-                stroke="#0d9488"
+      <div className="grid gap-3 xl:grid-cols-[1.2fr_1fr]">
+        <Card className="bg-card">
+          <CardHeader className="pb-0">
+            <CardTitle className="text-[12px]">Collection Trend</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <svg
+              viewBox="0 0 480 165"
+              className="h-[140px] w-full"
+              role="img"
+              aria-label="Illustrative upward collection trend chart"
+            >
+              <defs>
+                <linearGradient id="mc-trend-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop
+                    offset="0%"
+                    stopColor="var(--chart-2)"
+                    stopOpacity="0.22"
+                  />
+                  <stop
+                    offset="100%"
+                    stopColor="var(--chart-2)"
+                    stopOpacity="0"
+                  />
+                </linearGradient>
+              </defs>
+              {[32, 72, 112, 152].map((y) => (
+                <line
+                  key={y}
+                  x1="0"
+                  y1={y}
+                  x2="480"
+                  y2={y}
+                  className="stroke-border"
+                  strokeDasharray="4 4"
+                />
+              ))}
+              <path d={area} fill="url(#mc-trend-fill)" />
+              <path
+                d={line}
+                fill="none"
+                className="mc-chart-line stroke-chart-2"
                 strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
-            ))}
-          </svg>
-          <div className="mc-mono flex justify-between text-[9px] text-mc-muted">
-            {DEMO_MONTHLY.map((m) => (
-              <span key={m.month}>{m.month}</span>
-            ))}
-          </div>
-        </div>
+              {points.map(([x, y]) => (
+                <circle
+                  key={`${x}-${y}`}
+                  cx={x}
+                  cy={y}
+                  r="3.5"
+                  className="fill-card stroke-chart-2"
+                  strokeWidth="2"
+                />
+              ))}
+            </svg>
+            <div className="font-mono flex justify-between text-[9px] text-muted-foreground">
+              {DEMO_MONTHLY.map((m) => (
+                <span key={m.month}>{m.month}</span>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
 
-        <div className="rounded-xl border border-mc-line bg-white p-4">
-          <p className="text-[12.5px] font-bold text-mc-navy">
-            Recent Transactions
-          </p>
-          <div className="mt-2 divide-y divide-mc-line/70">
+        <Card className="bg-card">
+          <CardHeader className="pb-0">
+            <CardTitle className="text-[12px]">Recent Transactions</CardTitle>
+          </CardHeader>
+          <CardContent className="divide-y divide-border pt-2">
             {DEMO_TRANSACTIONS.slice(0, 3).map((t) => (
               <div
                 key={t.id}
                 className="flex items-center justify-between gap-2 py-2.5"
               >
                 <div className="min-w-0">
-                  <p className="truncate text-[11px] font-semibold text-mc-navy">
+                  <p className="truncate text-[11px] font-semibold text-foreground">
                     {t.member}
                   </p>
-                  <p className="truncate text-[9.5px] text-mc-muted">
+                  <p className="truncate text-[9.5px] text-muted-foreground">
                     {t.type} · {t.branch}
                   </p>
                 </div>
                 <div className="shrink-0 text-right">
-                  <p className="mc-mono text-[11px] font-semibold text-mc-navy">
+                  <p className="font-mono text-[11px] font-medium text-foreground">
                     {t.amount}
                   </p>
                   <StatusPill status={t.status} className="mt-1" />
                 </div>
               </div>
             ))}
-          </div>
-        </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
@@ -294,69 +285,69 @@ function OverviewPanel() {
 function LoansPanel() {
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-3 gap-3">
+      <PanelHeading
+        title="Loan Management"
+        subtitle="Concept layout · Illustrative sample data"
+        aside={
+          <Badge variant="outline" className="font-mono text-[10px]">
+            4 sample records
+          </Badge>
+        }
+      />
+      <div className="grid grid-cols-3 gap-2.5">
         {[
-          { label: "Active Loans", value: "864", tone: "text-mc-navy" },
-          { label: "Pending Review", value: "23", tone: "text-amber-600" },
-          { label: "Completed", value: "312", tone: "text-mc-teal" },
+          { label: "Active Loans", value: "864" },
+          { label: "Pending Review", value: "23" },
+          { label: "Completed", value: "312" },
         ].map((item) => (
-          <div
-            key={item.label}
-            className="rounded-xl border border-mc-line bg-white p-3.5"
-          >
-            <p className="mc-mono text-[9px] uppercase tracking-[0.09em] text-mc-muted">
-              {item.label}
-            </p>
-            <p
-              className={cn(
-                "mt-1.5 text-[20px] font-bold tracking-[-0.03em]",
-                item.tone,
-              )}
-            >
-              {item.value}
-            </p>
-          </div>
+          <Card key={item.label} size="sm" className="bg-card">
+            <CardContent className="p-3">
+              <p className="font-mono text-[9px] uppercase tracking-[0.06em] text-muted-foreground">
+                {item.label}
+              </p>
+              <p className="mt-1.5 font-heading text-[19px] font-bold text-foreground">
+                {item.value}
+              </p>
+            </CardContent>
+          </Card>
         ))}
       </div>
-      <div className="overflow-x-auto rounded-xl border border-mc-line bg-white">
-        <table className="w-full min-w-[560px] text-left">
+      <div className="overflow-x-auto border border-border bg-card">
+        <table className="w-full min-w-[580px] text-left">
           <thead>
-            <tr className="border-b border-mc-line bg-mc-canvas/70 text-[10px] uppercase tracking-[0.08em] text-mc-muted">
-              <th className="mc-mono px-4 py-3 font-medium">Loan ID</th>
-              <th className="mc-mono px-4 py-3 font-medium">Borrower</th>
-              <th className="mc-mono px-4 py-3 font-medium">Amount</th>
-              <th className="mc-mono px-4 py-3 font-medium">Term</th>
-              <th className="mc-mono px-4 py-3 font-medium">Repayment</th>
-              <th className="mc-mono px-4 py-3 font-medium">Status</th>
+            <tr className="border-b border-border bg-muted/40 text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
+              <th className="font-mono px-3.5 py-2.5 font-medium">Loan ID</th>
+              <th className="font-mono px-3.5 py-2.5 font-medium">Borrower</th>
+              <th className="font-mono px-3.5 py-2.5 font-medium">Amount</th>
+              <th className="font-mono px-3.5 py-2.5 font-medium">Term</th>
+              <th className="font-mono px-3.5 py-2.5 font-medium">Repayment</th>
+              <th className="font-mono px-3.5 py-2.5 font-medium">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-mc-line/70">
+          <tbody className="divide-y divide-border text-[11.5px]">
             {DEMO_LOANS.map((loan) => (
-              <tr key={loan.id} className="text-[11.5px]">
-                <td className="mc-mono px-4 py-3 font-medium text-mc-blue">
+              <tr key={loan.id}>
+                <td className="font-mono px-3.5 py-3 font-medium text-chart-1">
                   {loan.id}
                 </td>
-                <td className="px-4 py-3 font-medium text-mc-navy">
+                <td className="px-3.5 py-3 font-medium text-foreground">
                   {loan.member}
                 </td>
-                <td className="mc-mono px-4 py-3 text-mc-navy">
+                <td className="font-mono px-3.5 py-3 text-foreground">
                   {loan.amount}
                 </td>
-                <td className="px-4 py-3 text-mc-slate">{loan.term}</td>
-                <td className="px-4 py-3">
+                <td className="px-3.5 py-3 text-muted-foreground">
+                  {loan.term}
+                </td>
+                <td className="px-3.5 py-3">
                   <div className="flex items-center gap-2">
-                    <div className="h-1.5 w-16 overflow-hidden rounded-full bg-mc-line">
-                      <div
-                        className="h-full rounded-full bg-mc-teal"
-                        style={{ width: `${loan.progress}%` }}
-                      />
-                    </div>
-                    <span className="mc-mono text-[10px] text-mc-slate">
+                    <Progress value={loan.progress} className="w-16" />
+                    <span className="font-mono text-[10px] text-muted-foreground">
                       {loan.progress}%
                     </span>
                   </div>
                 </td>
-                <td className="px-4 py-3">
+                <td className="px-3.5 py-3">
                   <StatusPill status={loan.status} />
                 </td>
               </tr>
@@ -371,50 +362,63 @@ function LoansPanel() {
 function BorrowersPanel() {
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 rounded-lg border border-mc-line bg-white px-3 py-2 text-[11px] text-mc-muted">
-          <Search className="h-3.5 w-3.5" />
-          Search member ID or branch…
-        </div>
-        <span className="mc-mono text-[10px] text-mc-muted">
-          1,248 sample records
-        </span>
+      <PanelHeading
+        title="Borrower Records"
+        subtitle="Concept layout · Illustrative sample data"
+        aside={
+          <span className="font-mono text-[10px] text-muted-foreground">
+            1,248 sample records
+          </span>
+        }
+      />
+      <div className="relative max-w-xs">
+        <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
+        <Input
+          readOnly
+          aria-label="Sample search field"
+          placeholder="Search member ID or branch…"
+          className="h-8 pl-8 text-[11px]"
+        />
       </div>
-      <div className="overflow-x-auto rounded-xl border border-mc-line bg-white">
-        <table className="w-full min-w-[560px] text-left">
+      <div className="overflow-x-auto border border-border bg-card">
+        <table className="w-full min-w-[520px] text-left">
           <thead>
-            <tr className="border-b border-mc-line bg-mc-canvas/70 text-[10px] uppercase tracking-[0.08em] text-mc-muted">
-              <th className="mc-mono px-4 py-3 font-medium">Member ID</th>
-              <th className="mc-mono px-4 py-3 font-medium">Branch</th>
-              <th className="mc-mono px-4 py-3 font-medium">Loans</th>
-              <th className="mc-mono px-4 py-3 font-medium">Outstanding</th>
-              <th className="mc-mono px-4 py-3 font-medium">Status</th>
+            <tr className="border-b border-border bg-muted/40 text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
+              <th className="font-mono px-3.5 py-2.5 font-medium">Member ID</th>
+              <th className="font-mono px-3.5 py-2.5 font-medium">Branch</th>
+              <th className="font-mono px-3.5 py-2.5 font-medium">Loans</th>
+              <th className="font-mono px-3.5 py-2.5 font-medium">
+                Outstanding
+              </th>
+              <th className="font-mono px-3.5 py-2.5 font-medium">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-mc-line/70">
-            {DEMO_BORROWERS.map((borrower) => (
-              <tr key={borrower.id} className="text-[11.5px]">
-                <td className="mc-mono px-4 py-3 font-medium text-mc-blue">
-                  {borrower.id}
+          <tbody className="divide-y divide-border text-[11.5px]">
+            {DEMO_BORROWERS.map((b) => (
+              <tr key={b.id}>
+                <td className="font-mono px-3.5 py-3 font-medium text-chart-1">
+                  {b.id}
                 </td>
-                <td className="px-4 py-3 text-mc-slate">{borrower.branch}</td>
-                <td className="mc-mono px-4 py-3 text-mc-navy">
-                  {borrower.loans}
+                <td className="px-3.5 py-3 text-muted-foreground">
+                  {b.branch}
                 </td>
-                <td className="mc-mono px-4 py-3 font-semibold text-mc-navy">
-                  {borrower.outstanding}
+                <td className="font-mono px-3.5 py-3 text-foreground">
+                  {b.loans}
                 </td>
-                <td className="px-4 py-3">
-                  <StatusPill status={borrower.status} />
+                <td className="font-mono px-3.5 py-3 font-medium text-foreground">
+                  {b.outstanding}
+                </td>
+                <td className="px-3.5 py-3">
+                  <StatusPill status={b.status} />
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="text-[10.5px] text-mc-muted">
-        Profiles are designed to link contact details, guardian information, and
-        loan history in one view.
+      <p className="text-[11px] text-muted-foreground">
+        Designed to link contact details, guardian information, and loan history
+        in one member view.
       </p>
     </div>
   );
@@ -423,96 +427,90 @@ function BorrowersPanel() {
 function CollectionsPanel() {
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 lg:grid-cols-[1.15fr_1fr]">
-        <div className="rounded-xl border border-mc-line bg-white p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-[12.5px] font-bold text-mc-navy">
-                Monthly Collection Overview
-              </p>
-              <p className="text-[10px] text-mc-muted">
-                Disbursed vs. collected · illustrative
-              </p>
+      <PanelHeading
+        title="Collection Reports"
+        subtitle="Concept layout · Illustrative sample data"
+        aside={<ArrowDownLeft className="size-4 text-chart-1" />}
+      />
+      <div className="grid gap-3 lg:grid-cols-[1.15fr_1fr]">
+        <Card className="bg-card">
+          <CardHeader className="pb-0">
+            <CardTitle className="text-[12px]">
+              Monthly Collection Overview
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="relative mt-4 flex h-[142px] items-end justify-between gap-3 border-b border-border px-1">
+              {[25, 50, 75, 100].map((line) => (
+                <span
+                  key={line}
+                  aria-hidden="true"
+                  style={{ bottom: `${line}%` }}
+                  className="pointer-events-none absolute inset-x-0 border-t border-dashed border-border"
+                />
+              ))}
+              {DEMO_MONTHLY.map((item, i) => (
+                <div
+                  key={item.month}
+                  className="relative z-10 flex h-full flex-1 items-end justify-center gap-1"
+                >
+                  <span
+                    className="mc-chart-bar w-3 bg-chart-1 sm:w-4"
+                    style={{
+                      height: `${item.disbursed}%`,
+                      animationDelay: `${i * 60}ms`,
+                    }}
+                  />
+                  <span
+                    className="mc-chart-bar w-3 bg-chart-2 sm:w-4"
+                    style={{
+                      height: `${item.collected}%`,
+                      animationDelay: `${i * 60 + 70}ms`,
+                    }}
+                  />
+                </div>
+              ))}
             </div>
-            <ArrowDownLeft className="h-4 w-4 text-mc-teal" />
-          </div>
-          <div className="relative mt-5 flex h-[150px] items-end justify-between gap-3 border-b border-mc-line px-1">
-            {[25, 50, 75, 100].map((line) => (
-              <span
-                key={line}
-                aria-hidden="true"
-                style={{ bottom: `${line}%` }}
-                className="pointer-events-none absolute inset-x-0 border-t border-dashed border-mc-line/80"
-              />
-            ))}
-            {DEMO_MONTHLY.map((item, i) => (
-              <div
-                key={item.month}
-                className="relative z-10 flex h-full flex-1 items-end justify-center gap-1.5"
-              >
-                <span
-                  className="mc-chart-bar w-3 rounded-t bg-mc-blue/30 sm:w-4"
-                  style={{
-                    height: `${item.disbursed}%`,
-                    animationDelay: `${i * 70}ms`,
-                  }}
-                />
-                <span
-                  className="mc-chart-bar w-3 rounded-t bg-mc-teal sm:w-4"
-                  style={{
-                    height: `${item.collected}%`,
-                    animationDelay: `${i * 70 + 80}ms`,
-                  }}
-                />
-              </div>
-            ))}
-          </div>
-          <div className="mt-1.5 flex justify-between px-1">
-            {DEMO_MONTHLY.map((item) => (
-              <span
-                key={item.month}
-                className="mc-mono flex-1 text-center text-[9px] text-mc-muted"
-              >
-                {item.month}
-              </span>
-            ))}
-          </div>
-        </div>
+            <div className="font-mono mt-1.5 flex justify-between px-1 text-[9px] text-muted-foreground">
+              {DEMO_MONTHLY.map((item) => (
+                <span key={item.month} className="flex-1 text-center">
+                  {item.month}
+                </span>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
 
-        <div className="rounded-xl border border-mc-line bg-white p-4">
-          <p className="text-[12.5px] font-bold text-mc-navy">
-            Collection by Branch
-          </p>
-          <div className="mt-3 space-y-4">
+        <Card className="bg-card">
+          <CardHeader className="pb-0">
+            <CardTitle className="text-[12px]">Collection by Branch</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4 pt-4">
             {DEMO_BRANCHES.map((branch) => (
               <div key={branch.name}>
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-semibold text-mc-navy">
+                  <span className="font-medium text-foreground">
                     {branch.name}
                   </span>
-                  <span className="mc-mono text-mc-slate">
+                  <span className="font-mono text-muted-foreground">
                     {branch.collected}
                   </span>
                 </div>
-                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-mc-line">
-                  <div
-                    className="mc-chart-bar-x h-full rounded-full bg-gradient-to-r from-mc-blue to-mc-teal"
-                    style={{ width: `${branch.target}%` }}
-                  />
-                </div>
-                <p className="mc-mono mt-1 text-[9px] text-mc-muted">
+                <Progress value={branch.target} className="mt-1.5" />
+                <p className="font-mono mt-1 text-[9px] text-muted-foreground">
                   {branch.target}% of sample target
                 </p>
               </div>
             ))}
-          </div>
-        </div>
+          </CardContent>
+        </Card>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-mc-teal/20 bg-mc-teal/6 px-4 py-3 text-[11.5px]">
-        <span className="font-semibold text-mc-navy">
+      <Separator />
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <span className="font-semibold text-foreground">
           Planned reporting output
         </span>
-        <span className="text-mc-slate">
+        <span className="text-muted-foreground">
           Daily collection totals · Branch comparison · Outstanding exposure
         </span>
       </div>
@@ -522,79 +520,56 @@ function CollectionsPanel() {
 
 export function DashboardPreviewSection() {
   const [active, setActive] = useState<TabId>("overview");
-  const current = TABS.find((tab) => tab.id === active) ?? TABS[0];
 
   return (
     <section
       id="solutions"
-      className="mc-section relative border-y border-mc-line bg-white py-20 sm:py-28"
+      className="mc-section border-b border-border bg-card"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto container px-5 py-20 sm:px-8 sm:py-24">
         <Reveal>
           <SectionHeading
             index="03"
             eyebrow="Interface preview"
             title="Designed for clarity from the first glance."
-            description="Explore how the core screens could look in daily use. These marketing previews illustrate the intended workflows and are not functional application screens."
+            description="Explore how the core screens could look in daily use. These marketing previews illustrate intended workflows and are not functional application screens."
             align="center"
           />
         </Reveal>
 
-        <Reveal delay={100}>
-          <div
-            role="tablist"
-            aria-label="Dashboard preview screens"
-            className="mx-auto mt-9 flex max-w-3xl flex-wrap justify-center gap-2 rounded-2xl border border-mc-line bg-mc-canvas p-1.5"
+        <Reveal delay={60}>
+          <Tabs
+            value={active}
+            onValueChange={(value) => setActive(value as TabId)}
+            className="mt-9"
           >
+            <TabsList className="mx-auto flex h-auto w-full max-w-3xl justify-start overflow-x-auto border border-border bg-background p-1 sm:justify-center">
+              {TABS.map((tab) => (
+                <TabsTrigger
+                  key={tab.id}
+                  value={tab.id}
+                  className="gap-2 px-3 py-2 text-[11.5px] font-medium data-[active]:border data-[active]:border-border data-[active]:bg-accent data-[active]:text-accent-foreground"
+                >
+                  <tab.icon className="size-3.5" />
+                  {tab.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+
             {TABS.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                id={`tab-${tab.id}`}
-                aria-selected={active === tab.id}
-                aria-controls={`panel-${tab.id}`}
-                onClick={() => setActive(tab.id)}
-                className={cn(
-                  "inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-[12px] font-semibold transition-all sm:px-4",
-                  active === tab.id
-                    ? "bg-white text-mc-navy shadow-[0_4px_14px_-8px_rgba(11,27,51,0.3)] ring-1 ring-mc-line"
-                    : "text-mc-slate hover:text-mc-navy",
-                )}
-              >
-                <tab.icon
-                  className={cn(
-                    "h-4 w-4",
-                    active === tab.id ? "text-mc-blue" : "text-mc-muted",
-                  )}
-                />
-                {tab.label}
-              </button>
+              <TabsContent key={tab.id} value={tab.id} className="mt-6">
+                <Frame activeTab={active} onSelect={setActive}>
+                  {tab.id === "overview" && <OverviewPanel />}
+                  {tab.id === "loans" && <LoansPanel />}
+                  {tab.id === "borrowers" && <BorrowersPanel />}
+                  {tab.id === "collections" && <CollectionsPanel />}
+                </Frame>
+              </TabsContent>
             ))}
-          </div>
+          </Tabs>
         </Reveal>
 
-        <Reveal delay={140}>
-          <div
-            role="tabpanel"
-            id={`panel-${active}`}
-            aria-labelledby={`tab-${active}`}
-            className="mt-7"
-          >
-            <Frame
-              activeTab={active}
-              title={current.label}
-              subtitle="Concept layout · Illustrative sample data"
-            >
-              {active === "overview" && <OverviewPanel />}
-              {active === "loans" && <LoansPanel />}
-              {active === "borrowers" && <BorrowersPanel />}
-              {active === "collections" && <CollectionsPanel />}
-            </Frame>
-          </div>
-        </Reveal>
-
-        <p className="mc-mono mt-5 text-center text-[10px] uppercase tracking-[0.14em] text-mc-muted">
+        <p className="font-mono mt-5 text-center text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
           All figures, identifiers, and transaction rows shown above are
           illustrative demo data
         </p>

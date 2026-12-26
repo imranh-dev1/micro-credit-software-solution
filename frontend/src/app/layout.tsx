@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Oxanium, Nunito_Sans } from "next/font/google";
+import { Geist, Geist_Mono, Nunito_Sans, Oxanium } from "next/font/google";
 import "./globals.css";
-import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
+import { cn } from "@/lib/utils";
 import Providers from "@/providers";
 
 const nunitoSansHeading = Nunito_Sans({
@@ -23,8 +23,36 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dishari Micro Credit Software Solution",
-  description: "Dishari Micro Credit Software Solution",
+  title: "MicroCredit — Micro Credit Software Solution | Imran Hossain",
+  description:
+    "A centralized micro-credit management software concept for NGOs, microfinance institutions, and cooperative societies. Simplify loans, borrowers, installments, and collections. Developed by Imran Hossain.",
+  keywords: [
+    "micro credit software",
+    "microfinance management software",
+    "loan management",
+    "borrower management",
+    "collection tracking",
+    "NGO software",
+    "MFI software",
+    "cooperative software",
+  ],
+  authors: [
+    { name: "Imran Hossain", url: "https://imranh-dev-portfolio.vercel.app" },
+  ],
+  openGraph: {
+    title: "MicroCredit — Simplify Microfinance. Empower Financial Growth.",
+    description:
+      "Centralized micro-credit management software for NGOs, MFIs, and cooperative societies. Built by Imran Hossain.",
+    type: "website",
+    siteName: "MicroCredit",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MicroCredit — Micro Credit Software Solution",
+    description:
+      "Centralized micro-credit management software for NGOs, MFIs, and cooperative societies.",
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
