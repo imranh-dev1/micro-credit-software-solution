@@ -19,6 +19,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import Link from "next/link";
 
 const SECTION_IDS = NAV_LINKS.map((link) => link.href.slice(1));
 
@@ -86,7 +87,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <a
+          <Link
             href={`mailto:${CONTACT.email}`}
             className={buttonVariants({
               variant: "outline",
@@ -95,8 +96,8 @@ export function Navbar() {
             })}
           >
             Contact Me
-          </a>
-          <a
+          </Link>
+          <Link
             href="#contact"
             className={buttonVariants({
               size: "sm",
@@ -104,7 +105,7 @@ export function Navbar() {
             })}
           >
             Request a Demo
-          </a>
+          </Link>
         </div>
 
         <Sheet open={open} onOpenChange={setOpen}>
@@ -127,7 +128,7 @@ export function Navbar() {
             </SheetHeader>
             <nav aria-label="Mobile navigation" className="flex flex-col p-4">
               {NAV_LINKS.map((link) => (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
                   className={cn(
@@ -136,10 +137,10 @@ export function Navbar() {
                   )}
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
               <div className="mt-6 flex flex-col gap-2">
-                <a
+                <Link
                   href={`mailto:${CONTACT.email}`}
                   className={buttonVariants({
                     variant: "outline",
@@ -147,15 +148,15 @@ export function Navbar() {
                   })}
                 >
                   Contact Me
-                </a>
-                <a
+                </Link>
+                <Link
                   href="#contact"
                   className={buttonVariants({
                     className: "w-full text-xs font-semibold",
                   })}
                 >
                   Request a Demo
-                </a>
+                </Link>
               </div>
             </nav>
           </SheetContent>
