@@ -78,6 +78,7 @@ export const EmployeeScalarFieldEnum = {
   name: 'name',
   fotherName: 'fotherName',
   motherName: 'motherName',
+  profileImage: 'profileImage',
   phone: 'phone',
   address: 'address',
   nationalID: 'nationalID',
@@ -113,6 +114,7 @@ export const UserScalarFieldEnum = {
   password: 'password',
   role: 'role',
   status: 'status',
+  isDeleted: 'isDeleted',
   gender: 'gender',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

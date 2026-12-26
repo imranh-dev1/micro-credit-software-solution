@@ -686,6 +686,7 @@ export const EmployeeScalarFieldEnum = {
   name: 'name',
   fotherName: 'fotherName',
   motherName: 'motherName',
+  profileImage: 'profileImage',
   phone: 'phone',
   address: 'address',
   nationalID: 'nationalID',
@@ -721,6 +722,7 @@ export const UserScalarFieldEnum = {
   password: 'password',
   role: 'role',
   status: 'status',
+  isDeleted: 'isDeleted',
   gender: 'gender',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -826,6 +828,13 @@ export type EnumUserStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Prism
  * Reference to a field of type 'UserStatus[]'
  */
 export type ListEnumUserStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 

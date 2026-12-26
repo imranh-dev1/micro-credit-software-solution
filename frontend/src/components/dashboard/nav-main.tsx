@@ -44,24 +44,28 @@ export function NavMain({
             className="group/collapsible"
           >
             <SidebarMenuItem>
-              <CollapsibleTrigger className="w-full">
-                <SidebarMenuButton tooltip={item.title}>
-                  {item.icon && <item.icon />}
-                  <span>{item.title}</span>
-                  <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
-                </SidebarMenuButton>
-              </CollapsibleTrigger>
+              <CollapsibleTrigger
+                render={
+                  <SidebarMenuButton tooltip={item.title} className="w-full">
+                    {item.icon && <item.icon />}
+                    <span>{item.title}</span>
+                    <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                  </SidebarMenuButton>
+                }
+              />
               <CollapsibleContent>
                 <SidebarMenuSub>
                   {item.items?.map((subItem) => (
                     <SidebarMenuSubItem key={subItem.title}>
-                      <SidebarMenuSubButton>
-                        <Link
+                      <SidebarMenuSubButton
+                        render={<Link href={subItem.url} />}
+                      >
+                        {/* <Link
                           className="w-full h-full flex items-center"
                           href={subItem.url}
                         >
-                          <span>{subItem.title}</span>
-                        </Link>
+                        </Link> */}
+                        <span>{subItem.title}</span>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                   ))}

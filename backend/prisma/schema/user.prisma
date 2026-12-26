@@ -4,6 +4,7 @@ model User {
   password  String
   role      Role       @default(BRANCH_MANAGER)
   status    UserStatus @default(ACTIVE)
+  isDeleted Boolean    @default(false)
   gender    Gender?
   employee  Employee?
   createdAt DateTime   @default(now())

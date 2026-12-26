@@ -40,6 +40,7 @@ export type EmployeeMinAggregateOutputType = {
   name: string | null
   fotherName: string | null
   motherName: string | null
+  profileImage: string | null
   phone: string | null
   address: string | null
   nationalID: string | null
@@ -56,6 +57,7 @@ export type EmployeeMaxAggregateOutputType = {
   name: string | null
   fotherName: string | null
   motherName: string | null
+  profileImage: string | null
   phone: string | null
   address: string | null
   nationalID: string | null
@@ -72,6 +74,7 @@ export type EmployeeCountAggregateOutputType = {
   name: number
   fotherName: number
   motherName: number
+  profileImage: number
   phone: number
   address: number
   nationalID: number
@@ -98,6 +101,7 @@ export type EmployeeMinAggregateInputType = {
   name?: true
   fotherName?: true
   motherName?: true
+  profileImage?: true
   phone?: true
   address?: true
   nationalID?: true
@@ -114,6 +118,7 @@ export type EmployeeMaxAggregateInputType = {
   name?: true
   fotherName?: true
   motherName?: true
+  profileImage?: true
   phone?: true
   address?: true
   nationalID?: true
@@ -130,6 +135,7 @@ export type EmployeeCountAggregateInputType = {
   name?: true
   fotherName?: true
   motherName?: true
+  profileImage?: true
   phone?: true
   address?: true
   nationalID?: true
@@ -233,6 +239,7 @@ export type EmployeeGroupByOutputType = {
   name: string
   fotherName: string
   motherName: string
+  profileImage: string
   phone: string
   address: string
   nationalID: string
@@ -272,6 +279,7 @@ export type EmployeeWhereInput = {
   name?: Prisma.StringFilter<"Employee"> | string
   fotherName?: Prisma.StringFilter<"Employee"> | string
   motherName?: Prisma.StringFilter<"Employee"> | string
+  profileImage?: Prisma.StringFilter<"Employee"> | string
   phone?: Prisma.StringFilter<"Employee"> | string
   address?: Prisma.StringFilter<"Employee"> | string
   nationalID?: Prisma.StringFilter<"Employee"> | string
@@ -289,6 +297,7 @@ export type EmployeeOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   fotherName?: Prisma.SortOrder
   motherName?: Prisma.SortOrder
+  profileImage?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrder
   nationalID?: Prisma.SortOrder
@@ -311,6 +320,7 @@ export type EmployeeWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Employee"> | string
   fotherName?: Prisma.StringFilter<"Employee"> | string
   motherName?: Prisma.StringFilter<"Employee"> | string
+  profileImage?: Prisma.StringFilter<"Employee"> | string
   phone?: Prisma.StringFilter<"Employee"> | string
   address?: Prisma.StringFilter<"Employee"> | string
   designation?: Prisma.StringFilter<"Employee"> | string
@@ -326,6 +336,7 @@ export type EmployeeOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   fotherName?: Prisma.SortOrder
   motherName?: Prisma.SortOrder
+  profileImage?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrder
   nationalID?: Prisma.SortOrder
@@ -350,6 +361,7 @@ export type EmployeeScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Employee"> | string
   fotherName?: Prisma.StringWithAggregatesFilter<"Employee"> | string
   motherName?: Prisma.StringWithAggregatesFilter<"Employee"> | string
+  profileImage?: Prisma.StringWithAggregatesFilter<"Employee"> | string
   phone?: Prisma.StringWithAggregatesFilter<"Employee"> | string
   address?: Prisma.StringWithAggregatesFilter<"Employee"> | string
   nationalID?: Prisma.StringWithAggregatesFilter<"Employee"> | string
@@ -366,6 +378,7 @@ export type EmployeeCreateInput = {
   name: string
   fotherName: string
   motherName: string
+  profileImage: string
   phone: string
   address: string
   nationalID: string
@@ -382,6 +395,7 @@ export type EmployeeUncheckedCreateInput = {
   name: string
   fotherName: string
   motherName: string
+  profileImage: string
   phone: string
   address: string
   nationalID: string
@@ -398,6 +412,7 @@ export type EmployeeUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   fotherName?: Prisma.StringFieldUpdateOperationsInput | string
   motherName?: Prisma.StringFieldUpdateOperationsInput | string
+  profileImage?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   nationalID?: Prisma.StringFieldUpdateOperationsInput | string
@@ -414,6 +429,7 @@ export type EmployeeUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   fotherName?: Prisma.StringFieldUpdateOperationsInput | string
   motherName?: Prisma.StringFieldUpdateOperationsInput | string
+  profileImage?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   nationalID?: Prisma.StringFieldUpdateOperationsInput | string
@@ -430,6 +446,7 @@ export type EmployeeCreateManyInput = {
   name: string
   fotherName: string
   motherName: string
+  profileImage: string
   phone: string
   address: string
   nationalID: string
@@ -446,6 +463,7 @@ export type EmployeeUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   fotherName?: Prisma.StringFieldUpdateOperationsInput | string
   motherName?: Prisma.StringFieldUpdateOperationsInput | string
+  profileImage?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   nationalID?: Prisma.StringFieldUpdateOperationsInput | string
@@ -461,6 +479,7 @@ export type EmployeeUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   fotherName?: Prisma.StringFieldUpdateOperationsInput | string
   motherName?: Prisma.StringFieldUpdateOperationsInput | string
+  profileImage?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   nationalID?: Prisma.StringFieldUpdateOperationsInput | string
@@ -477,6 +496,7 @@ export type EmployeeCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   fotherName?: Prisma.SortOrder
   motherName?: Prisma.SortOrder
+  profileImage?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrder
   nationalID?: Prisma.SortOrder
@@ -497,6 +517,7 @@ export type EmployeeMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   fotherName?: Prisma.SortOrder
   motherName?: Prisma.SortOrder
+  profileImage?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrder
   nationalID?: Prisma.SortOrder
@@ -513,6 +534,7 @@ export type EmployeeMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   fotherName?: Prisma.SortOrder
   motherName?: Prisma.SortOrder
+  profileImage?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrder
   nationalID?: Prisma.SortOrder
@@ -586,6 +608,7 @@ export type EmployeeCreateWithoutUserInput = {
   name: string
   fotherName: string
   motherName: string
+  profileImage: string
   phone: string
   address: string
   nationalID: string
@@ -601,6 +624,7 @@ export type EmployeeUncheckedCreateWithoutUserInput = {
   name: string
   fotherName: string
   motherName: string
+  profileImage: string
   phone: string
   address: string
   nationalID: string
@@ -632,6 +656,7 @@ export type EmployeeUpdateWithoutUserInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   fotherName?: Prisma.StringFieldUpdateOperationsInput | string
   motherName?: Prisma.StringFieldUpdateOperationsInput | string
+  profileImage?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   nationalID?: Prisma.StringFieldUpdateOperationsInput | string
@@ -647,6 +672,7 @@ export type EmployeeUncheckedUpdateWithoutUserInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   fotherName?: Prisma.StringFieldUpdateOperationsInput | string
   motherName?: Prisma.StringFieldUpdateOperationsInput | string
+  profileImage?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   nationalID?: Prisma.StringFieldUpdateOperationsInput | string
@@ -664,6 +690,7 @@ export type EmployeeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name?: boolean
   fotherName?: boolean
   motherName?: boolean
+  profileImage?: boolean
   phone?: boolean
   address?: boolean
   nationalID?: boolean
@@ -681,6 +708,7 @@ export type EmployeeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   name?: boolean
   fotherName?: boolean
   motherName?: boolean
+  profileImage?: boolean
   phone?: boolean
   address?: boolean
   nationalID?: boolean
@@ -698,6 +726,7 @@ export type EmployeeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   name?: boolean
   fotherName?: boolean
   motherName?: boolean
+  profileImage?: boolean
   phone?: boolean
   address?: boolean
   nationalID?: boolean
@@ -715,6 +744,7 @@ export type EmployeeSelectScalar = {
   name?: boolean
   fotherName?: boolean
   motherName?: boolean
+  profileImage?: boolean
   phone?: boolean
   address?: boolean
   nationalID?: boolean
@@ -725,7 +755,7 @@ export type EmployeeSelectScalar = {
   updatedAt?: boolean
 }
 
-export type EmployeeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "fotherName" | "motherName" | "phone" | "address" | "nationalID" | "designation" | "salary" | "userID" | "createdAt" | "updatedAt", ExtArgs["result"]["employee"]>
+export type EmployeeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "fotherName" | "motherName" | "profileImage" | "phone" | "address" | "nationalID" | "designation" | "salary" | "userID" | "createdAt" | "updatedAt", ExtArgs["result"]["employee"]>
 export type EmployeeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -747,6 +777,7 @@ export type $EmployeePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     name: string
     fotherName: string
     motherName: string
+    profileImage: string
     phone: string
     address: string
     nationalID: string
@@ -1184,6 +1215,7 @@ export interface EmployeeFieldRefs {
   readonly name: Prisma.FieldRef<"Employee", 'String'>
   readonly fotherName: Prisma.FieldRef<"Employee", 'String'>
   readonly motherName: Prisma.FieldRef<"Employee", 'String'>
+  readonly profileImage: Prisma.FieldRef<"Employee", 'String'>
   readonly phone: Prisma.FieldRef<"Employee", 'String'>
   readonly address: Prisma.FieldRef<"Employee", 'String'>
   readonly nationalID: Prisma.FieldRef<"Employee", 'String'>

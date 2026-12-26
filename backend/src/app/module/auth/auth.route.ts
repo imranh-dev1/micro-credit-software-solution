@@ -2,6 +2,8 @@ import { Router } from "express";
 import { validateRequest } from "../../middleware/validateRequest";
 import { authValidation } from "./auth.validation";
 import { AuthController } from "./auth.controller";
+import { auth } from "../../middleware/checkAuth";
+import { Role } from "../../../generated/prisma/enums";
 
 const router = Router();
 
@@ -12,5 +14,7 @@ router.post(
 );
 
 router.post("/login", validateRequest(authValidation.loginSchema), AuthController.loginUser);
+
+router.get("/me", auth(Role.BRANCH_MANAGER, Role.CEO, Role.LOAN_OFFICER), AuthController.getMe);
 
 export const AuthRoutes = router;

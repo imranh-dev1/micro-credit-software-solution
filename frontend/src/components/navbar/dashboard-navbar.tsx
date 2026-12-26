@@ -25,8 +25,10 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import Link from "next/link";
-import Image from "next/image";
+import Link from "next/link"; 
+import { BrandLogo } from "../landing/BrandLogo";
+import { NavUser } from "../dashboard/nav-user";
+import { useGetMe } from "@/hooks";
 interface MenuItem {
   title: string;
   url: string;
@@ -57,12 +59,12 @@ interface Navbar1Props {
   };
 }
 
-const Navbar1 = ({
+const DashboardNavbar = ({
   logo = {
-    url: "https://www.shadcnblocks.com",
-    src: "https://cdn.shadcnblocks.com/shadcnblocks/block/logos/shadcnblockscom-icon.svg",
+    url: "/",
+    src: "/",
     alt: "logo",
-    title: "Shadcnblocks.com",
+    title: "Software Solution",
   },
   menu = [
     { title: "Home", url: "#" },
@@ -142,6 +144,11 @@ const Navbar1 = ({
   },
   className,
 }: Navbar1Props) => {
+  const {data: user, isLoading} = useGetMe();
+
+  console.log(user);
+  
+
   return (
     <section className={cn("py-4", className)}>
       <div className="container">
@@ -150,14 +157,7 @@ const Navbar1 = ({
           <div className="flex items-center gap-6">
             {/* Logo */}
             <Link href={logo.url} className="flex items-center gap-2">
-              <Image
-                src={logo.src}
-                className="max-h-8 dark:invert"
-                alt={logo.alt}
-              />
-              <span className="text-lg font-semibold tracking-tighter">
-                {logo.title}
-              </span>
+              <BrandLogo/>
             </Link>
             <div className="flex items-center">
               <NavigationMenu>
@@ -183,6 +183,8 @@ const Navbar1 = ({
             >
               {auth.signup.title}
             </Button>
+
+            <NavUser user={user}/>
           </div>
         </nav>
 
@@ -191,11 +193,7 @@ const Navbar1 = ({
           <div className="flex items-center justify-between">
             {/* Logo */}
             <Link href={logo.url} className="flex items-center gap-2">
-              <Image
-                src={logo.src}
-                className="max-h-8 dark:invert"
-                alt={logo.alt}
-              />
+              <BrandLogo/>
             </Link>
             <Sheet>
               <SheetTrigger render={<Button variant="outline" size="icon" />}>
@@ -205,11 +203,7 @@ const Navbar1 = ({
                 <SheetHeader>
                   <SheetTitle>
                     <Link href={logo.url} className="flex items-center gap-2">
-                      <Image
-                        src={logo.src}
-                        className="max-h-8 dark:invert"
-                        alt={logo.alt}
-                      />
+                      <BrandLogo/>
                     </Link>
                   </SheetTitle>
                 </SheetHeader>
@@ -233,6 +227,7 @@ const Navbar1 = ({
                       {auth.signup.title}
                     </Button>
                   </div>
+
                 </div>
               </SheetContent>
             </Sheet>
@@ -325,4 +320,4 @@ const SubMenuLink = ({ item }: { item: MenuItem }) => {
   );
 };
 
-export { Navbar1 };
+export { DashboardNavbar };

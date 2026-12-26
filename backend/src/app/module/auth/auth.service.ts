@@ -1,6 +1,6 @@
 import { prisma } from "../../lib/prisma";
 import { AppError } from "../../utils/appError";
-import type { RegisterPayload } from "./auth.interface";
+import type { IRequestUser, RegisterPayload } from "./auth.interface";
 import httpStatus from "http-status";
 import bcrypt from "bcrypt";
 import config from "../../config";
@@ -93,7 +93,29 @@ const loginUser = async (payload: { email: string; password: string }) => {
 	};
 };
 
+const getMe = async (user: IRequestUser) => {
+
+	const isUserExists = await prisma.user.findUnique({
+		where: {
+			id: user.userId,
+		},
+		include: {
+			employee: true,
+		},
+		omit: {
+			password: true,
+		},
+	});
+
+	if (!isUserExists) {
+		throw new AppError(httpStatus.NOT_FOUND, "User not found");
+	}
+
+	return isUserExists;
+};
+
 export const AuthService = {
 	registerUser,
-	loginUser
+	loginUser,
+	getMe
 };
