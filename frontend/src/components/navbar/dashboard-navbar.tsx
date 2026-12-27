@@ -144,10 +144,7 @@ const DashboardNavbar = ({
   },
   className,
 }: Navbar1Props) => {
-  const {data: user, isLoading} = useGetMe();
-
-  console.log(user);
-  
+  const { data: user, isLoading, isError, error } = useGetMe();
 
   return (
     <section className={cn("py-4", className)}>
@@ -184,7 +181,23 @@ const DashboardNavbar = ({
               {auth.signup.title}
             </Button>
 
-            <NavUser user={user}/>
+            {isLoading ? (
+              <span className="px-2 text-sm text-muted-foreground">
+                Loading profile...
+              </span>
+            ) : isError ? (
+              <span className="px-2 text-sm text-destructive" role="alert">
+                Profile unavailable: {error.message}
+              </span>
+            ) : user ? (
+              <NavUser
+                user={{
+                  name: user.employee?.name ?? user.email,
+                  email: user.email,
+                  avatar: user.employee?.profileImage,
+                }}
+              />
+            ) : null}
           </div>
         </nav>
 

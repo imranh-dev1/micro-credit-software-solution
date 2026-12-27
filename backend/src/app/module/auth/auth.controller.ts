@@ -3,8 +3,7 @@ import { catchAsync } from "../../utils/catchAsync";
 import { sendResponse } from "../../utils/sendResponse";
 import { AuthService } from "./auth.service";
 import config from "../../config";
-import httpStatus from "http-status"
-import { IRequestUser } from "./auth.interface";
+import httpStatus from "http-status";
 import { AppError } from "../../utils/appError";
 
 const registerUser = catchAsync(async (req: Request, res: Response) => {
@@ -50,9 +49,7 @@ const loginUser = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getMe = catchAsync(async (req: Request, res: Response) => {
-	const user = req.user as unknown as IRequestUser;
-
-	console.log(user);
+	const user = req.user;
 
 	if (!user) {
 		throw new AppError(httpStatus.BAD_REQUEST, "User information is missing in the request");
@@ -71,5 +68,5 @@ const getMe = catchAsync(async (req: Request, res: Response) => {
 export const AuthController = {
 	registerUser,
 	loginUser,
-	getMe
+	getMe,
 };

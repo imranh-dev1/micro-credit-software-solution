@@ -94,24 +94,32 @@ const loginUser = async (payload: { email: string; password: string }) => {
 };
 
 const getMe = async (user: IRequestUser) => {
-
-	const isUserExists = await prisma.user.findUnique({
+	const profile = await prisma.user.findUnique({
 		where: {
 			id: user.userId,
 		},
-		include: {
-			employee: true,
-		},
-		omit: {
-			password: true,
+		select: {
+			id: true,
+			email: true,
+			role: true,
+			status: true,
+			createdAt: true,
+			updatedAt: true,
+			employee: {
+				select: {
+					name: true,
+					profileImage: true,
+					designation: true,
+				},
+			},
 		},
 	});
 
-	if (!isUserExists) {
+	if (!profile) {
 		throw new AppError(httpStatus.NOT_FOUND, "User not found");
 	}
 
-	return isUserExists;
+	return profile;
 };
 
 export const AuthService = {
