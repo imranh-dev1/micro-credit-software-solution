@@ -165,22 +165,6 @@ const DashboardNavbar = ({
             </div>
           </div>
           <div className="flex gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              render={<Link href={auth.login.url} />}
-              nativeButton={false}
-            >
-              {auth.login.title}
-            </Button>
-            <Button
-              size="sm"
-              render={<Link href={auth.signup.url} />}
-              nativeButton={false}
-            >
-              {auth.signup.title}
-            </Button>
-
             {isLoading ? (
               <span className="px-2 text-sm text-muted-foreground">
                 Loading profile...
@@ -224,22 +208,6 @@ const DashboardNavbar = ({
                   <Accordion className="flex w-full flex-col gap-4">
                     {menu.map((item) => renderMobileMenuItem(item))}
                   </Accordion>
-
-                  <div className="flex flex-col gap-3">
-                    <Button
-                      variant="outline"
-                      render={<Link href={auth.login.url} />}
-                      nativeButton={false}
-                    >
-                      {auth.login.title}
-                    </Button>
-                    <Button
-                      render={<Link href={auth.signup.url} />}
-                      nativeButton={false}
-                    >
-                      {auth.signup.title}
-                    </Button>
-                  </div>
 
                 </div>
               </SheetContent>

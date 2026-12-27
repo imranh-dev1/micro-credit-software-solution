@@ -69,7 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         nunitoSansHeading.variable,
       )}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <Providers>
           {children}
           <Toaster position="bottom-right" richColors closeButton />

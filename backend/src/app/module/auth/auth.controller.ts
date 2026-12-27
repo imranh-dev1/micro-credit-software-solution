@@ -48,6 +48,24 @@ const loginUser = catchAsync(async (req: Request, res: Response) => {
 	});
 });
 
+const logoutUser = catchAsync(async (_req: Request, res: Response) => {
+	const cookieOptions = {
+		httpOnly: true,
+		secure: config.node_env === "development" ? false : true,
+		sameSite: config.node_env === "development" ? "lax" as const : "none" as const,
+	};
+
+	res.clearCookie("accessToken", cookieOptions);
+	res.clearCookie("refreshToken", cookieOptions);
+
+	sendResponse(res, {
+		statusCode: httpStatus.OK,
+		success: true,
+		message: "User logged out successfully",
+		data: null,
+	});
+});
+
 const getMe = catchAsync(async (req: Request, res: Response) => {
 	const user = req.user;
 
@@ -68,5 +86,6 @@ const getMe = catchAsync(async (req: Request, res: Response) => {
 export const AuthController = {
 	registerUser,
 	loginUser,
+	logoutUser,
 	getMe,
 };
