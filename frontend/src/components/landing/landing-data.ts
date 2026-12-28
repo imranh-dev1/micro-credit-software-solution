@@ -1,9 +1,11 @@
 export const NAV_LINKS = [
   { label: "Home", href: "#home" },
+  { label: "Problem Overview", href: "#problems" },
   { label: "Features", href: "#features" },
   { label: "Solutions", href: "#solutions" },
   { label: "How It Works", href: "#how-it-works" },
   { label: "About Developer", href: "#about-developer" },
+  { label: "Our Solution", href: "#why-us" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
@@ -141,10 +143,10 @@ export interface Feature {
   description: string;
   icon: IconKey;
   group:
-    | "Borrowers & Loans"
-    | "Collections & Savings"
-    | "Organization & Access"
-    | "Insights";
+  | "Borrowers & Loans"
+  | "Collections & Savings"
+  | "Organization & Access"
+  | "Insights";
 }
 
 export const FEATURES: Feature[] = [

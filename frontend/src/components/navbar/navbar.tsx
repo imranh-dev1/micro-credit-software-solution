@@ -55,13 +55,13 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 container items-center justify-between gap-4 px-5 sm:px-8">
-        <a
+        <Link
           href="#home"
           aria-label="MicroCredit — back to top"
           className="shrink-0"
         >
           <BrandLogo />
-        </a>
+        </Link>
 
         <nav aria-label="Primary navigation" className="hidden lg:block">
           <NavigationMenu>
