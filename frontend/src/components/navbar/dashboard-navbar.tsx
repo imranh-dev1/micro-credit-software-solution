@@ -127,23 +127,18 @@ const DashboardNavbar = ({
 
   return (
     <section className={cn("py-4", className)}>
-      <div className="container">
-        {/* Desktop Menu */}
-        <nav className="hidden items-center justify-between lg:flex">
-          <div className="flex items-center gap-6">
-            <Link href={logo.url} className="flex items-center gap-2">
-              <BrandLogo />
-            </Link>
-            <div className="flex items-center">
-              <NavigationMenu>
-                <NavigationMenuList>
-                  {menu.map((item) => renderMenuItem(item))}
-                </NavigationMenuList>
-              </NavigationMenu>
-            </div>
+      
+        <nav className="hidden w-full items-center lg:flex"> 
+          <div className="flex min-w-0 flex-1 items-center">
+            <NavigationMenu>
+              <NavigationMenuList>
+                {menu.map((item) => renderMenuItem(item))}
+              </NavigationMenuList>
+            </NavigationMenu>
           </div>
-          <div className="flex gap-2">
-            {user && (
+ 
+          {user && (
+            <div className="ml-auto flex shrink-0 items-center justify-end">
               <NavUser
                 user={{
                   name: user.employee?.name ?? user.email,
@@ -151,22 +146,24 @@ const DashboardNavbar = ({
                   profileImage: user.employee?.profileImage ?? "",
                 }}
               />
-            )}
-          </div>
+            </div>
+          )}
         </nav>
 
         {/* Mobile Menu */}
-        <div className="block lg:hidden">
-          <div className="flex items-center justify-between">
-            {/* Logo */}
-            <Link href={logo.url} className="flex items-center gap-2">
+        <div className="block w-full lg:hidden">
+          <div className="flex w-full items-center justify-between">
+            {/* Left: Logo */}
+            <Link href={logo.url} className="flex shrink-0 items-center gap-2">
               <BrandLogo />
             </Link>
-            <div className="flex items-center gap-2">
+ 
+            <div className="ml-auto flex shrink-0 items-center gap-3">
               <Sheet>
                 <SheetTrigger render={<Button variant="outline" size="icon" />}>
                   <Menu className="size-4" />
                 </SheetTrigger>
+
                 <SheetContent className="overflow-y-auto">
                   <SheetHeader>
                     <SheetTitle>
@@ -175,6 +172,7 @@ const DashboardNavbar = ({
                       </Link>
                     </SheetTitle>
                   </SheetHeader>
+
                   <div className="flex flex-col gap-6 p-4">
                     <Accordion className="flex w-full flex-col gap-4">
                       {menu.map((item) => renderMobileMenuItem(item))}
@@ -182,7 +180,8 @@ const DashboardNavbar = ({
                   </div>
                 </SheetContent>
               </Sheet>
-              {user ? (
+
+              {user && (
                 <NavUser
                   user={{
                     name: user.employee?.name ?? user.email,
@@ -190,11 +189,10 @@ const DashboardNavbar = ({
                     profileImage: user.employee?.profileImage ?? "",
                   }}
                 />
-              ) : null}
+              )}
             </div>
           </div>
         </div>
-      </div>
     </section>
   );
 };
@@ -223,7 +221,7 @@ const renderMenuItem = (item: MenuItem) => {
     <NavigationMenuItem key={item.title}>
       <NavigationMenuLink
         href={item.url}
-        className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-accent-foreground"
+        className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-accent-foreground"
       >
         {item.title}
       </NavigationMenuLink>

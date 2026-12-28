@@ -119,9 +119,9 @@ const data = {
   ],
 };
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export function AppSidebar() {
   return (
-    <Sidebar collapsible="icon" {...props}>
+    <Sidebar collapsible="icon">
       <SidebarHeader className="flex flex-row items-center gap-2">
         <SidebarMenu>
           <SidebarMenuItem>

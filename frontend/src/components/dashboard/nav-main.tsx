@@ -60,11 +60,6 @@ export function NavMain({
                       <SidebarMenuSubButton
                         render={<Link href={subItem.url} />}
                       >
-                        {/* <Link
-                          className="w-full h-full flex items-center"
-                          href={subItem.url}
-                        >
-                        </Link> */}
                         <span>{subItem.title}</span>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
