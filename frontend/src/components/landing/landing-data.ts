@@ -143,10 +143,10 @@ export interface Feature {
   description: string;
   icon: IconKey;
   group:
-  | "Borrowers & Loans"
-  | "Collections & Savings"
-  | "Organization & Access"
-  | "Insights";
+    | "Borrowers & Loans"
+    | "Collections & Savings"
+    | "Organization & Access"
+    | "Insights";
 }
 
 export const FEATURES: Feature[] = [

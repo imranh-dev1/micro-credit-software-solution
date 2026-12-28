@@ -20,12 +20,17 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import Link from "next/link";
+import { useGetMe } from "@/hooks";
+import { NavUser } from "../shared/nav-user";
 
 const SECTION_IDS = NAV_LINKS.map((link) => link.href.slice(1));
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#home");
+  const { data: user } = useGetMe();
+
+  console.log(user);
 
   useEffect(() => {
     const sections = SECTION_IDS.map((id) =>
@@ -72,9 +77,9 @@ export function Navbar() {
                     href={link.href}
                     aria-current={active === link.href ? "page" : undefined}
                     className={cn(
-                      "px-3 py-2 text-xs font-medium transition-colors hover:bg-muted hover:text-foreground",
+                      "px-3 py-2 text-xs font-medium transition-colors hover:bg-primary hover:text-foreground",
                       active === link.href
-                        ? "bg-accent text-accent-foreground"
+                        ? "bg-primary text-accent-foreground"
                         : "text-muted-foreground",
                     )}
                   >
@@ -87,25 +92,37 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Link
-            href={`mailto:${CONTACT.email}`}
-            className={buttonVariants({
-              variant: "outline",
-              size: "sm",
-              className: "text-xs font-medium",
-            })}
-          >
-            Contact Me
-          </Link>
-          <Link
-            href="/login"
-            className={buttonVariants({
-              size: "sm",
-              className: "text-xs font-medium",
-            })}
-          >
-            Login
-          </Link>
+          {user ? (
+            <NavUser
+              user={{
+                name: user.employee?.name ?? user.email,
+                email: user.email,
+                profileImage: user.employee?.profileImage ?? "",
+              }}
+            />
+          ) : (
+            <>
+              <Link
+                href={`mailto:${CONTACT.email}`}
+                className={buttonVariants({
+                  variant: "outline",
+                  size: "sm",
+                  className: "text-xs font-medium",
+                })}
+              >
+                Contact Me
+              </Link>
+              <Link
+                href="/login"
+                className={buttonVariants({
+                  size: "sm",
+                  className: "text-xs font-medium",
+                })}
+              >
+                Login
+              </Link>
+            </>
+          )}
         </div>
 
         <Sheet open={open} onOpenChange={setOpen}>

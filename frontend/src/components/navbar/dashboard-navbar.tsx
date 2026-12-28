@@ -25,9 +25,9 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import Link from "next/link"; 
+import Link from "next/link";
 import { BrandLogo } from "../landing/BrandLogo";
-import { NavUser } from "../dashboard/nav-user";
+import { NavUser } from "../shared/nav-user";
 import { useGetMe } from "@/hooks";
 interface MenuItem {
   title: string;
@@ -123,7 +123,7 @@ const DashboardNavbar = ({
   ],
   className,
 }: Navbar1Props) => {
-  const { data: user, isLoading, isError, error } = useGetMe();
+  const { data: user } = useGetMe();
 
   return (
     <section className={cn("py-4", className)}>
@@ -143,23 +143,15 @@ const DashboardNavbar = ({
             </div>
           </div>
           <div className="flex gap-2">
-            {isLoading ? (
-              <span className="px-2 text-sm text-muted-foreground">
-                Loading profile...
-              </span>
-            ) : isError ? (
-              <span className="px-2 text-sm text-destructive" role="alert">
-                Profile unavailable: {error.message}
-              </span>
-            ) : user ? (
+            {user && (
               <NavUser
                 user={{
                   name: user.employee?.name ?? user.email,
                   email: user.email,
-                  avatar: user.employee?.profileImage,
+                  profileImage: user.employee?.profileImage ?? "",
                 }}
               />
-            ) : null}
+            )}
           </div>
         </nav>
 
@@ -195,7 +187,7 @@ const DashboardNavbar = ({
                   user={{
                     name: user.employee?.name ?? user.email,
                     email: user.email,
-                    avatar: user.employee?.profileImage,
+                    profileImage: user.employee?.profileImage ?? "",
                   }}
                 />
               ) : null}
