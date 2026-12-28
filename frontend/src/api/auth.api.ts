@@ -11,10 +11,12 @@ export interface CurrentUser {
     name: string;
     profileImage: string;
     designation: string;
+    phone: string;
+    address: string;
   } | null;
 }
 
-interface ApiResponse<T> {
+export interface ApiResponse<T> {
   success: boolean;
   statusCode: number;
   message: string;

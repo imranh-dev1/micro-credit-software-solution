@@ -110,6 +110,8 @@ const getMe = async (user: IRequestUser) => {
 					name: true,
 					profileImage: true,
 					designation: true,
+					phone: true,
+					address: true,
 				},
 			},
 		},

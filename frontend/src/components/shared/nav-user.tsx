@@ -1,14 +1,11 @@
 "use client";
 
 import {
-  BadgeCheck,
   Bell,
   ChevronDown,
-  CreditCard,
   LayoutDashboard,
   LogOut,
   Settings,
-  Sparkles,
 } from "lucide-react";
 
 import {
@@ -28,7 +25,6 @@ import { useLogout } from "@/hooks";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import Link from "next/link";
 
 type NavUserProps = {
   user: {
@@ -60,6 +56,7 @@ export function NavUser({ user }: NavUserProps) {
     logout(undefined, {
       onSuccess: () => {
         queryClient.removeQueries({ queryKey: ["user"] });
+        toast.success("Logged out successfully");
         router.replace("/login");
       },
       onError: (error) => {
@@ -140,25 +137,28 @@ export function NavUser({ user }: NavUserProps) {
 
         {/* Account Actions */}
         <DropdownMenuGroup>
-          <DropdownMenuItem className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 transition-colors">
-            <Link href="/dashboard" className="flex items-center gap-2">
-              <LayoutDashboard className="size-4 text-muted-foreground" />
-              <span className="text-sm">Dashboard</span>
-            </Link>
+          <DropdownMenuItem
+            className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 transition-colors"
+            onClick={() => router.push("/dashboard")}
+          >
+            <LayoutDashboard className="size-4 text-muted-foreground" />
+            <span className="text-sm">Dashboard</span>
           </DropdownMenuItem>
 
-          <DropdownMenuItem className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 transition-colors">
-            <Link href="/my-profile" className="flex items-center gap-2">
-              <Settings className="size-4 text-muted-foreground" />
-              <span className="text-sm">Profile Settings</span>
-            </Link>
+          <DropdownMenuItem
+            className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 transition-colors"
+            onClick={() => router.push("/my-profile")}
+          >
+            <Settings className="size-4 text-muted-foreground" />
+            <span className="text-sm">Profile Settings</span>
           </DropdownMenuItem>
 
-          <DropdownMenuItem className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 transition-colors">
-            <Link href="/notification" className="flex items-center gap-2">
-              <Bell className="size-4 text-muted-foreground" />
-              <span className="text-sm">Notifications</span>
-            </Link>
+          <DropdownMenuItem
+            className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 transition-colors"
+            onClick={() => router.push("/notification")}
+          >
+            <Bell className="size-4 text-muted-foreground" />
+            <span className="text-sm">Notifications</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
 

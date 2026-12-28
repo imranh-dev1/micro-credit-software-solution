@@ -1,15 +1,16 @@
+import cookieParser from "cookie-parser";
+import cors from "cors";
 import express, {
 	type Application,
 	type Request,
 	type Response,
 } from "express";
-import cors from "cors";
-import config from "./app/config";
-import cookieParser from "cookie-parser";
 import httpStatus from "http-status";
-import { AuthRoutes } from "./app/module/auth/auth.route";
+import config from "./app/config";
 import { globalErrorHandler } from "./app/middleware/globalErrorHandler";
 import { notFound } from "./app/middleware/notFound";
+import { AuthRoutes } from "./app/module/auth/auth.route";
+import { UserRoutes } from "./app/module/user/user.route";
 
 const app: Application = express();
 
@@ -24,8 +25,8 @@ app.use(
 	}),
 );
 
-
 app.use("/api/auth", AuthRoutes);
+app.use("/api/users", UserRoutes);
 
 app.get("/", (req: Request, res: Response) => {
 	res.status(httpStatus.OK).json({
