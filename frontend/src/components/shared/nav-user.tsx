@@ -139,15 +139,14 @@ export function NavUser({ user }: NavUserProps) {
         <DropdownMenuGroup>
           <DropdownMenuItem
             className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 transition-colors"
-            onClick={() => router.push("/dashboard")}
-          >
+            onClick={() => router.push("/dashboard")}>
             <LayoutDashboard className="size-4 text-muted-foreground" />
             <span className="text-sm">Dashboard</span>
           </DropdownMenuItem>
 
           <DropdownMenuItem
             className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 transition-colors"
-            onClick={() => router.push("/my-profile")}
+            onClick={() => router.push("/dashboard/my-profile")}
           >
             <Settings className="size-4 text-muted-foreground" />
             <span className="text-sm">Profile Settings</span>
