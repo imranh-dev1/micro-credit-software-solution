@@ -18,10 +18,15 @@ import {
   Sidebar,
   SidebarContent,
   SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
   SidebarRail,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { NavMain } from "./nav-main";
+import Link from "next/link";
+import { BrandLogo } from "../landing/BrandLogo";
 
 // This is sample data.
 const data = {
@@ -118,6 +123,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader className="flex flex-row items-center gap-2">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton size="lg">
+              <Link href="/">
+                <BrandLogo />
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
         <SidebarTrigger size={"lg"} className="bg-primary" />
       </SidebarHeader>
       <SidebarContent>

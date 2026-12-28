@@ -41,30 +41,13 @@ interface Navbar1Props {
   className?: string;
   logo?: {
     url: string;
-    src: string;
-    alt: string;
-    title: string;
-    className?: string;
   };
   menu?: MenuItem[];
-  auth?: {
-    login: {
-      title: string;
-      url: string;
-    };
-    signup: {
-      title: string;
-      url: string;
-    };
-  };
 }
 
 const DashboardNavbar = ({
   logo = {
     url: "/",
-    src: "/",
-    alt: "logo",
-    title: "Software Solution",
   },
   menu = [
     { title: "Home", url: "#" },
@@ -138,10 +121,6 @@ const DashboardNavbar = ({
       url: "#",
     },
   ],
-  auth = {
-    login: { title: "Login", url: "#" },
-    signup: { title: "Sign up", url: "#" },
-  },
   className,
 }: Navbar1Props) => {
   const { data: user, isLoading, isError, error } = useGetMe();
@@ -152,9 +131,8 @@ const DashboardNavbar = ({
         {/* Desktop Menu */}
         <nav className="hidden items-center justify-between lg:flex">
           <div className="flex items-center gap-6">
-            {/* Logo */}
             <Link href={logo.url} className="flex items-center gap-2">
-              <BrandLogo/>
+              <BrandLogo />
             </Link>
             <div className="flex items-center">
               <NavigationMenu>
@@ -190,28 +168,38 @@ const DashboardNavbar = ({
           <div className="flex items-center justify-between">
             {/* Logo */}
             <Link href={logo.url} className="flex items-center gap-2">
-              <BrandLogo/>
+              <BrandLogo />
             </Link>
-            <Sheet>
-              <SheetTrigger render={<Button variant="outline" size="icon" />}>
-                <Menu className="size-4" />
-              </SheetTrigger>
-              <SheetContent className="overflow-y-auto">
-                <SheetHeader>
-                  <SheetTitle>
-                    <Link href={logo.url} className="flex items-center gap-2">
-                      <BrandLogo/>
-                    </Link>
-                  </SheetTitle>
-                </SheetHeader>
-                <div className="flex flex-col gap-6 p-4">
-                  <Accordion className="flex w-full flex-col gap-4">
-                    {menu.map((item) => renderMobileMenuItem(item))}
-                  </Accordion>
-
-                </div>
-              </SheetContent>
-            </Sheet>
+            <div className="flex items-center gap-2">
+              <Sheet>
+                <SheetTrigger render={<Button variant="outline" size="icon" />}>
+                  <Menu className="size-4" />
+                </SheetTrigger>
+                <SheetContent className="overflow-y-auto">
+                  <SheetHeader>
+                    <SheetTitle>
+                      <Link href={logo.url} className="flex items-center gap-2">
+                        <BrandLogo />
+                      </Link>
+                    </SheetTitle>
+                  </SheetHeader>
+                  <div className="flex flex-col gap-6 p-4">
+                    <Accordion className="flex w-full flex-col gap-4">
+                      {menu.map((item) => renderMobileMenuItem(item))}
+                    </Accordion>
+                  </div>
+                </SheetContent>
+              </Sheet>
+              {user ? (
+                <NavUser
+                  user={{
+                    name: user.employee?.name ?? user.email,
+                    email: user.email,
+                    avatar: user.employee?.profileImage,
+                  }}
+                />
+              ) : null}
+            </div>
           </div>
         </div>
       </div>

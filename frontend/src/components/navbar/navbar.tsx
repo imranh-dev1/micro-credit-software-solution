@@ -23,7 +23,7 @@ import Link from "next/link";
 
 const SECTION_IDS = NAV_LINKS.map((link) => link.href.slice(1));
 
-export function DashboardNavbar() {
+export function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#home");
 
@@ -166,4 +166,4 @@ export function DashboardNavbar() {
   );
 }
 
-export default DashboardNavbar;
+export default Navbar;
