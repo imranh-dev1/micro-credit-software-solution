@@ -107,8 +107,8 @@ export function NavUser({ user }: NavUserProps) {
       >
         {/* Profile Header */}
         <DropdownMenuGroup>
-          <DropdownMenuLabel className="p-2 font-normal">
-            <div className="flex items-center gap-3">
+          <DropdownMenuLabel className="p-2 font-normal ">
+            <div className="flex items-center gap-3 ">
               <Avatar className="size-11 border border-border/70 shadow-sm">
                 <AvatarImage
                   src={user.profileImage}
@@ -139,7 +139,8 @@ export function NavUser({ user }: NavUserProps) {
         <DropdownMenuGroup>
           <DropdownMenuItem
             className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 transition-colors"
-            onClick={() => router.push("/dashboard")}>
+            onClick={() => router.push("/dashboard")}
+          >
             <LayoutDashboard className="size-4 text-muted-foreground" />
             <span className="text-sm">Dashboard</span>
           </DropdownMenuItem>

@@ -127,18 +127,60 @@ const DashboardNavbar = ({
 
   return (
     <section className={cn("py-4", className)}>
-      
-        <nav className="hidden w-full items-center lg:flex"> 
-          <div className="flex min-w-0 flex-1 items-center">
-            <NavigationMenu>
-              <NavigationMenuList>
-                {menu.map((item) => renderMenuItem(item))}
-              </NavigationMenuList>
-            </NavigationMenu>
+      <nav className="hidden w-full items-center lg:flex">
+        <div className="flex min-w-0 flex-1 items-center">
+          <NavigationMenu>
+            <NavigationMenuList>
+              {menu.map((item) => renderMenuItem(item))}
+            </NavigationMenuList>
+          </NavigationMenu>
+        </div>
+
+        {user && (
+          <div className="ml-auto flex shrink-0 items-center justify-end">
+            <NavUser
+              user={{
+                name: user.employee?.name ?? user.email,
+                email: user.email,
+                profileImage: user.employee?.profileImage ?? "",
+              }}
+            />
           </div>
- 
-          {user && (
-            <div className="ml-auto flex shrink-0 items-center justify-end">
+        )}
+      </nav>
+
+      {/* Mobile Menu */}
+      <div className="block w-full lg:hidden">
+        <div className="flex w-full items-center justify-between">
+          {/* Left: Logo */}
+          <Link href={logo.url} className="flex shrink-0 items-center gap-2">
+            <BrandLogo />
+          </Link>
+
+          <div className="ml-auto flex shrink-0 items-center gap-3">
+            <Sheet>
+              <SheetTrigger render={<Button variant="outline" size="icon" />}>
+                <Menu className="size-4" />
+              </SheetTrigger>
+
+              <SheetContent className="overflow-y-auto">
+                <SheetHeader>
+                  <SheetTitle>
+                    <Link href={logo.url} className="flex items-center gap-2">
+                      <BrandLogo />
+                    </Link>
+                  </SheetTitle>
+                </SheetHeader>
+
+                <div className="flex flex-col gap-6 p-4">
+                  <Accordion className="flex w-full flex-col gap-4">
+                    {menu.map((item) => renderMobileMenuItem(item))}
+                  </Accordion>
+                </div>
+              </SheetContent>
+            </Sheet>
+
+            {user && (
               <NavUser
                 user={{
                   name: user.employee?.name ?? user.email,
@@ -146,53 +188,10 @@ const DashboardNavbar = ({
                   profileImage: user.employee?.profileImage ?? "",
                 }}
               />
-            </div>
-          )}
-        </nav>
-
-        {/* Mobile Menu */}
-        <div className="block w-full lg:hidden">
-          <div className="flex w-full items-center justify-between">
-            {/* Left: Logo */}
-            <Link href={logo.url} className="flex shrink-0 items-center gap-2">
-              <BrandLogo />
-            </Link>
- 
-            <div className="ml-auto flex shrink-0 items-center gap-3">
-              <Sheet>
-                <SheetTrigger render={<Button variant="outline" size="icon" />}>
-                  <Menu className="size-4" />
-                </SheetTrigger>
-
-                <SheetContent className="overflow-y-auto">
-                  <SheetHeader>
-                    <SheetTitle>
-                      <Link href={logo.url} className="flex items-center gap-2">
-                        <BrandLogo />
-                      </Link>
-                    </SheetTitle>
-                  </SheetHeader>
-
-                  <div className="flex flex-col gap-6 p-4">
-                    <Accordion className="flex w-full flex-col gap-4">
-                      {menu.map((item) => renderMobileMenuItem(item))}
-                    </Accordion>
-                  </div>
-                </SheetContent>
-              </Sheet>
-
-              {user && (
-                <NavUser
-                  user={{
-                    name: user.employee?.name ?? user.email,
-                    email: user.email,
-                    profileImage: user.employee?.profileImage ?? "",
-                  }}
-                />
-              )}
-            </div>
+            )}
           </div>
         </div>
+      </div>
     </section>
   );
 };

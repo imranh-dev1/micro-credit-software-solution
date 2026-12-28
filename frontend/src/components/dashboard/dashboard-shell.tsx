@@ -1,17 +1,25 @@
-import { AppSidebar } from "@/components/dashboard/app-sidebar";
+import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
 import { DashboardNavbar } from "@/components/navbar/dashboard-navbar";
 import {
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { UserRole } from "@/types";
+import { ReactNode } from "react";
 
-export default function DashboardPage() {
+export default function DashboardShell({
+  children,
+  Role,
+}: {
+  children: ReactNode;
+  Role: UserRole;
+}) {
   return (
     <SidebarProvider>
-      <AppSidebar />
+      <DashboardSidebar Role={Role} />
 
-      <SidebarInset> 
+      <SidebarInset>
         <header
           className="
             sticky top-0 z-50
@@ -21,26 +29,15 @@ export default function DashboardPage() {
             backdrop-blur-xl
             supports-backdrop-filter:bg-background/70
             transition-all duration-300 ease-in-out
-            group-has-data-[collapsible=icon]/sidebar-wrapper:h-12
-          "
+            group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
         >
           <div className="flex w-full min-w-0 flex-1 items-center gap-2 px-4">
             <SidebarTrigger className="ml-1 shrink-0 lg:hidden" />
-
             <DashboardNavbar className="min-w-0 flex-1" />
           </div>
         </header>
-
         {/* Dashboard Content */}
-        <main className="flex flex-1 flex-col gap-4 p-4 pt-4">
-          <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div className="aspect-video rounded-xl bg-muted/50" />
-            <div className="aspect-video rounded-xl bg-muted/50" />
-            <div className="aspect-video rounded-xl bg-muted/50" />
-          </div>
-
-          <div className="min-h-screen flex-1 rounded-xl bg-muted/50 md:min-h-min" />
-        </main>
+        {children}
       </SidebarInset>
     </SidebarProvider>
   );
