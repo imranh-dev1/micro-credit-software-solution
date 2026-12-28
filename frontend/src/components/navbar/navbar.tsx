@@ -155,23 +155,27 @@ export function Navbar() {
                 </Link>
               ))}
               <div className="mt-6 flex flex-col gap-2">
-                <Link
-                  href={`mailto:${CONTACT.email}`}
-                  className={buttonVariants({
-                    variant: "outline",
-                    className: "w-full text-xs font-semibold",
-                  })}
-                >
-                  Contact Me
-                </Link>
-                <Link
-                  href="#contact"
-                  className={buttonVariants({
-                    className: "w-full text-xs font-semibold",
-                  })}
-                >
-                  Request a Demo
-                </Link>
+                {!user && (
+                  <>
+                    <Link
+                      href={`mailto:${CONTACT.email}`}
+                      className={buttonVariants({
+                        variant: "outline",
+                        className: "w-full text-xs font-semibold",
+                      })}
+                    >
+                      Contact Me
+                    </Link>
+                    <Link
+                      href="/login"
+                      className={buttonVariants({
+                        className: "w-full text-xs font-semibold",
+                      })}
+                    >
+                      Login
+                    </Link>
+                  </>
+                )}
               </div>
             </nav>
           </SheetContent>
