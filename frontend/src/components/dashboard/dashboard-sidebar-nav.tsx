@@ -59,10 +59,7 @@ export function DashboardSidebarNav({ Role }: { Role: UserRole }) {
               <SidebarMenuItem>
                 <CollapsibleTrigger
                   render={
-                    <SidebarMenuButton
-                      tooltip={item.title}
-                      className="w-full"
-                    >
+                    <SidebarMenuButton tooltip={item.title} className="w-full">
                       {item.icon && <item.icon />}
 
                       <span>{item.title}</span>

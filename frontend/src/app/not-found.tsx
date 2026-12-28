@@ -35,10 +35,7 @@ export default function NotFound() {
             Go to home
           </Button>
 
-          <Button
-            variant="outline"
-            onClick={() => router.back()}
-          >
+          <Button variant="outline" onClick={() => router.back()}>
             <ArrowLeft className="size-4" />
             Go Back
           </Button>
