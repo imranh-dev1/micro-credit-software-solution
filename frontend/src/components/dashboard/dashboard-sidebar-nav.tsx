@@ -61,8 +61,13 @@ export function DashboardSidebarNav({ Role }: { Role: UserRole }) {
               <SidebarMenuItem>
                 <CollapsibleTrigger
                   render={
-                    <SidebarMenuButton tooltip={item.title} className="w-full">
-                      {item.icon && <item.icon />}
+                    <SidebarMenuButton
+                      tooltip={item.title}
+                      className="w-full text-muted-foreground transition-[color,background-color,width,height,padding] duration-300 ease-in-out hover:bg-primary hover:text-foreground focus:bg-primary focus:text-foreground active:bg-primary active:text-foreground data-open:bg-primary data-open:text-foreground data-open:hover:bg-primary data-open:hover:text-foreground data-active:bg-primary data-active:text-foreground"
+                    >
+                      {item.icon && (
+                        <item.icon className="transition-colors group-hover/menu-button:text-foreground" />
+                      )}
 
                       <span>{item.title}</span>
 
@@ -80,6 +85,7 @@ export function DashboardSidebarNav({ Role }: { Role: UserRole }) {
                     {item.items?.map((subItem) => (
                       <SidebarMenuSubItem key={subItem.title}>
                         <SidebarMenuSubButton
+                          className="text-muted-foreground transition-colors duration-300 ease-in-out hover:bg-primary hover:text-foreground focus-visible:bg-primary focus-visible:text-foreground active:bg-primary active:text-foreground data-active:bg-primary data-active:text-foreground"
                           render={<Link href={subItem.url} />}
                         >
                           <span>{subItem.title}</span>

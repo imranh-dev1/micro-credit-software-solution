@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Sidebar as SidebarIcon } from "lucide-react";
 
 import {
   Sidebar,

@@ -75,10 +75,8 @@ export function Navbar() {
                     href={link.href}
                     aria-current={active === link.href ? "page" : undefined}
                     className={cn(
-                      "px-3 py-2 text-xs font-medium transition-colors hover:bg-primary hover:text-foreground",
-                      active === link.href
-                        ? "bg-primary text-accent-foreground"
-                        : "text-muted-foreground",
+                      "px-3 py-2 text-xs font-medium transition-colors duration-300 ease-in-out text-muted-foreground hover:bg-primary hover:text-foreground data-active:bg-primary data-active:hover:bg-primary data-active:hover:text-foreground",
+                      active === link.href ? "bg-primary text-foreground" : "",
                     )}
                   >
                     {link.label}
@@ -148,8 +146,8 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "border-b border-border py-3.5 text-sm font-medium transition-colors hover:text-chart-1",
-                    active === link.href ? "text-chart-1" : "text-foreground",
+                    "border-b border-border py-3.5 text-sm font-medium transition-colors duration-300 ease-in-out text-muted-foreground hover:bg-primary hover:text-foreground",
+                    active === link.href ? "bg-primary text-foreground" : "",
                   )}
                 >
                   {link.label}

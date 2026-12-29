@@ -139,7 +139,7 @@ const renderMenuItem = (item: MenuItem) => {
   if (item.items) {
     return (
       <NavigationMenuItem key={item.title}>
-        <NavigationMenuTrigger className="h-8 px-2 py-1 text-xs font-medium">
+        <NavigationMenuTrigger className="h-8 px-2 py-1 text-xs font-medium text-muted-foreground duration-300 ease-in-out hover:bg-primary hover:text-foreground focus:bg-primary focus:text-foreground data-open:bg-primary data-open:text-foreground data-open:hover:bg-primary data-popup-open:bg-primary data-popup-open:text-foreground data-popup-open:hover:bg-primary">
           {item.title}
         </NavigationMenuTrigger>
 
@@ -148,7 +148,7 @@ const renderMenuItem = (item: MenuItem) => {
             <NavigationMenuLink
               key={subItem.title}
               href={subItem.url}
-              className="flex w-full flex-row items-center gap-2 rounded-md px-2 py-2 text-xs leading-tight no-underline transition-colors outline-none select-none hover:bg-muted hover:text-accent-foreground"
+              className="group/navigation-menu-link flex w-full flex-row items-center gap-2 rounded-md px-2 py-2 text-xs leading-tight text-muted-foreground no-underline transition-colors duration-300 ease-in-out outline-none select-none hover:bg-primary hover:text-foreground data-active:bg-primary data-active:text-foreground data-active:hover:bg-primary data-active:hover:text-foreground"
             >
               <SubMenuLinkContent item={subItem} />
             </NavigationMenuLink>
@@ -164,7 +164,7 @@ const renderMenuItem = (item: MenuItem) => {
     <NavigationMenuItem key={item.title}>
       <NavigationMenuLink
         href={item.url}
-        className="group inline-flex h-8 w-max items-center justify-center rounded-md bg-background px-2 py-1 text-xs font-medium transition-colors hover:bg-muted hover:text-accent-foreground"
+        className="group/navigation-menu-link inline-flex h-8 w-max items-center justify-center rounded-md bg-background px-2 py-1 text-xs font-medium text-muted-foreground transition-colors duration-300 ease-in-out hover:bg-primary hover:text-foreground data-active:bg-primary data-active:text-foreground data-active:hover:bg-primary data-active:hover:text-foreground"
       >
         {item.title}
       </NavigationMenuLink>
@@ -177,7 +177,7 @@ const renderMobileMenuItem = (item: MenuItem) => {
   if (item.items) {
     return (
       <AccordionItem key={item.title} value={item.title} className="border-b-0">
-        <AccordionTrigger className="py-1 text-xs font-semibold hover:no-underline">
+        <AccordionTrigger className="py-1 text-xs font-semibold text-muted-foreground transition-all duration-300 ease-in-out hover:bg-primary hover:text-foreground focus:bg-primary focus:text-foreground data-open:bg-primary data-open:text-foreground hover:no-underline">
           {item.title}
         </AccordionTrigger>
 
@@ -196,7 +196,7 @@ const renderMobileMenuItem = (item: MenuItem) => {
     <Link
       key={item.title}
       href={item.url}
-      className="py-1 text-xs font-semibold"
+      className="py-1 text-xs font-semibold text-muted-foreground transition-colors duration-300 ease-in-out hover:bg-primary hover:text-foreground focus-visible:bg-primary focus-visible:text-foreground"
     >
       {item.title}
     </Link>
@@ -207,8 +207,10 @@ const renderMobileMenuItem = (item: MenuItem) => {
 const SubMenuLinkContent = ({ item }: { item: MenuItem }) => {
   return (
     <>
-      <div className="shrink-0 text-foreground">
-        {item.icon && <item.icon className="size-3.5 text-primary" />}
+      <div className="shrink-0 text-muted-foreground">
+        {item.icon && (
+          <item.icon className="size-3.5 transition-colors group-hover/navigation-menu-link:text-foreground" />
+        )}
       </div>
 
       <div className="min-w-0">
@@ -224,7 +226,7 @@ const SubMenuLink = ({ item }: { item: MenuItem }) => {
 
   return (
     <Link
-      className="flex flex-row items-center gap-2 rounded-md px-2 py-1.5 text-xs leading-tight no-underline transition-colors outline-none select-none hover:bg-muted hover:text-accent-foreground"
+      className="group/navigation-menu-link flex flex-row items-center gap-2 rounded-md px-2 py-1.5 text-xs leading-tight text-muted-foreground no-underline transition-colors duration-300 ease-in-out outline-none select-none hover:bg-primary hover:text-foreground focus-visible:bg-primary focus-visible:text-foreground"
       href={item.url}
     >
       <SubMenuLinkContent item={item} />

@@ -151,26 +151,26 @@ export function NavUser({ user }: NavUserProps) {
         {/* Account Actions */}
         <DropdownMenuGroup>
           <DropdownMenuItem
-            className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 transition-colors"
+            className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 text-muted-foreground transition-colors duration-300 ease-in-out hover:bg-primary hover:text-foreground focus:bg-primary focus:text-foreground focus:**:text-foreground data-highlighted:bg-primary data-highlighted:text-foreground data-highlighted:**:text-foreground"
             onClick={() => router.push(dashboardPath)}
           >
-            <LayoutDashboard className="size-4 text-muted-foreground" />
+            <LayoutDashboard className="size-4 text-muted-foreground transition-colors group-hover/dropdown-menu-item:text-foreground group-focus/dropdown-menu-item:text-foreground group-data-[highlighted]/dropdown-menu-item:text-foreground" />
             <span className="text-sm">Dashboard</span>
           </DropdownMenuItem>
 
           <DropdownMenuItem
-            className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 transition-colors"
+            className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 text-muted-foreground transition-colors duration-300 ease-in-out hover:bg-primary hover:text-foreground focus:bg-primary focus:text-foreground focus:**:text-foreground data-highlighted:bg-primary data-highlighted:text-foreground data-highlighted:**:text-foreground"
             onClick={() => router.push(`${dashboardPath}/my-profile`)}
           >
-            <UserRound className="size-4 text-muted-foreground" />
+            <UserRound className="size-4 text-muted-foreground transition-colors group-hover/dropdown-menu-item:text-foreground group-focus/dropdown-menu-item:text-foreground group-data-[highlighted]/dropdown-menu-item:text-foreground" />
             <span className="text-sm">My Profile</span>
           </DropdownMenuItem>
 
           <DropdownMenuItem
-            className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2"
+            className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 text-muted-foreground transition-colors duration-300 ease-in-out hover:bg-primary hover:text-foreground focus:bg-primary focus:text-foreground focus:**:text-foreground data-highlighted:bg-primary data-highlighted:text-foreground data-highlighted:**:text-foreground"
             onClick={() => router.push(`${dashboardPath}/activity-logs`)}
           >
-            <History className="size-4 text-muted-foreground" />
+            <History className="size-4 text-muted-foreground transition-colors group-hover/dropdown-menu-item:text-foreground group-focus/dropdown-menu-item:text-foreground group-data-[highlighted]/dropdown-menu-item:text-foreground" />
             <span className="text-sm">Activity History</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
