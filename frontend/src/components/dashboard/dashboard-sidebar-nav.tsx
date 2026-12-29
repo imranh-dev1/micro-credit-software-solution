@@ -29,7 +29,6 @@ import {
   LOAN_OFFICER_ROUTES,
 } from "@/routes";
 
-
 const sidebarRoutes: Partial<Record<UserRole, SidebarItems>> = {
   ADMIN: ADMIN_ROUTES,
   CEO: CEO_ROUTES,

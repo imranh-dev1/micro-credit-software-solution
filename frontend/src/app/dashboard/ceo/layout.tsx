@@ -4,7 +4,7 @@ import DashboardShell from "@/components/dashboard/dashboard-shell";
 
 export default function CeoLayout({ children }: { children: ReactNode }) {
   return (
-    <RoleGuard roles={["CEO"]}>
+    <RoleGuard roles={["CEO", "ADMIN"]}>
       <DashboardShell Role="CEO">{children}</DashboardShell>
     </RoleGuard>
   );

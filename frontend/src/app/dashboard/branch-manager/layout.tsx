@@ -8,7 +8,7 @@ export default function BranchManagerLayout({
   children: ReactNode;
 }) {
   return (
-    <RoleGuard roles={["BRANCH_MANAGER", "CEO"]}>
+    <RoleGuard roles={["BRANCH_MANAGER", "CEO", "ADMIN"]}>
       <DashboardShell Role="BRANCH_MANAGER">{children}</DashboardShell>
     </RoleGuard>
   );
