@@ -3,9 +3,11 @@
 import {
   Bell,
   ChevronDown,
+  History,
   LayoutDashboard,
   LogOut,
   Settings,
+  UserRound,
 } from "lucide-react";
 
 import {
@@ -25,12 +27,14 @@ import { useLogout } from "@/hooks";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { UserRole } from "@/types";
 
 type NavUserProps = {
   user: {
     name: string;
     email: string;
     profileImage: string;
+    role: UserRole;
   };
 };
 
@@ -51,6 +55,15 @@ export function NavUser({ user }: NavUserProps) {
   const queryClient = useQueryClient();
 
   const { mutate: logout, isPending: isLoggingOut } = useLogout();
+
+  const roleDashboard: Record<NavUserProps["user"]["role"], string> = {
+    CEO: "/dashboard/ceo",
+    ADMIN: "/dashboard/admin",
+    BRANCH_MANAGER: "/dashboard/branch-manager",
+    LOAN_OFFICER: "/dashboard/loan-officer",
+  };
+
+  const dashboardPath = roleDashboard[user.role];
 
   const handleLogout = () => {
     logout(undefined, {
@@ -139,7 +152,7 @@ export function NavUser({ user }: NavUserProps) {
         <DropdownMenuGroup>
           <DropdownMenuItem
             className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 transition-colors"
-            onClick={() => router.push("/dashboard")}
+            onClick={() => router.push(dashboardPath)}
           >
             <LayoutDashboard className="size-4 text-muted-foreground" />
             <span className="text-sm">Dashboard</span>
@@ -147,18 +160,18 @@ export function NavUser({ user }: NavUserProps) {
 
           <DropdownMenuItem
             className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 transition-colors"
-            onClick={() => router.push("/dashboard/my-profile")}
+            onClick={() => router.push(`${dashboardPath}/my-profile`)}
           >
-            <Settings className="size-4 text-muted-foreground" />
-            <span className="text-sm">Profile Settings</span>
+            <UserRound className="size-4 text-muted-foreground" />
+            <span className="text-sm">My Profile</span>
           </DropdownMenuItem>
 
           <DropdownMenuItem
-            className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 transition-colors"
-            onClick={() => router.push("/notification")}
+            className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2"
+            onClick={() => router.push(`${dashboardPath}/activity-logs`)}
           >
-            <Bell className="size-4 text-muted-foreground" />
-            <span className="text-sm">Notifications</span>
+            <History className="size-4 text-muted-foreground" />
+            <span className="text-sm">Activity History</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
 

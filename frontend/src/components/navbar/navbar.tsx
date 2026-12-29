@@ -96,6 +96,7 @@ export function Navbar() {
                 name: user.employee?.name ?? user.email,
                 email: user.email,
                 profileImage: user.employee?.profileImage ?? "",
+                role: user.role,
               }}
             />
           ) : (

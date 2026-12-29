@@ -143,6 +143,7 @@ const DashboardNavbar = ({
                 name: user.employee?.name ?? user.email,
                 email: user.email,
                 profileImage: user.employee?.profileImage ?? "",
+                role: user.role,
               }}
             />
           </div>
@@ -186,6 +187,7 @@ const DashboardNavbar = ({
                   name: user.employee?.name ?? user.email,
                   email: user.email,
                   profileImage: user.employee?.profileImage ?? "",
+                  role: user.role,
                 }}
               />
             )}

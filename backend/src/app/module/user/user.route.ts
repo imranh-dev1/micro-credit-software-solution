@@ -9,7 +9,7 @@ const router = Router();
 
 router.patch(
 	"/update",
-	auth(Role.BRANCH_MANAGER, Role.CEO, Role.LOAN_OFFICER),
+	auth(Role.ADMIN, Role.BRANCH_MANAGER, Role.CEO, Role.LOAN_OFFICER),
 	validateRequest(userValidation.updateProfileSchema),
 	UserController.updateProfile,
 );
