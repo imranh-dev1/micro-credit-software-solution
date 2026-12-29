@@ -19,7 +19,9 @@ export default function AuthGuard({ children }: { children: ReactNode }) {
   }, [shouldRedirect, router]);
 
   if (isPending || shouldRedirect) {
-    return <AuthLoading label={shouldRedirect ? "Redirecting..." : undefined} />;
+    return (
+      <AuthLoading label={shouldRedirect ? "Redirecting..." : undefined} />
+    );
   }
 
   return children;

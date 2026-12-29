@@ -1,9 +1,13 @@
 "use client";
 
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -15,14 +19,28 @@ import {
 } from "@/components/ui/card";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+
 import { loginSchema } from "@/validation";
-import { useLogin } from "@/hooks";
-import { toast } from "sonner";
-import { useRouter } from "next/navigation";
+import { useGetMe, useLogin } from "@/hooks";
+import AuthLoading from "../auth/auth-loading";
 
 type LoginInput = z.infer<typeof loginSchema>;
 
+const roleDashboard: Record<string, string> = {
+  CEO: "/dashboard/ceo",
+  ADMIN: "/dashboard/admin",
+  BRANCH_MANAGER: "/dashboard/branch-manager",
+  LOAN_OFFICER: "/dashboard/loan-officer",
+};
+
+type AuthUser = {
+  role: string;
+};
+
 export function LoginForm() {
+  const router = useRouter();
+  const queryClient = useQueryClient();
+
   const {
     register,
     handleSubmit,
@@ -36,27 +54,63 @@ export function LoginForm() {
   });
 
   const { mutate: login, isPending } = useLogin();
-  const router = useRouter();
+
+  const { data: user, isLoading: isUserLoading, isError } = useGetMe();
+
+  console.log(user);
+   
+  useEffect(() => {
+    if (isUserLoading || isError || !user?.role) return;
+
+    const dashboard = roleDashboard[user.role];
+
+    if (dashboard) {
+      router.replace(dashboard);
+    }
+  }, [user, isUserLoading, isError, router]);
 
   const onSubmit = (data: LoginInput) => {
-    const { email, password } = data;
+    login(data, {
+      onSuccess: async (response) => {
+        toast.success(response.message || "Login successful!");
 
-    login(
-      { email, password },
-      {
-        onSuccess: (response) => {
-          toast.success(response.message || "Login successful!");
-          router.push("/dashboard");
-        },
+        try {
+          await queryClient.invalidateQueries({
+            queryKey: ["user"],
+            exact: true,
+          });
 
-        onError: (error) => {
-          console.log(error);
+          const loggedInUser = queryClient.getQueryData<AuthUser>(["user"]);
 
-          toast.error(error.message || "Invalid email or password");
-        },
+          const dashboard = loggedInUser?.role
+            ? roleDashboard[loggedInUser.role]
+            : undefined;
+
+          if (dashboard) {
+            router.replace(dashboard);
+          } else {
+            toast.error("Unable to identify your account role.");
+          }
+        } catch (error) {
+          console.error("User refetch error:", error);
+          toast.error("Unable to fetch user information.");
+        }
       },
-    );
+
+      onError: (error) => {
+        console.error(error);
+        toast.error(error.message || "Invalid email or password");
+      },
+    });
   };
+
+  if (isUserLoading) {
+    return <AuthLoading />;
+  }
+
+  if (user?.role && roleDashboard[user.role]) {
+    return <AuthLoading label="Redirecting..." />;
+  }
 
   return (
     <div className="flex flex-col gap-6">

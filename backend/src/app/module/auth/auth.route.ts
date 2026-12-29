@@ -17,6 +17,6 @@ router.post("/login", validateRequest(authValidation.loginSchema), AuthControlle
 
 router.post("/logout", AuthController.logoutUser);
 
-router.get("/me", auth(Role.BRANCH_MANAGER, Role.CEO, Role.LOAN_OFFICER), AuthController.getMe);
+router.get("/me", auth(Role.ADMIN, Role.BRANCH_MANAGER, Role.CEO, Role.LOAN_OFFICER), AuthController.getMe);
 
 export const AuthRoutes = router;

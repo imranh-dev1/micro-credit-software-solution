@@ -23,12 +23,15 @@ import {
 
 import { SidebarItems, UserRole } from "@/types";
 import {
+  ADMIN_ROUTES,
   BRANCH_MANAGER_ROUTES,
   CEO_ROUTES,
   LOAN_OFFICER_ROUTES,
 } from "@/routes";
 
+
 const sidebarRoutes: Partial<Record<UserRole, SidebarItems>> = {
+  ADMIN: ADMIN_ROUTES,
   CEO: CEO_ROUTES,
   BRANCH_MANAGER: BRANCH_MANAGER_ROUTES,
   LOAN_OFFICER: LOAN_OFFICER_ROUTES,
