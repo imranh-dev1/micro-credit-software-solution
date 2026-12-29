@@ -1,7 +1,8 @@
 "use client";
 
-import { Book, Menu, Sunset, Trees, Zap } from "lucide-react";
+import { Menu } from "lucide-react";
 import { cn } from "cn";
+import Link from "next/link";
 
 import {
   Accordion,
@@ -25,112 +26,48 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import Link from "next/link";
+
 import { BrandLogo } from "../landing/BrandLogo";
 import { NavUser } from "../shared/nav-user";
+
 import { useGetMe } from "@/hooks";
-interface MenuItem {
-  title: string;
-  url: string;
-  description?: string;
-  icon?: React.ReactNode;
-  items?: MenuItem[];
-}
+import { UserRole } from "@/types";
+import { DashboardNavMenuItems } from "@/types/dashboard-nav.types";
 
-interface Navbar1Props {
+import {
+  ADMIN_NAV_ROUTES,
+  BRANCH_MANAGER_NAV_ROUTES,
+  CEO_NAV_ROUTES,
+  LOAN_OFFICER_NAV_ROUTES,
+} from "@/routes";
+
+interface DashboardNavbarProps {
   className?: string;
-  logo?: {
-    url: string;
-  };
-  menu?: MenuItem[];
 }
 
-const DashboardNavbar = ({
-  logo = {
-    url: "/",
-  },
-  menu = [
-    { title: "Home", url: "#" },
-    {
-      title: "Products",
-      url: "#",
-      items: [
-        {
-          title: "Blog",
-          description: "The latest industry news, updates, and info",
-          icon: <Book className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Company",
-          description: "Our mission is to innovate and empower the world",
-          icon: <Trees className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Careers",
-          description: "Browse job listing and discover our workspace",
-          icon: <Sunset className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Support",
-          description:
-            "Get in touch with our support team or visit our community forums",
-          icon: <Zap className="size-5 shrink-0" />,
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Resources",
-      url: "#",
-      items: [
-        {
-          title: "Help Center",
-          description: "Get all the answers you need right here",
-          icon: <Zap className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Contact Us",
-          description: "We are here to help you with any questions you have",
-          icon: <Sunset className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Status",
-          description: "Check the current status of our services and APIs",
-          icon: <Trees className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Terms of Service",
-          description: "Our terms and conditions for using our services",
-          icon: <Book className="size-5 shrink-0" />,
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Pricing",
-      url: "#",
-    },
-    {
-      title: "Blog",
-      url: "#",
-    },
-  ],
-  className,
-}: Navbar1Props) => {
+export const dashboardNavRoutes: Partial<
+  Record<UserRole, DashboardNavMenuItems>
+> = {
+  ADMIN: ADMIN_NAV_ROUTES,
+  CEO: CEO_NAV_ROUTES,
+  BRANCH_MANAGER: BRANCH_MANAGER_NAV_ROUTES,
+  LOAN_OFFICER: LOAN_OFFICER_NAV_ROUTES,
+};
+
+type MenuItem = DashboardNavMenuItems[number];
+
+const DashboardNavbar = ({ className }: DashboardNavbarProps) => {
   const { data: user } = useGetMe();
 
+  const menu = user ? (dashboardNavRoutes[user.role] ?? []) : [];
+
   return (
-    <section className={cn("py-4", className)}>
+    <section className={cn("py-2", className)}>
+      {/* Desktop Navbar */}
       <nav className="hidden w-full items-center lg:flex">
         <div className="flex min-w-0 flex-1 items-center">
           <NavigationMenu>
-            <NavigationMenuList>
+            <NavigationMenuList className="gap-0.5">
               {menu.map((item) => renderMenuItem(item))}
             </NavigationMenuList>
           </NavigationMenu>
@@ -153,12 +90,11 @@ const DashboardNavbar = ({
       {/* Mobile Menu */}
       <div className="block w-full lg:hidden">
         <div className="flex w-full items-center justify-between">
-          {/* Left: Logo */}
-          <Link href={logo.url} className="flex shrink-0 items-center gap-2">
+          <Link href="/" className="flex shrink-0 items-center gap-2">
             <BrandLogo />
           </Link>
 
-          <div className="ml-auto flex shrink-0 items-center gap-3">
+          <div className="ml-auto flex shrink-0 items-center gap-2">
             <Sheet>
               <SheetTrigger render={<Button variant="outline" size="icon" />}>
                 <Menu className="size-4" />
@@ -167,14 +103,14 @@ const DashboardNavbar = ({
               <SheetContent className="overflow-y-auto">
                 <SheetHeader>
                   <SheetTitle>
-                    <Link href={logo.url} className="flex items-center gap-2">
+                    <Link href="/" className="flex items-center gap-2">
                       <BrandLogo />
                     </Link>
                   </SheetTitle>
                 </SheetHeader>
 
-                <div className="flex flex-col gap-6 p-4">
-                  <Accordion className="flex w-full flex-col gap-4">
+                <div className="flex flex-col gap-2 p-3">
+                  <Accordion className="flex w-full flex-col gap-2">
                     {menu.map((item) => renderMobileMenuItem(item))}
                   </Accordion>
                 </div>
@@ -198,17 +134,21 @@ const DashboardNavbar = ({
   );
 };
 
+/* Desktop Menu Item */
 const renderMenuItem = (item: MenuItem) => {
   if (item.items) {
     return (
       <NavigationMenuItem key={item.title}>
-        <NavigationMenuTrigger>{item.title}</NavigationMenuTrigger>
+        <NavigationMenuTrigger className="h-8 px-2 py-1 text-xs font-medium">
+          {item.title}
+        </NavigationMenuTrigger>
+
         <NavigationMenuContent className="w-72 p-1">
           {item.items.map((subItem) => (
             <NavigationMenuLink
               key={subItem.title}
               href={subItem.url}
-              className="flex w-full flex-row items-start gap-4 rounded-md p-3 leading-none no-underline transition-colors outline-none select-none hover:bg-muted hover:text-accent-foreground"
+              className="flex w-full flex-row items-center gap-2 rounded-md px-2 py-2 text-xs leading-tight no-underline transition-colors outline-none select-none hover:bg-muted hover:text-accent-foreground"
             >
               <SubMenuLinkContent item={subItem} />
             </NavigationMenuLink>
@@ -218,11 +158,13 @@ const renderMenuItem = (item: MenuItem) => {
     );
   }
 
+  if (!item.url) return null;
+
   return (
     <NavigationMenuItem key={item.title}>
       <NavigationMenuLink
         href={item.url}
-        className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-accent-foreground"
+        className="group inline-flex h-8 w-max items-center justify-center rounded-md bg-background px-2 py-1 text-xs font-medium transition-colors hover:bg-muted hover:text-accent-foreground"
       >
         {item.title}
       </NavigationMenuLink>
@@ -230,14 +172,16 @@ const renderMenuItem = (item: MenuItem) => {
   );
 };
 
+/* Mobile Menu Item */
 const renderMobileMenuItem = (item: MenuItem) => {
   if (item.items) {
     return (
       <AccordionItem key={item.title} value={item.title} className="border-b-0">
-        <AccordionTrigger className="text-md py-0 font-semibold hover:no-underline">
+        <AccordionTrigger className="py-1 text-xs font-semibold hover:no-underline">
           {item.title}
         </AccordionTrigger>
-        <AccordionContent className="mt-2">
+
+        <AccordionContent className="mt-1">
           {item.items.map((subItem) => (
             <SubMenuLink key={subItem.title} item={subItem} />
           ))}
@@ -246,33 +190,41 @@ const renderMobileMenuItem = (item: MenuItem) => {
     );
   }
 
+  if (!item.url) return null;
+
   return (
-    <Link key={item.title} href={item.url} className="text-md font-semibold">
+    <Link
+      key={item.title}
+      href={item.url}
+      className="py-1 text-xs font-semibold"
+    >
       {item.title}
     </Link>
   );
 };
 
+/* Submenu Content */
 const SubMenuLinkContent = ({ item }: { item: MenuItem }) => {
   return (
     <>
-      <div className="mt-1 text-foreground">{item.icon}</div>
-      <div>
-        <div className="text-sm font-semibold">{item.title}</div>
-        {item.description && (
-          <p className="text-sm leading-snug text-muted-foreground">
-            {item.description}
-          </p>
-        )}
+      <div className="shrink-0 text-foreground">
+        {item.icon && <item.icon className="size-3.5 text-primary" />}
+      </div>
+
+      <div className="min-w-0">
+        <div className="text-xs font-medium leading-tight">{item.title}</div>
       </div>
     </>
   );
 };
 
+/* Mobile Submenu Link */
 const SubMenuLink = ({ item }: { item: MenuItem }) => {
+  if (!item.url) return null;
+
   return (
     <Link
-      className="flex flex-row items-start gap-4 rounded-md p-3 leading-none no-underline transition-colors outline-none select-none hover:bg-muted hover:text-accent-foreground"
+      className="flex flex-row items-center gap-2 rounded-md px-2 py-1.5 text-xs leading-tight no-underline transition-colors outline-none select-none hover:bg-muted hover:text-accent-foreground"
       href={item.url}
     >
       <SubMenuLinkContent item={item} />

@@ -1,3 +1,5 @@
+import { SidebarItems } from "@/types";
+import { DashboardNavMenuItems } from "@/types/dashboard-nav.types";
 import {
   LayoutDashboard,
   Users,
@@ -6,11 +8,26 @@ import {
   ClipboardList,
   HandCoins,
   PiggyBank,
+  UserRoundPen,
+  LockKeyhole,
+  UsersRound,
+  CalendarDays,
+  CalendarRange,
+  FilePlus,
+  CalendarClock,
+  Percent,
+  Coins,
+  Landmark,
+  Workflow,
+  ArrowLeftRight,
+  Banknote,
+  RotateCcw,
+  UserPlus,
 } from "lucide-react";
 
 const routePrefix = "/dashboard/loan-officer";
 
-export const LOAN_OFFICER_ROUTES = [
+export const LOAN_OFFICER_ROUTES: SidebarItems = [
   {
     title: "Dashboard",
     icon: LayoutDashboard,
@@ -219,6 +236,152 @@ export const LOAN_OFFICER_ROUTES = [
       {
         title: "MSP/DPS Collection Register",
         url: `${routePrefix}/msp-dps-collection-register`,
+      },
+    ],
+  },
+];
+
+export const LOAN_OFFICER_NAV_ROUTES: DashboardNavMenuItems = [
+  {
+    title: "Home",
+    url: routePrefix,
+  },
+  {
+    title: "Account Settings",
+    items: [
+      {
+        title: "Update My Account",
+        icon: UserRoundPen,
+        url: `${routePrefix}/my-account`,
+      },
+      {
+        title: "Change Password",
+        icon: LockKeyhole,
+        url: `${routePrefix}/change-password`,
+      },
+    ],
+  },
+  {
+    title: "Samity Management",
+    items: [
+      {
+        title: "Samity Setup",
+        icon: UsersRound,
+        url: `${routePrefix}/samity-setup`,
+      },
+      {
+        title: "Meeting Day Change",
+        icon: CalendarDays,
+        url: `${routePrefix}/meeting-day-change`,
+      },
+    ],
+  },
+  {
+    title: "Member Management",
+    items: [
+      {
+        title: "Member Info",
+        icon: UsersRound,
+        url: `${routePrefix}/member-info`,
+      },
+      {
+        title: "Member Share",
+        icon: HandCoins,
+        url: `${routePrefix}/member-share`,
+      },
+    ],
+  },
+  {
+    title: "Loan & Savings Opening",
+    url: `${routePrefix}/loan-savings-opening`,
+  },
+  {
+    title: "Opening Management",
+    items: [
+      {
+        title: "Daily Opening",
+        icon: CalendarDays,
+        url: `${routePrefix}/daily-opening`,
+      },
+      {
+        title: "Weekly & Monthly Opening",
+        icon: CalendarRange,
+        url: `${routePrefix}/weekly-monthly-opening`,
+      },
+    ],
+  },
+  {
+    title: "Collection & Savings",
+    items: [
+      {
+        title: "Collection Generate",
+        icon: FilePlus,
+        url: `${routePrefix}/collection-generate`,
+      },
+      {
+        title: "Regular Collection",
+        icon: Wallet,
+        url: `${routePrefix}/regular-collection`,
+      },
+      {
+        title: "Irregular Collection",
+        icon: CalendarClock,
+        url: `${routePrefix}/irregular-collection`,
+      },
+      {
+        title: "Savings Refund",
+        icon: HandCoins,
+        url: `${routePrefix}/savings-refund`,
+      },
+      {
+        title: "Savings Interest Calculation",
+        icon: Percent,
+        url: `${routePrefix}/savings-interest-calculation`,
+      },
+      {
+        title: "MSS or FDR Opening",
+        icon: PiggyBank,
+        url: `${routePrefix}/mss-fdr-opening`,
+      },
+      {
+        title: "MSS Collection",
+        icon: Coins,
+        url: `${routePrefix}/mss-collection`,
+      },
+      {
+        title: "Monthly Collection",
+        icon: CalendarDays,
+        url: `${routePrefix}/monthly-collection`,
+      },
+      {
+        title: "MBS / Pension Opening",
+        icon: Landmark,
+        url: `${routePrefix}/mbs-pension-opening`,
+      },
+      {
+        title: "MBS / Pension Process",
+        icon: Workflow,
+        url: `${routePrefix}/mbs-pension-process`,
+      },
+      {
+        title: "MBS / Pension Debit-Credit",
+        icon: ArrowLeftRight,
+        url: `${routePrefix}/mbs-pension-debit-credit`,
+      },
+      {
+        title: "Pension Payment",
+        icon: Banknote,
+        url: `${routePrefix}/pension-payment`,
+      },
+      {
+        title: "Member Share Refund",
+        icon: RotateCcw,
+        url: `${routePrefix}/member-share-refund`,
+      },
+      {
+        title: "New Member Savings Collection",
+        icon: UserPlus,
+        url: `${routePrefix}/new-member-savings-collection`,
       },
     ],
   },

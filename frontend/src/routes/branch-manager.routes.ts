@@ -1,15 +1,39 @@
+import { SidebarItems } from "@/types";
+import { DashboardNavMenuItems } from "@/types/dashboard-nav.types";
 import {
   LayoutDashboard,
-  Users,
   FileChartColumn,
   Landmark,
-  Wallet,
   ClipboardList,
+  UserRoundPen,
+  Users,
+  BriefcaseBusiness,
+  Network,
+  UsersRound,
+  CalendarDays,
+  UserRoundCog,
+  HandCoins,
+  ArrowRightLeft,
+  CalendarRange,
+  FilePlus,
+  Wallet,
+  CalendarClock,
+  Percent,
+  PiggyBank,
+  Coins,
+  Workflow,
+  ArrowLeftRight,
+  Banknote,
+  RotateCcw,
+  UserPlus,
+  FileEdit,
+  Receipt,
+  LockKeyhole,
 } from "lucide-react";
 
 const routePrefix = "/dashboard/branch-manager";
 
-export const BRANCH_MANAGER_ROUTES = [
+export const BRANCH_MANAGER_ROUTES: SidebarItems = [
   {
     title: "Dashboard",
     icon: LayoutDashboard,
@@ -332,6 +356,212 @@ export const BRANCH_MANAGER_ROUTES = [
       {
         title: "View Voucher List (Date Range)",
         url: `${routePrefix}/view-voucher-list-date-range`,
+      },
+    ],
+  },
+];
+
+export const BRANCH_MANAGER_NAV_ROUTES: DashboardNavMenuItems = [
+  {
+    title: "Home",
+    url: routePrefix,
+  },
+  {
+    title: "Account Settings",
+    items: [
+      {
+        title: "Update My Account",
+        icon: UserRoundPen,
+        url: `${routePrefix}/my-account`,
+      },
+      {
+        title: "Change Password",
+        icon: LockKeyhole,
+        url: `${routePrefix}/change-password`,
+      },
+    ],
+  },
+  {
+    title: "Branch Management",
+    items: [
+      {
+        title: "Employee Information",
+        icon: Users,
+        url: `${routePrefix}/employee-info`,
+      },
+      {
+        title: "Designation Information",
+        icon: BriefcaseBusiness,
+        url: `${routePrefix}/designation-info`,
+      },
+      {
+        title: "Department Information",
+        icon: Network,
+        url: `${routePrefix}/department-info`,
+      },
+    ],
+  },
+  {
+    title: "Samity Management",
+    items: [
+      {
+        title: "Samity Setup",
+        icon: UsersRound,
+        url: `${routePrefix}/samity-setup`,
+      },
+      {
+        title: "Meeting Day Change",
+        icon: CalendarDays,
+        url: `${routePrefix}/meeting-day-change`,
+      },
+      {
+        title: "Field Officer Change (All Samity)",
+        icon: UserRoundCog,
+        url: `${routePrefix}/field-officer-change`,
+      },
+    ],
+  },
+  {
+    title: "Member Management",
+    items: [
+      {
+        title: "Member Info",
+        icon: UsersRound,
+        url: `${routePrefix}/member-info`,
+      },
+      {
+        title: "Member Share",
+        icon: HandCoins,
+        url: `${routePrefix}/member-share`,
+      },
+      {
+        title: "Member Transfer",
+        icon: ArrowRightLeft,
+        url: `${routePrefix}/member-transfer`,
+      },
+    ],
+  },
+  {
+    title: "Loan & Savings Opening",
+    url: `${routePrefix}/loan-savings-opening`,
+  },
+  {
+    title: "Opening Management",
+    items: [
+      {
+        title: "Daily Opening",
+        icon: CalendarDays,
+        url: `${routePrefix}/daily-opening`,
+      },
+      {
+        title: "Weekly & Monthly Opening",
+        icon: CalendarRange,
+        url: `${routePrefix}/weekly-monthly-opening`,
+      },
+    ],
+  },
+  {
+    title: "Collection & Savings",
+    items: [
+      {
+        title: "Collection Generate",
+        icon: FilePlus,
+        url: `${routePrefix}/collection-generate`,
+      },
+      {
+        title: "Regular Collection",
+        icon: Wallet,
+        url: `${routePrefix}/regular-collection`,
+      },
+      {
+        title: "Irregular Collection",
+        icon: CalendarClock,
+        url: `${routePrefix}/irregular-collection`,
+      },
+      {
+        title: "Savings Refund",
+        icon: HandCoins,
+        url: `${routePrefix}/savings-refund`,
+      },
+      {
+        title: "Savings Interest Calculation",
+        icon: Percent,
+        url: `${routePrefix}/savings-interest-calculation`,
+      },
+      {
+        title: "MSS or FDR Opening",
+        icon: PiggyBank,
+        url: `${routePrefix}/mss-fdr-opening`,
+      },
+      {
+        title: "MSS Collection",
+        icon: Coins,
+        url: `${routePrefix}/mss-collection`,
+      },
+      {
+        title: "Monthly Collection",
+        icon: CalendarDays,
+        url: `${routePrefix}/monthly-collection`,
+      },
+      {
+        title: "MBS / Pension Opening",
+        icon: Landmark,
+        url: `${routePrefix}/mbs-pension-opening`,
+      },
+      {
+        title: "MBS / Pension Process",
+        icon: Workflow,
+        url: `${routePrefix}/mbs-pension-process`,
+      },
+      {
+        title: "MBS / Pension Debit-Credit",
+        icon: ArrowLeftRight,
+        url: `${routePrefix}/mbs-pension-debit-credit`,
+      },
+      {
+        title: "Pension Payment",
+        icon: Banknote,
+        url: `${routePrefix}/pension-payment`,
+      },
+      {
+        title: "Member Share Refund",
+        icon: RotateCcw,
+        url: `${routePrefix}/member-share-refund`,
+      },
+      {
+        title: "New Member Savings Collection",
+        icon: UserPlus,
+        url: `${routePrefix}/new-member-savings-collection`,
+      },
+    ],
+  },
+  {
+    title: "Accounts Management",
+    items: [
+      {
+        title: "Fiscal Year Setup",
+        icon: CalendarRange,
+        url: `${routePrefix}/fiscal-year-setup`,
+      },
+      {
+        title: "Chart of Account",
+        icon: Network,
+        url: `${routePrefix}/chart-of-account`,
+      },
+      {
+        title: "Voucher Entry",
+        icon: FileEdit,
+        url: `${routePrefix}/voucher-entry`,
+      },
+      {
+        title: "Collection Auto Voucher",
+        icon: Receipt,
+        url: `${routePrefix}/collection-auto-voucher`,
+      },
+      {
+        title: "Payment Auto Voucher",
+        icon: Wallet,
+        url: `${routePrefix}/payment-auto-voucher`,
       },
     ],
   },

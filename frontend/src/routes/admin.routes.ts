@@ -1,15 +1,55 @@
+import { SidebarItems } from "@/types";
+import { DashboardNavMenuItems } from "@/types/dashboard-nav.types";
 import {
+  ArrowLeftRight,
+  ArrowRightLeft,
+  Banknote,
+  Blocks,
+  BookOpen,
+  BriefcaseBusiness,
+  Building2,
+  Calculator,
+  CalendarCheck,
+  CalendarClock,
+  CalendarDays,
+  CalendarRange,
+  CalendarSync,
   ChartNoAxesCombined,
   ClipboardList,
+  Coins,
+  FileCheck,
+  FileCog,
+  FileEdit,
+  FilePlus,
+  FileText,
+  FolderKanban,
+  HandCoins,
   Landmark,
   LayoutDashboard,
+  LockKeyhole,
+  Network,
+  Percent,
+  PiggyBank,
+  Receipt,
+  ReceiptText,
+  RefreshCw,
+  RotateCcw,
+  Settings2,
   ShieldCheck,
+  Undo2,
+  UserPlus,
+  UserRound,
+  UserRoundCog,
+  UserRoundPen,
   Users,
+  UsersRound,
+  Wallet,
+  Workflow,
 } from "lucide-react";
 
 const routePrefix = "/dashboard/admin";
 
-export const ADMIN_ROUTES = [
+export const ADMIN_ROUTES: SidebarItems = [
   {
     title: "Dashboard",
     icon: LayoutDashboard,
@@ -341,6 +381,339 @@ export const ADMIN_ROUTES = [
       {
         title: "Balance Sheet New",
         url: `${routePrefix}/balance-sheet-new`,
+      },
+    ],
+  },
+];
+
+export const ADMIN_NAV_ROUTES: DashboardNavMenuItems = [
+  { title: "Home", url: routePrefix },
+  {
+    title: "Account Settings",
+    items: [
+      {
+        title: "Update My Account",
+        icon: UserRoundPen,
+        url: `${routePrefix}/my-account`,
+      },
+      {
+        title: "Change Password",
+        icon: LockKeyhole,
+        url: `${routePrefix}/change-password`,
+      },
+    ],
+  },
+  {
+    title: "System Operations",
+    items: [
+      {
+        title: "Post Back Information",
+        icon: FileText,
+        url: `${routePrefix}/post-back-info`,
+      },
+      {
+        title: "MIS Day Close",
+        icon: CalendarCheck,
+        url: `${routePrefix}/mis-day-close`,
+      },
+      {
+        title: "Process Rollback",
+        icon: RotateCcw,
+        url: `${routePrefix}/process-rollback`,
+      },
+    ],
+  },
+  {
+    title: "Organization Setup",
+    items: [
+      {
+        title: "Company Information",
+        icon: Building2,
+        url: `${routePrefix}/company-info`,
+      },
+      {
+        title: "Employee Information",
+        icon: Users,
+        url: `${routePrefix}/employee-info`,
+      },
+      {
+        title: "Designation Information",
+        icon: BriefcaseBusiness,
+        url: `${routePrefix}/designation-info`,
+      },
+      {
+        title: "Department Information",
+        icon: Network,
+        url: `${routePrefix}/department-info`,
+      },
+      {
+        title: "Occupation Information",
+        icon: UserRound,
+        url: `${routePrefix}/occupation-info`,
+      },
+      {
+        title: "Loan Purpose Information",
+        icon: HandCoins,
+        url: `${routePrefix}/loan-purpose-info`,
+      },
+      {
+        title: "Project Information",
+        icon: FolderKanban,
+        url: `${routePrefix}/project-info`,
+      },
+      {
+        title: "Component Information",
+        icon: Blocks,
+        url: `${routePrefix}/component-info`,
+      },
+      {
+        title: "Holiday Setup",
+        icon: CalendarDays,
+        url: `${routePrefix}/holiday-setup`,
+      },
+    ],
+  },
+  {
+    title: "Business Operations",
+    items: [
+      {
+        title: "Business Policy",
+        icon: FileCog,
+        url: `${routePrefix}/business-policy`,
+      },
+      {
+        title: "Weekend Setup",
+        icon: CalendarDays,
+        url: `${routePrefix}/weekend-setup`,
+      },
+      {
+        title: "DOFA Setup",
+        icon: Settings2,
+        url: `${routePrefix}/dofa-setup`,
+      },
+      {
+        title: "Holiday Declaration",
+        icon: CalendarCheck,
+        url: `${routePrefix}/holiday-declaration`,
+      },
+      {
+        title: "Loan Schedule Policy",
+        icon: CalendarClock,
+        url: `${routePrefix}/loan-schedule-policy`,
+      },
+      {
+        title: "Interest Calculator",
+        icon: Calculator,
+        url: `${routePrefix}/interest-calculator`,
+      },
+      {
+        title: "Loan Amortization Schedule",
+        icon: ChartNoAxesCombined,
+        url: `${routePrefix}/loan-amortization-schedule`,
+      },
+      {
+        title: "Member Collection Edit",
+        icon: Receipt,
+        url: `${routePrefix}/member-collection-edit`,
+      },
+      {
+        title: "Loan Ledger Edit",
+        icon: BookOpen,
+        url: `${routePrefix}/loan-ledger-edit`,
+      },
+      {
+        title: "Loan Schedule Correction Auto",
+        icon: RefreshCw,
+        url: `${routePrefix}/loan-schedule-correction-auto`,
+      },
+      {
+        title: "Member Data Update",
+        icon: UserRoundPen,
+        url: `${routePrefix}/member-data-update`,
+      },
+      {
+        title: "MSS Collection Rollback",
+        icon: Undo2,
+        url: `${routePrefix}/mss-collection-rollback`,
+      },
+      {
+        title: "Monthly Sheet Close",
+        icon: FileCheck,
+        url: `${routePrefix}/monthly-sheet-close`,
+      },
+      {
+        title: "Savings Ledger Correction",
+        icon: Wallet,
+        url: `${routePrefix}/savings-ledger-correction`,
+      },
+      {
+        title: "Auto Voucher Configuration",
+        icon: ReceiptText,
+        url: `${routePrefix}/auto-voucher-configuration`,
+      },
+      {
+        title: "Samity Basic Data Update",
+        icon: Users,
+        url: `${routePrefix}/samity-basic-data-update`,
+      },
+      {
+        title: "Loan Schedule Correction New Auto",
+        icon: CalendarSync,
+        url: `${routePrefix}/loan-schedule-correction-new-auto`,
+      },
+      {
+        title: "Max Transaction Info",
+        icon: ArrowLeftRight,
+        url: `${routePrefix}/max-transaction-info`,
+      },
+    ],
+  },
+  {
+    title: "Samity Management",
+    items: [
+      {
+        title: "Samity Setup",
+        icon: UsersRound,
+        url: `${routePrefix}/samity-setup`,
+      },
+      {
+        title: "Meeting Day Change",
+        icon: CalendarDays,
+        url: `${routePrefix}/meeting-day-change`,
+      },
+      {
+        title: "Field Officer Change (All Samity)",
+        icon: UserRoundCog,
+        url: `${routePrefix}/field-officer-change`,
+      },
+      {
+        title: "Member Transfer",
+        icon: ArrowRightLeft,
+        url: `${routePrefix}/member-transfer`,
+      },
+    ],
+  },
+  {
+    title: "Member Management",
+    items: [
+      {
+        title: "Member Info",
+        icon: UsersRound,
+        url: `${routePrefix}/member-info`,
+      },
+      {
+        title: "Member Share",
+        icon: HandCoins,
+        url: `${routePrefix}/member-share`,
+      },
+    ],
+  },
+  {
+    title: "Loan & Savings Opening",
+    url: `${routePrefix}/loan-savings-opening`,
+  },
+  {
+    title: "Collection & Savings",
+    items: [
+      {
+        title: "Collection Generate",
+        icon: FilePlus,
+        url: `${routePrefix}/collection-generate`,
+      },
+      {
+        title: "Regular Collection",
+        icon: Wallet,
+        url: `${routePrefix}/regular-collection`,
+      },
+      {
+        title: "Irregular Collection",
+        icon: CalendarClock,
+        url: `${routePrefix}/irregular-collection`,
+      },
+      {
+        title: "Savings Refund",
+        icon: HandCoins,
+        url: `${routePrefix}/savings-refund`,
+      },
+      {
+        title: "Savings Interest Calculation",
+        icon: Percent,
+        url: `${routePrefix}/savings-interest-calculation`,
+      },
+      {
+        title: "MSP or FDR Opening",
+        icon: PiggyBank,
+        url: `${routePrefix}/msp-fdr-opening`,
+      },
+      {
+        title: "MSP Collection",
+        icon: Coins,
+        url: `${routePrefix}/mss-collection`,
+      },
+      {
+        title: "Monthly Collection",
+        icon: CalendarDays,
+        url: `${routePrefix}/monthly-collection`,
+      },
+      {
+        title: "MBS / Pension Opening",
+        icon: Landmark,
+        url: `${routePrefix}/mbs-pension-opening`,
+      },
+      {
+        title: "MBS / Pension Process",
+        icon: Workflow,
+        url: `${routePrefix}/mbs-pension-process`,
+      },
+      {
+        title: "MBS / Pension Debit-Credit",
+        icon: ArrowLeftRight,
+        url: `${routePrefix}/mbs-pension-debit-credit`,
+      },
+      {
+        title: "Pension Payment",
+        icon: Banknote,
+        url: `${routePrefix}/pension-payment`,
+      },
+      {
+        title: "Member Share Refund",
+        icon: RotateCcw,
+        url: `${routePrefix}/member-share-refund`,
+      },
+      {
+        title: "New Member Savings Collection",
+        icon: UserPlus,
+        url: `${routePrefix}/new-member-savings-collection`,
+      },
+    ],
+  },
+  {
+    title: "Accounts Management",
+    items: [
+      {
+        title: "Fiscal Year Setup",
+        icon: CalendarRange,
+        url: `${routePrefix}/fiscal-year-setup`,
+      },
+      {
+        title: "Chart of Account",
+        icon: Network,
+        url: `${routePrefix}/chart-of-account`,
+      },
+      {
+        title: "Voucher Entry",
+        icon: FileEdit,
+        url: `${routePrefix}/voucher-entry`,
+      },
+      {
+        title: "Collection Auto Voucher",
+        icon: Receipt,
+        url: `${routePrefix}/collection-auto-voucher`,
+      },
+      {
+        title: "Payment Auto Voucher",
+        icon: Wallet,
+        url: `${routePrefix}/payment-auto-voucher`,
       },
     ],
   },
