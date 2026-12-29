@@ -13,6 +13,15 @@ export default {
 	jwt_access_expires_in: process.env.JWT_ACCESS_TOKEN_EXPIRES_IN!,
 	jwt_refresh_expires_in: process.env.JWT_REFRESH_TOKEN_EXPIRES_IN!,
 
+	admin_email: process.env.ADMIN_EMAIL!,
+	admin_password: process.env.ADMIN_PASSWORD!,
+
 	ceo_email: process.env.CEO_EMAIL!,
 	ceo_password: process.env.CEO_PASSWORD!,
+
+	branch_manager_email: process.env.BRANCH_MANAGER_EMAIL!,
+	branch_manager_password: process.env.BRANCH_MANAGER_PASSWORD!,
+
+	loan_officer_email: process.env.LOAN_OFFICER_EMAIL!,
+	loan_officer_password: process.env.LOAN_OFFICER_PASSWORD!,
 };

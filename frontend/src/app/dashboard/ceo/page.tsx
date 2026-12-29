@@ -1,6 +1,8 @@
+export const instant = false;
+
 export default function CeoPage() {
   return (
-    <div>
+    <div className="p-4">
       <h1>CeoPage</h1>
     </div>
   );

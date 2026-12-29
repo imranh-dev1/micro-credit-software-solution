@@ -10,6 +10,7 @@
 */
 
 export const Role = {
+  ADMIN: 'ADMIN',
   CEO: 'CEO',
   BRANCH_MANAGER: 'BRANCH_MANAGER',
   LOAN_OFFICER: 'LOAN_OFFICER'

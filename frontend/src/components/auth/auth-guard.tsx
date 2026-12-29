@@ -8,23 +8,19 @@ import AuthLoading from "./auth-loading";
 export default function AuthGuard({ children }: { children: ReactNode }) {
   const router = useRouter();
 
-  const { data, isPending, isError } = useGetMe();
+  const { data: user, isPending, isError } = useGetMe();
 
-  const user = data;
+  const shouldRedirect = isError || (!isPending && !user);
 
   useEffect(() => {
-    if (!isPending && (isError || !user)) {
+    if (shouldRedirect) {
       router.replace("/login");
     }
-  }, [isPending, isError, user, router]);
+  }, [shouldRedirect, router]);
 
-  if (isPending) {
-    return <AuthLoading />;
+  if (isPending || shouldRedirect) {
+    return <AuthLoading label={shouldRedirect ? "Redirecting..." : undefined} />;
   }
 
-  if (isError || !user) {
-    return <AuthLoading label="Redirecting....." />;
-  }
-
-  return <>{children}</>;
+  return children;
 }

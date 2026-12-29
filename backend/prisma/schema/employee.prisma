@@ -1,6 +1,5 @@
 model Employee {
     id           String   @id @default(uuid())
-    email        String   @unique
     name         String
     fotherName   String
     motherName   String
