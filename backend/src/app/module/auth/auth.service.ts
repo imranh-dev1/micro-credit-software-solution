@@ -1,6 +1,6 @@
 import { prisma } from "../../lib/prisma";
 import { AppError } from "../../utils/appError";
-import type { IRequestUser, RegisterPayload } from "./auth.interface";
+import type { IChangePassword, IRequestUser, RegisterPayload } from "./auth.interface";
 import httpStatus from "http-status";
 import bcrypt from "bcrypt";
 import config from "../../config";
@@ -78,14 +78,14 @@ const loginUser = async (payload: { email: string; password: string }) => {
 	const accessToken = jwtUtils.createToken(
 		jwtPayload,
 		config.jwt_access_secret,
-		config.jwt_access_expires_in as SignOptions
-	)
+		config.jwt_access_expires_in as SignOptions,
+	);
 
 	const refreshToken = jwtUtils.createToken(
 		jwtPayload,
 		config.jwt_refresh_secret,
-		config.jwt_refresh_expires_in as SignOptions
-	)
+		config.jwt_refresh_expires_in as SignOptions,
+	);
 
 	return {
 		accessToken,
@@ -124,8 +124,61 @@ const getMe = async (user: IRequestUser) => {
 	return profile;
 };
 
+const changePassword = async (userId: string, payload: IChangePassword) => {
+	const { currentPassword, newPassword } = payload;
+
+	const user = await prisma.user.findUnique({
+		where: {
+			id: userId,
+			isDeleted: false,
+		},
+	});
+
+	if (!user) {
+		throw new AppError(httpStatus.NOT_FOUND, "User not found");
+	}
+
+	const isPasswordMatched = await bcrypt.compare(
+		currentPassword,
+		user.password,
+	);
+
+	if (!isPasswordMatched) {
+		throw new AppError(
+			httpStatus.UNAUTHORIZED,
+			"Current password is incorrect",
+		);
+	}
+
+	const isSamePassword = await bcrypt.compare(newPassword, user.password);
+
+	if (isSamePassword) {
+		throw new AppError(
+			httpStatus.BAD_REQUEST,
+			"New password must be different from current password",
+		);
+	}
+
+	const hashedPassword = await bcrypt.hash(
+		newPassword,
+		Number(config.bcryptSaltRounds),
+	);
+
+	await prisma.user.update({
+		where: {
+			id: user.id,
+		},
+		data: {
+			password: hashedPassword,
+		},
+	});
+
+	return null;
+};
+
 export const AuthService = {
 	registerUser,
 	loginUser,
-	getMe
+	getMe,
+	changePassword,
 };

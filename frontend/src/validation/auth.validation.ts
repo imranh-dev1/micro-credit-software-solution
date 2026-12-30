@@ -5,3 +5,24 @@ export const loginSchema = z.object({
 
   password: z.string().min(1, "Password is required"),
 });
+
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Current password is required."),
+
+    newPassword: z
+      .string()
+      .min(8, "At least 8 characters are required.")
+      .regex(/[A-Z]/, "One uppercase letter is required.")
+      .regex(/[a-z]/, "One lowercase letter is required.")
+      .regex(/[0-9]/, "One number is required.")
+      .regex(/[^A-Za-z0-9]/, "One special character is required."),
+
+    confirmPassword: z.string().min(1, "Please confirm your password."),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords do not match.",
+    path: ["confirmPassword"],
+  });
+
+export type ChangePasswordFormValues = z.infer<typeof changePasswordSchema>;

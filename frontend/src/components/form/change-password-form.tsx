@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { z } from "zod";
 import {
   Eye,
   EyeOff,
@@ -31,30 +30,11 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { ChangePasswordFormValues, changePasswordSchema } from "@/validation";
-
-const changePassword = async (payload: ChangePasswordFormValues) => {
-  const response = await fetch("/api/auth/change-password", {
-    method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
-    body: JSON.stringify(payload),
-  });
-
-  const result = await response.json().catch(() => null);
-
-  if (!response.ok) {
-    throw new Error(
-      result?.message || result?.error || "Failed to update password.",
-    );
-  }
-
-  return result;
-};
+import { useChangePassword } from "@/hooks";
 
 export default function ChangePasswordForm() {
   const router = useRouter();
+  const { mutate: changePassword, isPending } = useChangePassword();
 
   const [showCurrent, setShowCurrent] = useState(false);
   const [showNew, setShowNew] = useState(false);
@@ -95,26 +75,22 @@ export default function ChangePasswordForm() {
     },
   ];
 
-  const { mutate, isPending } = useMutation({
-    mutationFn: changePassword,
-
-    onSuccess: (result) => {
-      toast.success(result?.message || "Password updated successfully.");
-
-      form.reset();
-
-      setShowCurrent(false);
-      setShowNew(false);
-      setShowConfirm(false);
-    },
-
-    onError: (error: Error) => {
-      toast.error(error.message || "Something went wrong.");
-    },
-  });
-
   const onSubmit = (data: ChangePasswordFormValues) => {
-    mutate(data);
+    changePassword(data, {
+      onSuccess: (result) => {
+        toast.success(result?.message || "Password updated successfully.");
+
+        form.reset();
+
+        setShowCurrent(false);
+        setShowNew(false);
+        setShowConfirm(false);
+      },
+
+      onError: (error: Error) => {
+        toast.error(error.message || "Something went wrong.");
+      },
+    });
   };
 
   const handleCancel = () => {
@@ -357,7 +333,7 @@ export default function ChangePasswordForm() {
               <h4 className="text-sm font-semibold text-foreground">
                 Security Tips
               </h4>
-            </div>  
+            </div>
 
             <ul className="space-y-2.5 text-xs leading-5 text-muted-foreground">
               <li>• Never share your password with anyone.</li>

@@ -41,21 +41,35 @@ const registerSchema = z
 	.refine((data) => data.password === data.confirmPassword, {
 		message: "Passwords do not match",
 		path: ["confirmPassword"],
-	}); 
+	});
 
 const loginSchema = z.object({
-	email: z
-		.string()
-		.trim()
-		.email("Invalid email address")
-		.toLowerCase(),
+	email: z.string().trim().email("Invalid email address").toLowerCase(),
 
-	password: z
-		.string()
-		.min(1, "Password is required"),
-}); 
+	password: z.string().min(1, "Password is required"),
+});
+
+const changePassword = z
+	.object({
+		currentPassword: z.string().min(1, "Current password is required"),
+
+		newPassword: z
+			.string()
+			.min(8, "Password must be at least 8 characters")
+			.regex(/[A-Z]/, "At least one uppercase letter is required")
+			.regex(/[a-z]/, "At least one lowercase letter is required")
+			.regex(/[0-9]/, "At least one number is required")
+			.regex(/[^A-Za-z0-9]/, "At least one special character is required"),
+
+		confirmPassword: z.string().min(1, "Please confirm your password"),
+	})
+	.refine((data) => data.newPassword === data.confirmPassword, {
+		message: "Passwords do not match",
+		path: ["confirmPassword"],
+	});
 
 export const authValidation = {
 	registerSchema,
 	loginSchema,
+	changePassword,
 };

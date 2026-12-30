@@ -1,4 +1,5 @@
 import apiClient from "@/lib/apiClient";
+import { ChangePasswordPayload } from "@/types";
 
 export interface ApiResponse<T> {
   success: boolean;
@@ -17,4 +18,11 @@ export async function getMe() {
 
 export function logout() {
   return apiClient("/auth/logout", { method: "POST" });
+}
+
+export async function changePassword(payload: ChangePasswordPayload) {
+  return apiClient<ApiResponse<null>>("/auth/change-password", {
+    method: "PATCH",
+    body: payload,
+  });
 }
