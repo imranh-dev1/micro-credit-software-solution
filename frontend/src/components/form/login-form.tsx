@@ -57,7 +57,7 @@ export function LoginForm() {
 
   const { data, isLoading: isUserLoading, isError } = useGetMe();
 
-  const user = data?.data; 
+  const user = data?.data;
 
   useEffect(() => {
     if (isUserLoading || isError || !user?.role) return;
@@ -87,7 +87,7 @@ export function LoginForm() {
 
         if (dashboard) {
           router.replace(dashboard);
-        }  
+        }
       },
 
       onError: (error) => {

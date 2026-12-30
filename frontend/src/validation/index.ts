@@ -1,2 +1,2 @@
 export * from "./auth.validation";
-export * from "./profile.validation";
+export * from "./user.validation";
