@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { getMe, logout, userLogin, type CurrentUser } from "@/api/auth.api";
+import { getMe, logout, userLogin } from "@/api/auth.api";
 
 export function useLogin() {
   return useMutation({
@@ -8,7 +8,7 @@ export function useLogin() {
 }
 
 export function useGetMe() {
-  return useQuery<CurrentUser, Error>({
+  return useQuery({
     queryKey: ["user"],
     queryFn: getMe,
     retry: false,

@@ -8,7 +8,9 @@ import AuthLoading from "./auth-loading";
 export default function AuthGuard({ children }: { children: ReactNode }) {
   const router = useRouter();
 
-  const { data: user, isPending, isError } = useGetMe();
+  const { data, isPending, isError } = useGetMe();
+
+const user = data?.user;
 
   const shouldRedirect = isError || (!isPending && !user);
 

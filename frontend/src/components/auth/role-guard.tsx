@@ -17,7 +17,7 @@ export default function RoleGuard({ children, roles }: IProps) {
 
   const { data, isPending, isError } = useGetMe();
 
-  const user = data;
+  const user = data?.user;
 
   const isAuthorized = !!user && roles.includes(user.role);
 

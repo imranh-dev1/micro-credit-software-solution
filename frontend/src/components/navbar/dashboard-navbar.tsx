@@ -29,8 +29,6 @@ import {
 
 import { BrandLogo } from "../landing/BrandLogo";
 import { NavUser } from "../shared/nav-user";
-
-import { useGetMe } from "@/hooks";
 import { UserRole } from "@/types";
 import { DashboardNavMenuItems } from "@/types/dashboard-nav.types";
 
@@ -40,8 +38,10 @@ import {
   CEO_NAV_ROUTES,
   LOAN_OFFICER_NAV_ROUTES,
 } from "@/routes";
+import { useGetMe } from "@/hooks";
 
 interface DashboardNavbarProps {
+  Role: UserRole;
   className?: string;
 }
 
@@ -56,10 +56,15 @@ export const dashboardNavRoutes: Partial<
 
 type MenuItem = DashboardNavMenuItems[number];
 
-const DashboardNavbar = ({ className }: DashboardNavbarProps) => {
-  const { data: user } = useGetMe();
+const DashboardNavbar = ({ Role, className }: DashboardNavbarProps) => {
+  const { data } = useGetMe();
 
-  const menu = user ? (dashboardNavRoutes[user.role] ?? []) : [];
+  const user = data?.user;
+
+  console.log(user);
+  
+
+  const menu = dashboardNavRoutes[Role];
 
   return (
     <section className={cn("py-2", className)}>
@@ -68,7 +73,7 @@ const DashboardNavbar = ({ className }: DashboardNavbarProps) => {
         <div className="flex min-w-0 flex-1 items-center">
           <NavigationMenu>
             <NavigationMenuList className="gap-0.5">
-              {menu.map((item) => renderMenuItem(item))}
+              {menu?.map((item) => renderMenuItem(item))}
             </NavigationMenuList>
           </NavigationMenu>
         </div>
@@ -111,7 +116,7 @@ const DashboardNavbar = ({ className }: DashboardNavbarProps) => {
 
                 <div className="flex flex-col gap-2 p-3">
                   <Accordion className="flex w-full flex-col gap-2">
-                    {menu.map((item) => renderMobileMenuItem(item))}
+                    {menu?.map((item) => renderMobileMenuItem(item))}
                   </Accordion>
                 </div>
               </SheetContent>
@@ -144,15 +149,19 @@ const renderMenuItem = (item: MenuItem) => {
         </NavigationMenuTrigger>
 
         <NavigationMenuContent className="w-72 p-1">
-          {item.items.map((subItem) => (
-            <NavigationMenuLink
-              key={subItem.title}
-              href={subItem.url}
-              className="group/navigation-menu-link flex w-full flex-row items-center gap-2 rounded-md px-2 py-2 text-xs leading-tight text-muted-foreground no-underline transition-colors duration-300 ease-in-out outline-none select-none hover:bg-primary hover:text-foreground data-active:bg-primary data-active:text-foreground data-active:hover:bg-primary data-active:hover:text-foreground"
-            >
-              <SubMenuLinkContent item={subItem} />
-            </NavigationMenuLink>
-          ))}
+          {item.items.map((subItem) => {
+            if (!subItem.url) return null;
+
+            return (
+              <NavigationMenuLink
+                key={subItem.title}
+                render={<Link href={subItem.url} />}
+                className="group/navigation-menu-link flex w-full flex-row items-center gap-2 rounded-md px-2 py-2 text-xs leading-tight text-muted-foreground no-underline transition-colors duration-300 ease-in-out outline-none select-none hover:bg-primary hover:text-foreground data-active:bg-primary data-active:text-foreground data-active:hover:bg-primary data-active:hover:text-foreground"
+              >
+                <SubMenuLinkContent item={subItem} />
+              </NavigationMenuLink>
+            );
+          })}
         </NavigationMenuContent>
       </NavigationMenuItem>
     );
@@ -163,7 +172,7 @@ const renderMenuItem = (item: MenuItem) => {
   return (
     <NavigationMenuItem key={item.title}>
       <NavigationMenuLink
-        href={item.url}
+        render={<Link href={item.url} />}
         className="group/navigation-menu-link inline-flex h-8 w-max items-center justify-center rounded-md bg-background px-2 py-1 text-xs font-medium text-muted-foreground transition-colors duration-300 ease-in-out hover:bg-primary hover:text-foreground data-active:bg-primary data-active:text-foreground data-active:hover:bg-primary data-active:hover:text-foreground"
       >
         {item.title}

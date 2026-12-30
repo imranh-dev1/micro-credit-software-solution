@@ -28,7 +28,9 @@ const SECTION_IDS = NAV_LINKS.map((link) => link.href.slice(1));
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#home");
-  const { data: user } = useGetMe();
+  const { data } = useGetMe();
+
+  const user = data?.user;
 
   useEffect(() => {
     const sections = SECTION_IDS.map((id) =>

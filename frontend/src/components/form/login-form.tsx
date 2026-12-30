@@ -55,9 +55,9 @@ export function LoginForm() {
 
   const { mutate: login, isPending } = useLogin();
 
-  const { data: user, isLoading: isUserLoading, isError } = useGetMe();
+  const { data, isLoading: isUserLoading, isError } = useGetMe();
 
-  console.log(user);
+ const user = data?.user;
 
   useEffect(() => {
     if (isUserLoading || isError || !user?.role) return;

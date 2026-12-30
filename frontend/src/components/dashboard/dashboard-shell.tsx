@@ -33,7 +33,7 @@ export default function DashboardShell({
         >
           <div className="flex w-full min-w-0 flex-1 items-center gap-2 px-4">
             <SidebarTrigger className="ml-1 shrink-0 lg:hidden" />
-            <DashboardNavbar className="min-w-0 flex-1" />
+            <DashboardNavbar Role={Role} className="min-w-0 flex-1" />
           </div>
         </header>
         {/* Dashboard Content */}

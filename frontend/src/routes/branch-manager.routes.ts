@@ -372,7 +372,7 @@ export const BRANCH_MANAGER_NAV_ROUTES: DashboardNavMenuItems = [
       {
         title: "Update My Account",
         icon: UserRoundPen,
-        url: `${routePrefix}/my-account`,
+        url: `${routePrefix}/my-profile`,
       },
       {
         title: "Change Password",

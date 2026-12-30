@@ -49,8 +49,10 @@ function getInitials(name: string) {
 }
 
 export function ProfileForm() {
-  const { data: user, isLoading, isError, error } = useGetMe();
+  const { data, isLoading, isError, error } = useGetMe();
   const { mutate: updateProfile, isPending } = useUpdateProfile();
+
+  const user = data?.user;
 
   const form = useForm<UpdateProfileInput>({
     resolver: zodResolver(updateProfileSchema),
