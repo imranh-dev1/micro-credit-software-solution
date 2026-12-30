@@ -30,7 +30,7 @@ export function Navbar() {
   const [active, setActive] = useState("#home");
   const { data } = useGetMe();
 
-  const user = data?.user;
+  const user = data?.data;
 
   useEffect(() => {
     const sections = SECTION_IDS.map((id) =>

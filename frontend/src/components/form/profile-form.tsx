@@ -52,7 +52,7 @@ export function ProfileForm() {
   const { data, isLoading, isError, error } = useGetMe();
   const { mutate: updateProfile, isPending } = useUpdateProfile();
 
-  const user = data?.user;
+  const user = data?.data;
 
   const form = useForm<UpdateProfileInput>({
     resolver: zodResolver(updateProfileSchema),

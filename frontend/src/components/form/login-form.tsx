@@ -57,7 +57,7 @@ export function LoginForm() {
 
   const { data, isLoading: isUserLoading, isError } = useGetMe();
 
- const user = data?.user;
+  const user = data?.data; 
 
   useEffect(() => {
     if (isUserLoading || isError || !user?.role) return;
@@ -74,27 +74,20 @@ export function LoginForm() {
       onSuccess: async (response) => {
         toast.success(response.message || "Login successful!");
 
-        try {
-          await queryClient.invalidateQueries({
-            queryKey: ["user"],
-            exact: true,
-          });
+        await queryClient.invalidateQueries({
+          queryKey: ["user"],
+          exact: true,
+        });
 
-          const loggedInUser = queryClient.getQueryData<AuthUser>(["user"]);
+        const loggedInUser = queryClient.getQueryData<AuthUser>(["user"]);
 
-          const dashboard = loggedInUser?.role
-            ? roleDashboard[loggedInUser.role]
-            : undefined;
+        const dashboard = loggedInUser?.role
+          ? roleDashboard[loggedInUser.role]
+          : undefined;
 
-          if (dashboard) {
-            router.replace(dashboard);
-          } else {
-            toast.error("Unable to identify your account role.");
-          }
-        } catch (error) {
-          console.error("User refetch error:", error);
-          toast.error("Unable to fetch user information.");
-        }
+        if (dashboard) {
+          router.replace(dashboard);
+        }  
       },
 
       onError: (error) => {

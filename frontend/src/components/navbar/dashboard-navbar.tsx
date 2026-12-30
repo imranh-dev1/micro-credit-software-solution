@@ -59,10 +59,9 @@ type MenuItem = DashboardNavMenuItems[number];
 const DashboardNavbar = ({ Role, className }: DashboardNavbarProps) => {
   const { data } = useGetMe();
 
-  const user = data?.user;
+  const user = data?.data;
 
   console.log(user);
-  
 
   const menu = dashboardNavRoutes[Role];
 
