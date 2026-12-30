@@ -1,12 +1,10 @@
 "use client";
 
-import {
-  Bell,
+import { 
   ChevronDown,
   History,
   LayoutDashboard,
-  LogOut,
-  Settings,
+  LogOut, 
   UserRound,
 } from "lucide-react";
 
@@ -27,7 +25,7 @@ import { useLogout } from "@/hooks";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { UserRole } from "@/types";
+import type { UserRole } from "@/types";
 
 type NavUserProps = {
   user: {
@@ -154,7 +152,7 @@ export function NavUser({ user }: NavUserProps) {
             className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 text-muted-foreground transition-colors duration-300 ease-in-out hover:bg-primary hover:text-foreground focus:bg-primary focus:text-foreground focus:**:text-foreground data-highlighted:bg-primary data-highlighted:text-foreground data-highlighted:**:text-foreground"
             onClick={() => router.push(dashboardPath)}
           >
-            <LayoutDashboard className="size-4 text-muted-foreground transition-colors group-hover/dropdown-menu-item:text-foreground group-focus/dropdown-menu-item:text-foreground group-data-[highlighted]/dropdown-menu-item:text-foreground" />
+            <LayoutDashboard className="size-4 text-muted-foreground transition-colors group-hover/dropdown-menu-item:text-foreground group-focus/dropdown-menu-item:text-foreground group-data-highlighted/dropdown-menu-item:text-foreground" />
             <span className="text-sm">Dashboard</span>
           </DropdownMenuItem>
 
@@ -162,7 +160,7 @@ export function NavUser({ user }: NavUserProps) {
             className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 text-muted-foreground transition-colors duration-300 ease-in-out hover:bg-primary hover:text-foreground focus:bg-primary focus:text-foreground focus:**:text-foreground data-highlighted:bg-primary data-highlighted:text-foreground data-highlighted:**:text-foreground"
             onClick={() => router.push(`${dashboardPath}/my-profile`)}
           >
-            <UserRound className="size-4 text-muted-foreground transition-colors group-hover/dropdown-menu-item:text-foreground group-focus/dropdown-menu-item:text-foreground group-data-[highlighted]/dropdown-menu-item:text-foreground" />
+            <UserRound className="size-4 text-muted-foreground transition-colors group-hover/dropdown-menu-item:text-foreground group-focus/dropdown-menu-item:text-foreground group-data-highlighted/dropdown-menu-item:text-foreground" />
             <span className="text-sm">My Profile</span>
           </DropdownMenuItem>
 
@@ -170,7 +168,7 @@ export function NavUser({ user }: NavUserProps) {
             className="cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 text-muted-foreground transition-colors duration-300 ease-in-out hover:bg-primary hover:text-foreground focus:bg-primary focus:text-foreground focus:**:text-foreground data-highlighted:bg-primary data-highlighted:text-foreground data-highlighted:**:text-foreground"
             onClick={() => router.push(`${dashboardPath}/activity-logs`)}
           >
-            <History className="size-4 text-muted-foreground transition-colors group-hover/dropdown-menu-item:text-foreground group-focus/dropdown-menu-item:text-foreground group-data-[highlighted]/dropdown-menu-item:text-foreground" />
+            <History className="size-4 text-muted-foreground transition-colors group-hover/dropdown-menu-item:text-foreground group-focus/dropdown-menu-item:text-foreground group-data-highlighted/dropdown-menu-item:text-foreground" />
             <span className="text-sm">Activity History</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
